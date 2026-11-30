@@ -43,7 +43,11 @@ export const AntallHjemreiser: React.FC<{
         <HStack gap="space-32">
             <div>
                 <BodyShort size="small">Hjemreise ordinær kvote</BodyShort>
-                <Label size="small">{antallOrdinærKvote}</Label>
+                <Label size="small">
+                    {paraplyvilkår.fakta.antallHjemreiserOrdinærKvote != null
+                        ? `${antallOrdinærKvote} av ${paraplyvilkår.fakta.antallHjemreiserOrdinærKvote}`
+                        : antallOrdinærKvote}
+                </Label>
             </div>
             <div>
                 <BodyShort size="small">Hjemreise særlige behov</BodyShort>

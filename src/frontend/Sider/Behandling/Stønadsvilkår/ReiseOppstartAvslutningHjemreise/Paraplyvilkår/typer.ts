@@ -10,6 +10,8 @@ export interface MidlertidigBostedUtkast {
     tom: string | undefined;
     fraAdresse: string;
     tilAdresse: string;
+    antallHjemreiserOrdinærKvote: string;
+    begrunnelseAntallHjemreiser: string;
     svar: SvarVilkårReiseOppstartAvslutningHjemreise;
 }
 
@@ -18,6 +20,8 @@ export const tomtMidlertidigBostedUtkast: MidlertidigBostedUtkast = {
     tom: undefined,
     fraAdresse: '',
     tilAdresse: '',
+    antallHjemreiserOrdinærKvote: '',
+    begrunnelseAntallHjemreiser: '',
     svar: tomtSvar,
 };
 
@@ -28,5 +32,13 @@ export const tilUtkast = (
     tom: vilkår.tom,
     fraAdresse: vilkår.fakta.fraAdresse,
     tilAdresse: vilkår.fakta.tilAdresse,
+    antallHjemreiserOrdinærKvote: vilkår.fakta.antallHjemreiserOrdinærKvote?.toString() ?? '',
+    begrunnelseAntallHjemreiser: vilkår.fakta.begrunnelseAntallHjemreiser ?? '',
     svar: initierSvar(vilkår),
 });
+
+export function erMidlertidigBostedOppfylt(
+    svar: SvarVilkårReiseOppstartAvslutningHjemreise
+): boolean {
+    return svar.ROAH_MÅ_BO_MIDLERTIDIG_BORTE?.svar === 'JA';
+}

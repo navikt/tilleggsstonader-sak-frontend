@@ -3,6 +3,7 @@ import { erSvarJaNei } from '../../../../../typer/nødvendigUtgift';
 import { BegrunnelseRegel } from '../../../../../typer/regel';
 import { Periode, validerPeriode } from '../../../../../utils/periode';
 import { harIkkeVerdi, harVerdi } from '../../../../../utils/utils';
+import { erMidlertidigBostedOppfylt } from '../Paraplyvilkår/typer';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
@@ -54,6 +55,8 @@ export type FeilmeldingerMidlertidigBostedPeriode = {
     tom?: string;
     fraAdresse?: string;
     tilAdresse?: string;
+    antallHjemreiserOrdinærKvote?: string;
+    begrunnelseAntallHjemreiser?: string;
     hovedspørsmål?: string;
     begrunnelse?: Partial<Record<RegelIdROAH, string>>;
 };
@@ -95,7 +98,11 @@ export const validerMidlertidigBostedPeriode = (
     periode: Periode,
     adresser: { fraAdresse: string; tilAdresse: string },
     svar: SvarVilkårReiseOppstartAvslutningHjemreise,
-    regelstruktur: Regelstruktur
+    regelstruktur: Regelstruktur,
+    hjemreiser: {
+        antallHjemreiserOrdinærKvote: string;
+        begrunnelseAntallHjemreiser: string;
+    }
 ): FeilmeldingerMidlertidigBostedPeriode => {
     const feil: FeilmeldingerMidlertidigBostedPeriode = {
         ...validerPeriode(periode),
@@ -112,6 +119,19 @@ export const validerMidlertidigBostedPeriode = (
 
     if (!svar.ROAH_MÅ_BO_MIDLERTIDIG_BORTE) {
         feil.hovedspørsmål = 'Du må svare på om bruker må bo midlertidig borte';
+    }
+
+    if (erMidlertidigBostedOppfylt(svar)) {
+        if (!harVerdi(hjemreiser.antallHjemreiserOrdinærKvote)) {
+            feil.antallHjemreiserOrdinærKvote = 'Antall hjemreiser må fylles ut';
+        } else if (!/^\d+$/.test(hjemreiser.antallHjemreiserOrdinærKvote.trim())) {
+            feil.antallHjemreiserOrdinærKvote =
+                'Antall hjemreiser må være et heltall som er 0 eller mer';
+        }
+
+        if (!harVerdi(hjemreiser.begrunnelseAntallHjemreiser)) {
+            feil.begrunnelseAntallHjemreiser = 'Begrunnelse for antall hjemreiser må fylles ut';
+        }
     }
 
     return feil;

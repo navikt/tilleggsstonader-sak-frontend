@@ -37,6 +37,8 @@ export interface FaktaMidlertidigBosted {
     type: 'MIDLERTIDIG_BOSTED';
     fraAdresse: string;
     tilAdresse: string;
+    antallHjemreiserOrdinærKvote?: number;
+    begrunnelseAntallHjemreiser?: string;
 }
 
 export const erFaktaOffentligTransport = (
