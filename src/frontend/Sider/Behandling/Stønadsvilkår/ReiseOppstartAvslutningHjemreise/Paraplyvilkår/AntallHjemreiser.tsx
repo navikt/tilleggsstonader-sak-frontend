@@ -36,8 +36,12 @@ export const AntallHjemreiser: React.FC<{
             reise.fakta.typeReiseformål === 'HJEMREISE' &&
             (reise.status as string) !== PeriodeStatus.SLETTET
     );
-    const antallSærligBehov = hjemreiser.filter(erPgaSærligBehov).length;
-    const antallOrdinærKvote = hjemreiser.length - antallSærligBehov;
+    // Hjemreiser med samme fom og tom regnes som én hjemreise
+    const hjemreiserPerPeriode = Map.groupBy(hjemreiser, (reise) => `${reise.fom}_${reise.tom}`);
+    const antallSærligBehov = [...hjemreiserPerPeriode.values()].filter((reiserIPeriode) =>
+        reiserIPeriode.some(erPgaSærligBehov)
+    ).length;
+    const antallOrdinærKvote = hjemreiserPerPeriode.size - antallSærligBehov;
 
     return (
         <HStack gap="space-32">
