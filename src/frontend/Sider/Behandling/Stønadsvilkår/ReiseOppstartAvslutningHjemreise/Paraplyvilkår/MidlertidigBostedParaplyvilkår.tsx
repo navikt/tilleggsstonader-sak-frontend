@@ -7,7 +7,7 @@ import { MidlertidigBostedFakta } from './MidlertidigBostedFakta';
 import { RedigerParaplyvilkårKnapp } from './RedigerParaplyvilkårKnapp';
 import { ReiserIParaplyvilkår } from './ReiserIParaplyvilkår';
 import {
-    erMidlertidigBostedOppfylt,
+    erHovedspørsmålBesvartJa,
     MidlertidigBostedUtkast,
     tilUtkast,
     tomtMidlertidigBostedUtkast,
@@ -79,7 +79,7 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
         settUtkast((forrige) => {
             const nytt = { ...forrige, ...endring };
             // Antall hjemreiser vurderes bare når bruker må bo midlertidig borte
-            return erMidlertidigBostedOppfylt(nytt.svar)
+            return erHovedspørsmålBesvartJa(nytt.svar)
                 ? nytt
                 : { ...nytt, antallHjemreiserOrdinærKvote: '', begrunnelseAntallHjemreiser: '' };
         });

@@ -37,7 +37,7 @@ export const tilUtkast = (
     svar: initierSvar(vilkår),
 });
 
-export function erMidlertidigBostedOppfylt(
+export function erHovedspørsmålBesvartJa(
     svar: SvarVilkårReiseOppstartAvslutningHjemreise
 ): boolean {
     return svar.ROAH_MÅ_BO_MIDLERTIDIG_BORTE?.svar === 'JA';

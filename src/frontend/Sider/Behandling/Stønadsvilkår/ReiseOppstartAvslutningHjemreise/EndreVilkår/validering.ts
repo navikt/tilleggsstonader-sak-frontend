@@ -3,7 +3,7 @@ import { erSvarJaNei } from '../../../../../typer/nødvendigUtgift';
 import { BegrunnelseRegel } from '../../../../../typer/regel';
 import { Periode, validerPeriode } from '../../../../../utils/periode';
 import { harIkkeVerdi, harVerdi } from '../../../../../utils/utils';
-import { erMidlertidigBostedOppfylt } from '../Paraplyvilkår/typer';
+import { erHovedspørsmålBesvartJa } from '../Paraplyvilkår/typer';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
@@ -121,7 +121,7 @@ export const validerMidlertidigBostedPeriode = (
         feil.hovedspørsmål = 'Du må svare på om bruker må bo midlertidig borte';
     }
 
-    if (erMidlertidigBostedOppfylt(svar)) {
+    if (erHovedspørsmålBesvartJa(svar)) {
         if (!harVerdi(hjemreiser.antallHjemreiserOrdinærKvote)) {
             feil.antallHjemreiserOrdinærKvote = 'Antall hjemreiser må fylles ut';
         } else if (!/^\d+$/.test(hjemreiser.antallHjemreiserOrdinærKvote.trim())) {

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { ErrorMessage, HStack, Textarea, TextField, VStack } from '@navikt/ds-react';
 
-import { erMidlertidigBostedOppfylt, MidlertidigBostedUtkast } from './typer';
+import { erHovedspørsmålBesvartJa, MidlertidigBostedUtkast } from './typer';
 import { Feilmelding } from '../../../../../komponenter/Feil/Feilmelding';
 import { Feil } from '../../../../../komponenter/Feil/feilmeldingUtils';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
@@ -44,105 +44,101 @@ export const MidlertidigBostedFakta: React.FC<Props> = ({
     lagretVilkår,
     avsluttRedigering,
     slett,
-}) => {
-    const oppfylt = erMidlertidigBostedOppfylt(utkast.svar);
-
-    return (
-        <>
-            <HStack gap="space-16" align="start">
-                <FeilmeldingMaksBredde $maxWidth={152}>
-                    <DateInputMedLeservisning
-                        label="Fra"
-                        value={utkast.fom}
-                        onChange={(fom) => endreUtkast({ fom })}
-                        size="small"
-                        feil={feil.fom}
-                    />
-                </FeilmeldingMaksBredde>
-                <FeilmeldingMaksBredde $maxWidth={152}>
-                    <DateInputMedLeservisning
-                        label="Til"
-                        value={utkast.tom}
-                        onChange={(tom) => endreUtkast({ tom })}
-                        size="small"
-                        feil={feil.tom}
-                    />
-                </FeilmeldingMaksBredde>
-                <TextField
-                    label="Fra adresse"
+}) => (
+    <>
+        <HStack gap="space-16" align="start">
+            <FeilmeldingMaksBredde $maxWidth={152}>
+                <DateInputMedLeservisning
+                    label="Fra"
+                    value={utkast.fom}
+                    onChange={(fom) => endreUtkast({ fom })}
                     size="small"
-                    value={utkast.fraAdresse}
-                    onChange={(e) => endreUtkast({ fraAdresse: e.target.value })}
-                    error={feil.fraAdresse}
+                    feil={feil.fom}
                 />
-                <TextField
-                    label="Til adresse"
+            </FeilmeldingMaksBredde>
+            <FeilmeldingMaksBredde $maxWidth={152}>
+                <DateInputMedLeservisning
+                    label="Til"
+                    value={utkast.tom}
+                    onChange={(tom) => endreUtkast({ tom })}
                     size="small"
-                    value={utkast.tilAdresse}
-                    onChange={(e) => endreUtkast({ tilAdresse: e.target.value })}
-                    error={feil.tilAdresse}
+                    feil={feil.tom}
                 />
-            </HStack>
-            <Skillelinje />
-            <EndreVurderinger
-                regelstruktur={regelstruktur}
-                vurderinger={utkast.svar}
-                oppdaterVurderinger={(svar) => endreUtkast({ svar })}
-                oppdaterGjeldendeFaktaType={() => {}}
-                feilmeldinger={{ begrunnelse: feil.begrunnelse }}
+            </FeilmeldingMaksBredde>
+            <TextField
+                label="Fra adresse"
+                size="small"
+                value={utkast.fraAdresse}
+                onChange={(e) => endreUtkast({ fraAdresse: e.target.value })}
+                error={feil.fraAdresse}
             />
-            {feil.hovedspørsmål && <ErrorMessage size="small">{feil.hovedspørsmål}</ErrorMessage>}
-            <Skillelinje />
-            {oppfylt && (
-                <>
-                    <VStack gap="space-16">
-                        <FeilmeldingMaksBredde $maxWidth={240}>
-                            <TextField
-                                label="Antall hjemreiser innenfor ordinær kvote"
-                                size="small"
-                                inputMode="numeric"
-                                htmlSize={4}
-                                autoComplete="off"
-                                value={utkast.antallHjemreiserOrdinærKvote}
-                                onChange={(e) =>
-                                    endreUtkast({ antallHjemreiserOrdinærKvote: e.target.value })
-                                }
-                                error={feil.antallHjemreiserOrdinærKvote}
-                            />
-                        </FeilmeldingMaksBredde>
-                        <Textarea
-                            label="Begrunnelse for antall hjemreiser (obligatorisk)"
+            <TextField
+                label="Til adresse"
+                size="small"
+                value={utkast.tilAdresse}
+                onChange={(e) => endreUtkast({ tilAdresse: e.target.value })}
+                error={feil.tilAdresse}
+            />
+        </HStack>
+        <Skillelinje />
+        <EndreVurderinger
+            regelstruktur={regelstruktur}
+            vurderinger={utkast.svar}
+            oppdaterVurderinger={(svar) => endreUtkast({ svar })}
+            oppdaterGjeldendeFaktaType={() => {}}
+            feilmeldinger={{ begrunnelse: feil.begrunnelse }}
+        />
+        {feil.hovedspørsmål && <ErrorMessage size="small">{feil.hovedspørsmål}</ErrorMessage>}
+        <Skillelinje />
+        {erHovedspørsmålBesvartJa(utkast.svar) && (
+            <>
+                <VStack gap="space-16">
+                    <FeilmeldingMaksBredde $maxWidth={240}>
+                        <TextField
+                            label="Antall hjemreiser innenfor ordinær kvote"
                             size="small"
-                            minRows={2}
+                            inputMode="numeric"
+                            htmlSize={4}
                             autoComplete="off"
-                            value={utkast.begrunnelseAntallHjemreiser}
+                            value={utkast.antallHjemreiserOrdinærKvote}
                             onChange={(e) =>
-                                endreUtkast({ begrunnelseAntallHjemreiser: e.target.value })
+                                endreUtkast({ antallHjemreiserOrdinærKvote: e.target.value })
                             }
-                            error={feil.begrunnelseAntallHjemreiser}
+                            error={feil.antallHjemreiserOrdinærKvote}
                         />
-                    </VStack>
-                    <Skillelinje />
-                </>
-            )}
-            <HStack justify="space-between">
-                <HStack gap="space-16">
-                    <SmallButton type="button" onClick={lagre} loading={laster}>
-                        Lagre
-                    </SmallButton>
-                    <SmallButton type="button" variant="secondary" onClick={avbryt}>
-                        Avbryt
-                    </SmallButton>
-                </HStack>
-                {lagretVilkår && (
-                    <SlettVilkårReiseOppstartAvslutningHjemreise
-                        lagretVilkår={lagretVilkår}
-                        avsluttRedigering={avsluttRedigering}
-                        slett={slett}
+                    </FeilmeldingMaksBredde>
+                    <Textarea
+                        label="Begrunnelse for antall hjemreiser (obligatorisk)"
+                        size="small"
+                        minRows={2}
+                        autoComplete="off"
+                        value={utkast.begrunnelseAntallHjemreiser}
+                        onChange={(e) =>
+                            endreUtkast({ begrunnelseAntallHjemreiser: e.target.value })
+                        }
+                        error={feil.begrunnelseAntallHjemreiser}
                     />
-                )}
+                </VStack>
+                <Skillelinje />
+            </>
+        )}
+        <HStack justify="space-between">
+            <HStack gap="space-16">
+                <SmallButton type="button" onClick={lagre} loading={laster}>
+                    Lagre
+                </SmallButton>
+                <SmallButton type="button" variant="secondary" onClick={avbryt}>
+                    Avbryt
+                </SmallButton>
             </HStack>
-            <Feilmelding feil={feilVedLagring} />
-        </>
-    );
-};
+            {lagretVilkår && (
+                <SlettVilkårReiseOppstartAvslutningHjemreise
+                    lagretVilkår={lagretVilkår}
+                    avsluttRedigering={avsluttRedigering}
+                    slett={slett}
+                />
+            )}
+        </HStack>
+        <Feilmelding feil={feilVedLagring} />
+    </>
+);
