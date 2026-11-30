@@ -14,6 +14,7 @@ import {
     utgifterDekketPåAnnenMåteTilTekst,
 } from '../../../../typer/behandling/behandlingFakta/faktaFlytting';
 import { drivstofftypeTilTekst } from '../../../../typer/behandling/behandlingFakta/faktaReise';
+import { jaNeiTilTekst } from '../../../../typer/common';
 import { formaterDato } from '../../../../utils/dato';
 import { formaterTallMedTusenSkille } from '../../../../utils/fomatering';
 
@@ -35,7 +36,14 @@ export const OppsummeringFlytting: React.FC<{
             <YtelseSituasjon
                 faktaHovedytelse={behandlingFakta.hovedytelse}
                 arbeidOgOpphold={behandlingFakta.hovedytelse.søknadsgrunnlag?.arbeidOgOpphold}
-            />
+            >
+                {behandlingFakta.erRegistrertSomArbeidssøker && (
+                    <SøknadInfoFelt
+                        label="Er du registrert som arbeidssøker?"
+                        value={jaNeiTilTekst[behandlingFakta.erRegistrertSomArbeidssøker]}
+                    />
+                )}
+            </YtelseSituasjon>
             {detaljer && (
                 <SøknadInfoSeksjon label="Flytting" ikon={<CardIcon />}>
                     <SøknadInfoFelt

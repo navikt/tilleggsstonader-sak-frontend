@@ -13,11 +13,12 @@ import {
 export const YtelseSituasjon: React.FC<{
     faktaHovedytelse: FaktaHovedytelse;
     arbeidOgOpphold?: FaktaArbeidOgOpphold;
-}> = ({ faktaHovedytelse, arbeidOgOpphold }) => {
+    children?: React.ReactNode;
+}> = ({ faktaHovedytelse, arbeidOgOpphold, children }) => {
     const visHovedytelse = faktaHovedytelse.søknadsgrunnlag != null;
     const visArbeidOgOpphold = arbeidOgOpphold != null;
 
-    if (!visHovedytelse && !visArbeidOgOpphold) {
+    if (!visHovedytelse && !visArbeidOgOpphold && !children) {
         return null;
     }
 
@@ -27,6 +28,7 @@ export const YtelseSituasjon: React.FC<{
             {visArbeidOgOpphold && arbeidOgOpphold && (
                 <ArbeidOgOppholdFelt fakta={arbeidOgOpphold} />
             )}
+            {children}
         </SøknadInfoSeksjon>
     );
 };
