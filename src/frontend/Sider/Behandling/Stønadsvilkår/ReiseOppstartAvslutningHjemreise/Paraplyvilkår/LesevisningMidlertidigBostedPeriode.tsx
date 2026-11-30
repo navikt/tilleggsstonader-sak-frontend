@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
+import React, { FC, Fragment } from 'react';
 
-import { BodyShort, HStack, Label, VStack } from '@navikt/ds-react';
+import { BodyShort, HGrid, HStack, Label, VStack } from '@navikt/ds-react';
 
 import { AntallHjemreiser } from './AntallHjemreiser';
 import begrunnelseStyles from '../../../../../komponenter/Begrunnelse.module.css';
@@ -43,25 +43,31 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
                 <AntallHjemreiser paraplyvilkår={vilkår} />
             </HStack>
             <Skillelinje utenMargin />
-            {/* Besvarte spørsmål med svar og begrunnelse */}
-            {vurderinger.map((vurdering) => {
-                if (!vurdering.svar) return null;
-                return (
-                    <VStack key={vurdering.regelId} gap="space-2">
-                        <BodyShort size="small" weight="semibold">
-                            {regelIdTilSpørsmålROAH[vurdering.regelId as RegelIdROAH]}
-                        </BodyShort>
-                        <BodyShort size="small">
-                            {svarIdTilTekst[vurdering.svar] ?? vurdering.svar}
-                        </BodyShort>
-                        {vurdering.begrunnelse && (
+            <HGrid
+                gap="space-16 space-24"
+                columns="minmax(100px, max-content) 1fr"
+                height="fit-content"
+            >
+                {/* Besvarte spørsmål med svar og begrunnelse */}
+                {vurderinger.map((vurdering) => {
+                    if (!vurdering.svar) return null;
+                    return (
+                        <Fragment key={vurdering.regelId}>
+                            <VStack gap="space-2">
+                                <BodyShort size="small" weight="semibold">
+                                    {regelIdTilSpørsmålROAH[vurdering.regelId as RegelIdROAH]}
+                                </BodyShort>
+                                <BodyShort size="small">
+                                    {svarIdTilTekst[vurdering.svar] ?? vurdering.svar}
+                                </BodyShort>
+                            </VStack>
                             <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
                                 {vurdering.begrunnelse}
                             </BodyShort>
-                        )}
-                    </VStack>
-                );
-            })}
+                        </Fragment>
+                    );
+                })}
+            </HGrid>
             <TypeTagForResultat resultat={vilkår.resultat} style={{ alignSelf: 'start' }} />
         </VStack>
     );
