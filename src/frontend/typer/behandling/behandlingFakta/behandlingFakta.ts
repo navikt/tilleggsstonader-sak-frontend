@@ -65,6 +65,7 @@ export interface FaktaAvreiseadresse {
 export interface BehandlingFaktaFlytting extends BehandlingFaktaInterface {
     '@type': Stønadstype.FLYTTING_TSO | Stønadstype.FLYTTING_TSR;
     flyttingDetaljer?: FaktaFlyttingDetaljer;
+    erRegistrertSomArbeidssøker?: JaNei;
 }
 
 export interface BehandlingFaktaReiseOppstartAvslutningHjemreise extends BehandlingFaktaInterface {
