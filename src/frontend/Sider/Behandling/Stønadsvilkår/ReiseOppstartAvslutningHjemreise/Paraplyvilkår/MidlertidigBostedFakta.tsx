@@ -111,7 +111,7 @@ export const MidlertidigBostedFakta: React.FC<Props> = ({
                             />
                         </FeilmeldingMaksBredde>
                         <Textarea
-                            label="Begrunnelse for antall hjemreiser"
+                            label="Begrunnelse for antall hjemreiser (obligatorisk)"
                             size="small"
                             minRows={2}
                             autoComplete="off"
