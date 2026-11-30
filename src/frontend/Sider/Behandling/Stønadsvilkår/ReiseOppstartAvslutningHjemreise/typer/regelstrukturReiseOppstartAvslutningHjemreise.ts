@@ -66,7 +66,7 @@ export const regelIdTilSpørsmålROAH: Record<RegelIdROAH, string> = {
     ROAH_HAR_BARN_IKKE_FULLFØRT_FJERDE_SKOLEÅR_HJEMME:
         'Har bruker barn som ikke har fullført 4. skoleår, som bor hjemme?',
     ROAH_HAR_DOKUMENTERTE_SÆRSKILTE_BEHOV_FLERE_HJEMREISER:
-        'Har bruker dokumentert andre særskilte behov som gir rett på flere hjemreiser?',
+        'Har bruker dokumentert andre varige særskilte behov som gir rett på flere hjemreiser?',
 };
 
 export const regelIdTilBeskrivelseROAH: Partial<Record<RegelIdROAH, string>> = {
