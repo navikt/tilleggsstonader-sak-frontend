@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { ErrorMessage, HStack, TextField } from '@navikt/ds-react';
+import { ErrorMessage, HStack, Textarea, TextField, VStack } from '@navikt/ds-react';
 
-import { MidlertidigBostedUtkast } from './typer';
+import { erHovedspørsmålBesvartJa, MidlertidigBostedUtkast } from './typer';
 import { Feilmelding } from '../../../../../komponenter/Feil/Feilmelding';
 import { Feil } from '../../../../../komponenter/Feil/feilmeldingUtils';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
@@ -90,6 +90,38 @@ export const MidlertidigBostedFakta: React.FC<Props> = ({
         />
         {feil.hovedspørsmål && <ErrorMessage size="small">{feil.hovedspørsmål}</ErrorMessage>}
         <Skillelinje />
+        {erHovedspørsmålBesvartJa(utkast.svar) && (
+            <>
+                <VStack gap="space-16">
+                    <FeilmeldingMaksBredde $maxWidth={240}>
+                        <TextField
+                            label="Antall hjemreiser innenfor ordinær kvote"
+                            size="small"
+                            inputMode="numeric"
+                            htmlSize={4}
+                            autoComplete="off"
+                            value={utkast.antallHjemreiserOrdinærKvote}
+                            onChange={(e) =>
+                                endreUtkast({ antallHjemreiserOrdinærKvote: e.target.value })
+                            }
+                            error={feil.antallHjemreiserOrdinærKvote}
+                        />
+                    </FeilmeldingMaksBredde>
+                    <Textarea
+                        label="Begrunnelse for antall hjemreiser (obligatorisk)"
+                        size="small"
+                        minRows={2}
+                        autoComplete="off"
+                        value={utkast.begrunnelseAntallHjemreiser}
+                        onChange={(e) =>
+                            endreUtkast({ begrunnelseAntallHjemreiser: e.target.value })
+                        }
+                        error={feil.begrunnelseAntallHjemreiser}
+                    />
+                </VStack>
+                <Skillelinje />
+            </>
+        )}
         <HStack justify="space-between">
             <HStack gap="space-16">
                 <SmallButton type="button" onClick={lagre} loading={laster}>

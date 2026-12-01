@@ -6,7 +6,12 @@ import { LesevisningMidlertidigBostedPeriode } from './LesevisningMidlertidigBos
 import { MidlertidigBostedFakta } from './MidlertidigBostedFakta';
 import { RedigerParaplyvilkårKnapp } from './RedigerParaplyvilkårKnapp';
 import { ReiserIParaplyvilkår } from './ReiserIParaplyvilkår';
-import { MidlertidigBostedUtkast, tilUtkast, tomtMidlertidigBostedUtkast } from './typer';
+import {
+    erHovedspørsmålBesvartJa,
+    MidlertidigBostedUtkast,
+    tilUtkast,
+    tomtMidlertidigBostedUtkast,
+} from './typer';
 import { useApp } from '../../../../../context/AppContext';
 import { useSteg } from '../../../../../context/StegContext';
 import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
@@ -16,6 +21,7 @@ import {
 } from '../../../../../komponenter/Feil/feilmeldingUtils';
 import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatusKort/ResultatOgStatusKort';
 import { RessursStatus } from '../../../../../typer/ressurs';
+import { harVerdi } from '../../../../../utils/utils';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
 import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
@@ -70,7 +76,13 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
     );
 
     const endreUtkast = (endring: Partial<MidlertidigBostedUtkast>) => {
-        settUtkast((forrige) => ({ ...forrige, ...endring }));
+        settUtkast((forrige) => {
+            const nytt = { ...forrige, ...endring };
+            // Antall hjemreiser vurderes bare når bruker må bo midlertidig borte
+            return erHovedspørsmålBesvartJa(nytt.svar)
+                ? nytt
+                : { ...nytt, antallHjemreiserOrdinærKvote: '', begrunnelseAntallHjemreiser: '' };
+        });
         settFeil({});
         settUlagretKomponent(komponentId);
     };
@@ -85,7 +97,11 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
             { fom, tom },
             { fraAdresse: utkast.fraAdresse, tilAdresse: utkast.tilAdresse },
             utkast.svar,
-            regelstruktur.midlertidigBostedPeriode
+            regelstruktur.midlertidigBostedPeriode,
+            {
+                antallHjemreiserOrdinærKvote: utkast.antallHjemreiserOrdinærKvote,
+                begrunnelseAntallHjemreiser: utkast.begrunnelseAntallHjemreiser,
+            }
         );
         settFeil(nyeFeil);
         if (Object.keys(nyeFeil).length > 0) {
@@ -103,7 +119,6 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
     const lagre = async () => {
         const fom = utkast.fom ?? '';
         const tom = utkast.tom ?? '';
-
         const nyttVilkår: LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise = {
             type: 'PARAPLYVILKÅR',
             fom,
@@ -114,6 +129,12 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
                 type: 'MIDLERTIDIG_BOSTED',
                 fraAdresse: utkast.fraAdresse,
                 tilAdresse: utkast.tilAdresse,
+                antallHjemreiserOrdinærKvote: harVerdi(utkast.antallHjemreiserOrdinærKvote)
+                    ? Number(utkast.antallHjemreiserOrdinærKvote)
+                    : undefined,
+                begrunnelseAntallHjemreiser: harVerdi(utkast.begrunnelseAntallHjemreiser)
+                    ? utkast.begrunnelseAntallHjemreiser
+                    : undefined,
             },
         };
 

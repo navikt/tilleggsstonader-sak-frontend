@@ -67,6 +67,23 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
                         </Fragment>
                     );
                 })}
+                {vilkår.fakta.antallHjemreiserOrdinærKvote != null && (
+                    <Fragment>
+                        <VStack gap="space-2">
+                            <BodyShort size="small" weight="semibold">
+                                Antall hjemreiser innenfor ordinær kvote
+                            </BodyShort>
+                            <BodyShort size="small">
+                                {vilkår.fakta.antallHjemreiserOrdinærKvote}
+                            </BodyShort>
+                        </VStack>
+                        {vilkår.fakta.begrunnelseAntallHjemreiser && (
+                            <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
+                                {vilkår.fakta.begrunnelseAntallHjemreiser}
+                            </BodyShort>
+                        )}
+                    </Fragment>
+                )}
             </HGrid>
             <TypeTagForResultat resultat={vilkår.resultat} style={{ alignSelf: 'start' }} />
         </VStack>
