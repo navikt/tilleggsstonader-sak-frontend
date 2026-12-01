@@ -4,6 +4,7 @@ import { BodyShort, HStack, Label } from '@navikt/ds-react';
 
 import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
 import { PeriodeStatus } from '../../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
+import { Vilkårsresultat } from '../../../vilkår';
 import { RegelIdROAH } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
@@ -34,9 +35,10 @@ export const AntallHjemreiser: React.FC<{
         (reise) =>
             reise.parentVilkår === paraplyvilkår.globalId &&
             reise.fakta.typeReiseformål === 'HJEMREISE' &&
+            reise.resultat === Vilkårsresultat.OPPFYLT &&
             (reise.status as string) !== PeriodeStatus.SLETTET
     );
-    // Hjemreiser med samme fom og tom regnes som én hjemreise
+    // Samme telling som backend: bare oppfylte hjemreiser, og samme fom og tom regnes som én hjemreise
     const hjemreiserPerPeriode = Map.groupBy(hjemreiser, (reise) => `${reise.fom}_${reise.tom}`);
     const antallSærligBehov = [...hjemreiserPerPeriode.values()].filter((reiserIPeriode) =>
         reiserIPeriode.some(erPgaSærligBehov)
