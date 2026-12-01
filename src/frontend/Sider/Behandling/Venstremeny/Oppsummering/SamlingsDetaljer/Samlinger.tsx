@@ -67,6 +67,7 @@ export const Samlinger: React.FC<{ samlinger: FaktaSamling[] }> = ({ samlinger }
                         {reisemåte?.unntakFraOffentligTransport && (
                             <UnntakFraOffentligTransportDetaljer
                                 unntakFraOffentligTransport={reisemåte.unntakFraOffentligTransport}
+                                visBeskrivelseAvNødvendigUtstyr={true}
                             />
                         )}
 

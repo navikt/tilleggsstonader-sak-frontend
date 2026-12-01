@@ -52,6 +52,7 @@ export interface FaktaDrosjeInfo {
 
 export interface FaktaUnntakFraOffentligTransport {
     årsaker?: ÅrsakKanIkkeBenytteOffentligTransport[];
+    beskrivelseAvNødvendigUtstyr?: string | null;
     leveringOgHentingIBarnehage?: FaktaLeveringOgHentingIBarnehage;
 }
 
