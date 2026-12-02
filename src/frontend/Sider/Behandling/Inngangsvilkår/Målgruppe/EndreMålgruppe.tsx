@@ -56,6 +56,33 @@ const initaliserForm = (
         : mapEksisterendeMålgruppe(eksisterendeMålgruppe);
 };
 
+const HjelpeTekstValgtYtelse: React.FC<{
+    målgruppeType: MålgruppeType;
+    stønadstype: Stønadstype;
+}> = ({ målgruppeType, stønadstype }) => {
+    const hentHjelptekstForYtelse = () => {
+        if (målgruppeType === MålgruppeType.OPPHØRT_OMSTILLINGSSTØNAD)
+            return 'Gjelder kun for gjenlevende.';
+
+        if (målgruppeType === MålgruppeType.OPPHØRT_OVERGANGSSTØNAD)
+            return 'Gjelder kun for enslig mor eller far.';
+
+        if (
+            målgruppeType === MålgruppeType.ARBEIDSSØKER &&
+            [Stønadstype.FLYTTING_TSO, Stønadstype.FLYTTING_TSR].includes(stønadstype)
+        )
+            return 'Dersom det ikke fremkommer åpenbar sluttdato for registrert arbeidssøker kan flyttedato benyttes.';
+
+        return null;
+    };
+
+    const hjelpeTekst = hentHjelptekstForYtelse();
+
+    if (hjelpeTekst === null) return null;
+
+    return <BodyShort size="small">{hjelpeTekst}</BodyShort>;
+};
+
 const EndreMålgruppe: React.FC<{
     målgruppe?: Målgruppe;
     registerYtelsePeriode?: YtelseGrunnlagPeriode;
@@ -202,12 +229,14 @@ const EndreMålgruppe: React.FC<{
                     erStøttetType={erMålgruppeSomStøttes}
                 />
             </div>
-            {form.type === MålgruppeType.OPPHØRT_OMSTILLINGSSTØNAD && (
-                <BodyShort size="small">Gjelder kun for gjenlevende.</BodyShort>
+
+            {form.type && (
+                <HjelpeTekstValgtYtelse
+                    målgruppeType={form.type}
+                    stønadstype={behandling.stønadstype}
+                />
             )}
-            {form.type === MålgruppeType.OPPHØRT_OVERGANGSSTØNAD && (
-                <BodyShort size="small">Gjelder kun for enslig mor eller far.</BodyShort>
-            )}
+
             <MålgruppeDelvilkår
                 målgruppeForm={form}
                 oppdaterVurderinger={(key: keyof SvarMålgruppe, nyttSvar: SvarJaNei) =>

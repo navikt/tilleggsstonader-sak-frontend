@@ -53,6 +53,7 @@ export const OppsummeringFlytting: React.FC<{
                     <SøknadInfoFelt
                         label="Dato for flytting"
                         value={formaterDato(detaljer.flyttedato)}
+                        copyText={formaterDato(detaljer.flyttedato)}
                     />
                     <Avreiseadresse
                         adresse={detaljer.adresseDetSkalFlyttesFra}
