@@ -12,8 +12,7 @@ import { SøknadInfoFelt } from '../Visningskomponenter';
 
 export const UnntakFraOffentligTransportDetaljer: React.FC<{
     unntakFraOffentligTransport: FaktaUnntakFraOffentligTransport;
-    visBeskrivelseAvNødvendigUtstyr?: boolean;
-}> = ({ unntakFraOffentligTransport, visBeskrivelseAvNødvendigUtstyr = false }) => (
+}> = ({ unntakFraOffentligTransport }) => (
     <>
         {unntakFraOffentligTransport.årsaker && unntakFraOffentligTransport.årsaker.length > 0 && (
             <SøknadInfoFelt
@@ -35,13 +34,12 @@ export const UnntakFraOffentligTransportDetaljer: React.FC<{
             />
         )}
 
-        {visBeskrivelseAvNødvendigUtstyr &&
-            unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr?.trim() && (
-                <SøknadInfoFelt
-                    label="Hvilket nødvendig utstyr skal du frakte?"
-                    value={unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr}
-                />
-            )}
+        {unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr?.trim() && (
+            <SøknadInfoFelt
+                label="Hvilket nødvendig utstyr skal du frakte?"
+                value={unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr}
+            />
+        )}
 
         {unntakFraOffentligTransport.leveringOgHentingIBarnehage && (
             <>
