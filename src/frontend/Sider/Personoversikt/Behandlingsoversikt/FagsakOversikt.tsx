@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { BodyShort, Heading, Tag } from '@navikt/ds-react';
+import { BodyShort, Heading, HStack, Switch, Tag } from '@navikt/ds-react';
 
 import BehandlingTabell from './BehandlingTabell';
 import styles from './FagsakOversikt.module.css';
@@ -23,6 +23,7 @@ interface Props {
     hentBehandlinger: () => void;
     hentKlagebehandlinger: () => void;
     gjelderTema: 'TSO' | 'TSR';
+    visKjørelisteInfoSwitch?: boolean;
 }
 
 export const FagsakOversikt: React.FC<Props> = ({
@@ -31,6 +32,7 @@ export const FagsakOversikt: React.FC<Props> = ({
     hentBehandlinger,
     hentKlagebehandlinger,
     gjelderTema,
+    visKjørelisteInfoSwitch = false,
 }) => {
     const { saksbehandler, appEnv } = useApp();
     const { personopplysninger } = usePersonopplysninger();
@@ -52,7 +54,7 @@ export const FagsakOversikt: React.FC<Props> = ({
 
     return (
         <div className={styles.container}>
-            <div className={styles.tittelLinje}>
+            <HStack className={styles.tittelLinje}>
                 <Heading size="small" level="3">
                     {stønadstypeTilTekst[stønadstype]}
                 </Heading>
@@ -62,8 +64,14 @@ export const FagsakOversikt: React.FC<Props> = ({
                         Løpende
                     </Tag>
                 )}
-            </div>
-            <BehandlingTabell tabellbehandlinger={tabellbehandlinger} />
+                {stønadstype === 'DAGLIG_REISE_TSO' || stønadstype === 'DAGLIG_REISE_TSR' ? (
+                    <Switch>Vis kjørelistedestaljer</Switch>
+                ) : null}
+            </HStack>
+            <BehandlingTabell
+                tabellbehandlinger={tabellbehandlinger}
+                visKjørelisteInfoSwitch={visKjørelisteInfoSwitch}
+            />
             {kanOppretteBehandling && (
                 <OpprettNyBehandlingModal
                     fagsakId={fagsakId}

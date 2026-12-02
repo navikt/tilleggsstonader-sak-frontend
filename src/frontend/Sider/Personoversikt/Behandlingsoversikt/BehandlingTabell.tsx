@@ -30,13 +30,15 @@ const TabellData: PartialRecord<keyof TabellBehandling, string> = {
     behandlingsårsak: 'Årsak',
     status: 'Status',
     vedtaksdato: 'Vedtaksdato',
+    nyKjørelisteUker: 'Detaljer kjøreliste',
 };
 
 interface Props {
     tabellbehandlinger: TabellBehandling[];
+    visKjørelisteInfoSwitch?: boolean;
 }
 
-const BehandlingTabell: React.FC<Props> = ({ tabellbehandlinger }) => {
+const BehandlingTabell: React.FC<Props> = ({ tabellbehandlinger, visKjørelisteInfoSwitch }) => {
     const utledUrl = (type: BehandlingType) =>
         type === BehandlingType.KLAGE ? '/klagebehandling' : '/behandling';
 
@@ -96,6 +98,11 @@ const BehandlingTabell: React.FC<Props> = ({ tabellbehandlinger }) => {
                             <Table.DataCell>{formaterEnumVerdi(behandling.status)}</Table.DataCell>
                             <Table.DataCell>
                                 {formaterNullableIsoDatoTid(behandling.vedtaksdato)}
+                            </Table.DataCell>
+                            <Table.DataCell>
+                                {visKjørelisteInfoSwitch === true &&
+                                    behandling.type === BehandlingType.KJØRELISTE &&
+                                    `Levert kjøreliste for uke: ${behandling.nyKjørelisteUker?.join(', ')}`}
                             </Table.DataCell>
                         </Table.Row>
                     ))}
