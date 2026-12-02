@@ -36,20 +36,27 @@ export function validerBoutgifterEnBolig(input: {
     const feilmeldinger: BoutgifterEnBoligFeilmeldinger = {};
     const validerBeløp = (
         verdi: number | undefined,
-        felt: keyof BoutgifterEnBoligFeilmeldinger
+        felt: keyof BoutgifterEnBoligFeilmeldinger,
+        tillatBeløpetNull: boolean
     ): void => {
-        if (!verdi) {
+        if (verdi === undefined) {
             feilmeldinger[felt] = 'Du må oppgi boligutgiften';
             return;
         }
 
-        if (!Number.isInteger(verdi) || verdi < 0) {
-            feilmeldinger[felt] = 'Beløpet må være større enn 0';
+        if (tillatBeløpetNull) {
+            if (!Number.isInteger(verdi) || verdi < 0) {
+                feilmeldinger[felt] = 'Beløpet kan ikke være negativt';
+            }
+        } else {
+            if (!Number.isInteger(verdi) || verdi <= 0) {
+                feilmeldinger[felt] = 'Beløpet må være større enn 0';
+            }
         }
     };
 
-    validerBeløp(input.utgiftHjemsted, 'utgiftHjemsted');
-    validerBeløp(input.utgiftAktivitetssted, 'utgiftAktivitetssted');
+    validerBeløp(input.utgiftHjemsted, 'utgiftHjemsted', true);
+    validerBeløp(input.utgiftAktivitetssted, 'utgiftAktivitetssted', false);
 
     if (
         Object.keys(feilmeldinger).length > 0 ||
@@ -87,7 +94,7 @@ const EndreBoutgifterEnBolig: FC<Props> = ({
         <HStack gap="space-16" align="start">
             <FeilmeldingMaksBredde $maxWidth={180}>
                 <TextField
-                    label="Utgift bolig på hjemsted pr mnd"
+                    label="Tidligere utgifter bolig på hjemsted pr mnd"
                     size="small"
                     value={harTallverdi(utgiftHjemsted) ? utgiftHjemsted : ''}
                     autoComplete="off"

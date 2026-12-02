@@ -51,7 +51,7 @@ const LesevisningVilkår: FC<{
                         {vilkår.boutgifterEnBolig ? (
                             <>
                                 <BodyShort size="small">
-                                    Utgift bolig på hjemsted pr mnd
+                                    Tidligere utgifter bolig på hjemsted pr mnd
                                     <br />
                                     kr{' '}
                                     {formaterTallMedTusenSkilleEllerStrek(
