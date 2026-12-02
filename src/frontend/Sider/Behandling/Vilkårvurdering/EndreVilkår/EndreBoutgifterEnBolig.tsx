@@ -39,17 +39,17 @@ export function validerBoutgifterEnBolig(input: {
         felt: keyof BoutgifterEnBoligFeilmeldinger,
         tillatBeløpetNull: boolean
     ): void => {
-        if (!verdi) {
+        if (verdi === undefined) {
             feilmeldinger[felt] = 'Du må oppgi boligutgiften';
             return;
         }
 
         if (tillatBeløpetNull) {
-            if (!Number.isInteger(verdi) || verdi <= 0) {
+            if (!Number.isInteger(verdi) || verdi < 0) {
                 feilmeldinger[felt] = 'Beløpet kan ikke være negativt';
             }
         } else {
-            if (!Number.isInteger(verdi) || verdi < 0) {
+            if (!Number.isInteger(verdi) || verdi <= 0) {
                 feilmeldinger[felt] = 'Beløpet må være større enn 0';
             }
         }
