@@ -34,6 +34,13 @@ export const UnntakFraOffentligTransportDetaljer: React.FC<{
             />
         )}
 
+        {unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr?.trim() && (
+            <SøknadInfoFelt
+                label="Hvilket nødvendig utstyr skal du frakte?"
+                value={unntakFraOffentligTransport.beskrivelseAvNødvendigUtstyr}
+            />
+        )}
+
         {unntakFraOffentligTransport.leveringOgHentingIBarnehage && (
             <>
                 <SøknadInfoFelt
