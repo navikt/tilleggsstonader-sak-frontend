@@ -298,7 +298,13 @@ function OpprettFørstegangsbehandling({ stønadstype }: { stønadstype: Stønad
                             </CheckboxGroup>
                         )}
                         <Feilmelding feil={feilmelding} />
-                        <Button variant={'primary'} size={'small'} onClick={opprettBehandling}>
+                        <Button
+                            variant={'primary'}
+                            size={'small'}
+                            onClick={opprettBehandling}
+                            disabled={opprettBehandlingResponse.status === RessursStatus.HENTER}
+                            loading={opprettBehandlingResponse.status === RessursStatus.HENTER}
+                        >
                             Opprett førstegangsbehandling
                         </Button>
                     </>
