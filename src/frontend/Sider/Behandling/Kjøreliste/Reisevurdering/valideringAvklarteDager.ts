@@ -1,5 +1,6 @@
 import { FormErrors } from '../../../../hooks/felles/useFormState';
 import {
+    AvklartKjørtDagStatus,
     GodkjentGjennomførtKjøring,
     RedigerbarAvklartDag,
     UkeVurdering,
@@ -18,6 +19,14 @@ export const validerAvklarteDager = (
             parkeringsutgift: undefined,
             begrunnelse: undefined,
         };
+
+        const originalDag = uke.dager.find((dag) => dag.dato === avklartDag.dato);
+        if (
+            originalDag?.erDagSlettet ||
+            originalDag?.avklartDag?.avklartKjørtDagStatus === AvklartKjørtDagStatus.SLETTET
+        ) {
+            return feil;
+        }
 
         if (avklartDag.godkjentGjennomførtKjøring === GodkjentGjennomførtKjøring.IKKE_VURDERT) {
             return {

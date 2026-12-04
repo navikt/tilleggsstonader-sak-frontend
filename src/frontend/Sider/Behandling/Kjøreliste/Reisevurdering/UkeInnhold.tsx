@@ -68,7 +68,10 @@ export const UkeInnhold: FC<{
 
         const redigerbareDagerSomSkalLagres = redigerbareDager.filter((dag) => {
             const originalDag = uke.dager.find((d) => d.dato === dag.dato);
-            return originalDag?.avklartDag?.avklartKjørtDagStatus !== AvklartKjørtDagStatus.SLETTET;
+            return (
+                !originalDag?.erDagSlettet &&
+                originalDag?.avklartDag?.avklartKjørtDagStatus !== AvklartKjørtDagStatus.SLETTET
+            );
         });
 
         request<UkeVurdering, RedigerbarAvklartDag[]>(
