@@ -24,8 +24,13 @@ const utledTildeltRessurs = (oppgave: Oppgave, saksbehandler: Saksbehandler) => 
 
 const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
     const { saksbehandler } = useApp();
-    const { settFeilmeldingHåndterOppgave, oppdaterOppgaveEtterOppdatering, laster, settLaster } =
-        useOppgave();
+    const {
+        settFeilmeldingHåndterOppgave,
+        oppdaterOppgaveEtterOppdatering,
+        laster,
+        settLaster,
+        oppgaveRequest,
+    } = useOppgave();
 
     const [anker, settAnker] = useState<Element | null>(null);
 
@@ -82,6 +87,10 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             </Table.DataCell>
             <Table.DataCell>{oppgave.navn}</Table.DataCell>
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
+            {oppgaveRequest.oppgaverPåVent && <Table.DataCell>{oppgave.venterPå}</Table.DataCell>}
+            {oppgaveRequest.oppgaverPåVent && (
+                <Table.DataCell>{oppgave.sattPåVentAv}</Table.DataCell>
+            )}
             <Table.DataCell>
                 <Oppgaveknapp
                     oppgave={oppgave}

@@ -80,6 +80,8 @@ export interface Oppgave {
     sendtTilTotrinnskontrollAv?: string;
     erOpphør: boolean;
     erKjøreliste: boolean;
+    venterPå?: string;
+    sattPåVentAv?: string;
 }
 
 export interface IOppgaveIdent {

@@ -196,6 +196,17 @@ export const Oppgavefiltrering = () => {
                     Vis kun aktivitetspenger
                 </Switch>
             )}
+
+            {oppgaveRequest.oppgaverPåVent && (
+                <Switch
+                    checked={kunAktivitetspenger}
+                    onChange={håndterKunAktivitetspenger}
+                    size="small"
+                >
+                    Inkluder behandlinger som venter på annen behandling
+                </Switch>
+            )}
+
             <div className={styles.knappWrapper}>
                 <Button onClick={sjekkFeilOgHentOppgaver} type={'submit'} size="small">
                     Hent oppgaver
