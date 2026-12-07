@@ -61,7 +61,7 @@ export const Behandlingsoversikt: React.FC<{ fagsakPersonId: string }> = ({ fags
                                 hentBehandlinger={rekjørHentBehandlinger}
                                 hentKlagebehandlinger={rekjørHentKlagebehandlinger}
                                 gjelderTema="TSO"
-                                visKjørelisteInfoSwitch={true}
+                                visKjørelisteDetaljerSwitch={true}
                             />
                         )}
                         {behandlingsoversikt.dagligReiseTsr && (
@@ -71,7 +71,7 @@ export const Behandlingsoversikt: React.FC<{ fagsakPersonId: string }> = ({ fags
                                 hentBehandlinger={rekjørHentBehandlinger}
                                 hentKlagebehandlinger={rekjørHentKlagebehandlinger}
                                 gjelderTema="TSR"
-                                visKjørelisteInfoSwitch={true}
+                                visKjørelisteDetaljerSwitch={true}
                             />
                         )}
                         {behandlingsoversikt.reiseTilSamlingTso && (

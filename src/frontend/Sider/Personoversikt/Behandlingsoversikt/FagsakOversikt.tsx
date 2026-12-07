@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { BodyShort, Heading, HStack, Switch, Tag } from '@navikt/ds-react';
 
@@ -23,7 +23,7 @@ interface Props {
     hentBehandlinger: () => void;
     hentKlagebehandlinger: () => void;
     gjelderTema: 'TSO' | 'TSR';
-    visKjørelisteInfoSwitch?: boolean;
+    visKjørelisteDetaljerSwitch?: boolean;
 }
 
 export const FagsakOversikt: React.FC<Props> = ({
@@ -32,7 +32,6 @@ export const FagsakOversikt: React.FC<Props> = ({
     hentBehandlinger,
     hentKlagebehandlinger,
     gjelderTema,
-    visKjørelisteInfoSwitch = false,
 }) => {
     const { saksbehandler, appEnv } = useApp();
     const { personopplysninger } = usePersonopplysninger();
@@ -52,6 +51,8 @@ export const FagsakOversikt: React.FC<Props> = ({
         appEnv
     );
 
+    const [visNyeKjøresliter, setvisNyeKjøresliter] = useState(false);
+
     return (
         <div className={styles.container}>
             <HStack className={styles.tittelLinje}>
@@ -65,12 +66,19 @@ export const FagsakOversikt: React.FC<Props> = ({
                     </Tag>
                 )}
                 {stønadstype === 'DAGLIG_REISE_TSO' || stønadstype === 'DAGLIG_REISE_TSR' ? (
-                    <Switch>Vis kjørelistedestaljer</Switch>
+                    <Switch
+                        position="right"
+                        size="small"
+                        checked={visNyeKjøresliter}
+                        onChange={() => setvisNyeKjøresliter((prev) => !prev)}
+                    >
+                        Vis kjørelistedestaljer
+                    </Switch>
                 ) : null}
             </HStack>
             <BehandlingTabell
                 tabellbehandlinger={tabellbehandlinger}
-                visKjørelisteInfoSwitch={visKjørelisteInfoSwitch}
+                visNyeKjøresliter={visNyeKjøresliter}
             />
             {kanOppretteBehandling && (
                 <OpprettNyBehandlingModal
