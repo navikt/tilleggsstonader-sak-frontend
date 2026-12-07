@@ -55,26 +55,30 @@ export const FagsakOversikt: React.FC<Props> = ({
 
     return (
         <div className={styles.container}>
-            <HStack className={styles.tittelLinje}>
-                <Heading size="small" level="3">
-                    {stønadstypeTilTekst[stønadstype]}
-                </Heading>
-                <BodyShort size="small">(Saksnummer: {eksternFagsakId})</BodyShort>
-                {erLøpende && (
-                    <Tag data-color="info" variant={'outline'} size={'small'}>
-                        Løpende
-                    </Tag>
-                )}
-                {stønadstype === 'DAGLIG_REISE_TSO' || stønadstype === 'DAGLIG_REISE_TSR' ? (
-                    <Switch
-                        position="right"
-                        size="small"
-                        checked={visNyeKjøresliter}
-                        onChange={() => setvisNyeKjøresliter((prev) => !prev)}
-                    >
-                        Vis kjørelistedestaljer
-                    </Switch>
-                ) : null}
+            <HStack gap="space-128" justify="start">
+                <HStack className={styles.tittelLinje}>
+                    <Heading size="small" level="3">
+                        {stønadstypeTilTekst[stønadstype]}
+                    </Heading>
+                    <BodyShort size="small">(Saksnummer: {eksternFagsakId})</BodyShort>
+                    {erLøpende && (
+                        <Tag data-color="info" variant={'outline'} size={'small'}>
+                            Løpende
+                        </Tag>
+                    )}
+                </HStack>
+                <HStack className={styles.switchContainer}>
+                    {stønadstype === 'DAGLIG_REISE_TSO' || stønadstype === 'DAGLIG_REISE_TSR' ? (
+                        <Switch
+                            position="left"
+                            size="small"
+                            checked={visNyeKjøresliter}
+                            onChange={() => setvisNyeKjøresliter((prev) => !prev)}
+                        >
+                            Vis kjørelistedestaljer
+                        </Switch>
+                    ) : null}
+                </HStack>
             </HStack>
             <BehandlingTabell
                 tabellbehandlinger={tabellbehandlinger}
