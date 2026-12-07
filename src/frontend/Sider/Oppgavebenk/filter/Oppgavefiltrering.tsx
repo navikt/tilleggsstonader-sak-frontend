@@ -34,7 +34,13 @@ import {
 
 export const Oppgavefiltrering = () => {
     const { saksbehandler, appEnv } = useApp();
-    const { oppgaveRequest, settOppgaveRequest, hentOppgaver } = useOppgave();
+    const {
+        oppgaveRequest,
+        settOppgaveRequest,
+        hentOppgaver,
+        inkluderOppgaverSomVenterPåAnnenBehandling,
+        settInkluderOppgaverSomVenterPåAnnenBehandling,
+    } = useOppgave();
     const kanBehandleAktivitetspenger = useFlag(Toggle.KAN_BEHANDLE_AKTIVITETSPENGER);
 
     const gyldigeEnheterForSaksbehandler = hentEnheterSaksbehandlerHarTilgangTil(
@@ -77,6 +83,7 @@ export const Oppgavefiltrering = () => {
         });
         lagreTilLocalStorage(oppgaveRequestKey(saksbehandler.navIdent), tomOppgaveRequest);
         settOppgaveRequest(tomOppgaveRequest);
+        settInkluderOppgaverSomVenterPåAnnenBehandling(true);
     };
 
     const kunAktivitetspenger = erAktivitetspengerBehandlingstype(oppgaveRequest.behandlingstype);
@@ -112,6 +119,10 @@ export const Oppgavefiltrering = () => {
                 erKlageValgt ? OppgaveBehandlingstype.Klage : undefined
             );
         }
+    };
+
+    const håndterVenterPåAnnenBehandling = (e: ChangeEvent<HTMLInputElement>) => {
+        settInkluderOppgaverSomVenterPåAnnenBehandling(e.target.checked);
     };
 
     return (
@@ -199,8 +210,8 @@ export const Oppgavefiltrering = () => {
 
             {oppgaveRequest.oppgaverPåVent && (
                 <Switch
-                    checked={kunAktivitetspenger}
-                    onChange={håndterKunAktivitetspenger}
+                    checked={inkluderOppgaverSomVenterPåAnnenBehandling}
+                    onChange={håndterVenterPåAnnenBehandling}
                     size="small"
                 >
                     Inkluder behandlinger som venter på annen behandling
