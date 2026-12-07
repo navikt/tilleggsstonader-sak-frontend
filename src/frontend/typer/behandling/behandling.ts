@@ -12,6 +12,7 @@ export interface Behandling {
     forrigeIverksatteBehandlingId?: string;
     fagsakId: string;
     fagsakPersonId: string;
+    eksternFagsakId: string;
     steg: Steg;
     type: BehandlingType;
     status: BehandlingStatus;

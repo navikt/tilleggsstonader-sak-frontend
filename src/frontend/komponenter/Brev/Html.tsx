@@ -13,6 +13,7 @@ export const lagHtmlStringAvBrev = (props: Props): string =>
 interface Props {
     navn: string;
     personIdent: string;
+    saksnummer: string | undefined;
     mal: MalStruktur;
     inkluderteDelmaler: Record<string, boolean>;
     valgfelt: Partial<Record<string, Record<string, Valg>>>;
@@ -29,6 +30,7 @@ const brevdatoPlaceholder = 'BREVDATO_PLACEHOLDER';
 const HtmlBrev: React.FC<Props> = ({
     navn,
     personIdent,
+    saksnummer,
     valgfelt,
     variabler,
     fritekst,
@@ -76,6 +78,7 @@ const HtmlBrev: React.FC<Props> = ({
                             <div className="personinfo">
                                 <div>Navn: {navn}</div>
                                 <div>Fødselsnummer: {personIdent}</div>
+                                {saksnummer && <div>Saksnummer: {saksnummer}</div>}
                             </div>
                         </div>
                     </div>

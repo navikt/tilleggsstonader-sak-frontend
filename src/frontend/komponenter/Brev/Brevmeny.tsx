@@ -168,6 +168,7 @@ export const Brevmeny: React.FC<Props> = ({
             html: lagHtmlStringAvBrev({
                 navn: personopplysninger.navn.visningsnavn,
                 personIdent: personopplysninger.personIdent,
+                saksnummer: behandling?.eksternFagsakId,
                 fritekst: fritekst,
                 inkluderteDelmaler: inkluderteDelmaler,
                 mal: mal,
