@@ -342,6 +342,9 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
     };
 
     const aktive = initierAktiveDelvilkår(svar, regelstruktur);
+    const børVurdereOverføringTilNay =
+        aktive.includes(RegelIdFlytting.ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE) &&
+        svar[RegelIdFlytting.ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE]?.svar === 'NEI';
     const manglerMålgruppeForEnsligForsørgerEllerGjenlevende =
         svar[RegelIdFlytting.HVILKEN_FORBINDELSE_FLYTTER_BRUKER]?.svar ===
             'ENSLIG_FORSØRGER_ELLER_GJENLEVENDE_STARTER_I_ARBEID' &&
@@ -434,6 +437,19 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
                         />
                     );
                 })}
+                {børVurdereOverføringTilNay && (
+                    <LocalAlert status="warning" size="small">
+                        <LocalAlert.Header>
+                            <LocalAlert.Title>Vurder overføring til Nay</LocalAlert.Title>
+                        </LocalAlert.Header>
+                        <LocalAlert.Content>
+                            Siden søknaden er mottatt etter at flyttingen er skjedd, bruker ikke kan
+                            påberope seg manglende informasjon fra Nav, og bruker ikke er fra et
+                            annet land og formidlet i arbeid, så bør du vurdere om denne saken skal
+                            overføres til Nay for vurdering.
+                        </LocalAlert.Content>
+                    </LocalAlert>
+                )}
                 <Faktafelter
                     fakta={fakta}
                     settFakta={settFakta}
