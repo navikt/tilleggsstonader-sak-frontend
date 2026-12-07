@@ -1,5 +1,6 @@
 import { Enheter, FortroligEnhet, IkkeFortroligEnhet } from './enhet';
 import { Oppgavetype, Prioritet } from './oppgavetema';
+import { ÅrsakSettPåVent } from '../../../komponenter/SettPåVent/typer';
 
 export interface OppgaveRequest {
     behandlingstema?: Behandlingstema;
@@ -80,8 +81,9 @@ export interface Oppgave {
     sendtTilTotrinnskontrollAv?: string;
     erOpphør: boolean;
     erKjøreliste: boolean;
-    venterPå?: string;
+    venterPå?: ÅrsakSettPåVent[];
     sattPåVentAv?: string;
+    sattPåventKommentar?: string;
 }
 
 export interface IOppgaveIdent {
