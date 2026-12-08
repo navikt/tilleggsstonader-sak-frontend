@@ -8,12 +8,10 @@ import {
     VilkårReiseOppstartAvslutningHjemreise,
 } from './typer/vilkårReiseOppstartAvslutningHjemreise';
 import { useSteg } from '../../../../context/StegContext';
-import { Aktivitet } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 
 interface Props {
     vilkår: VilkårReiseOppstartAvslutningHjemreise;
-    aktivitet: Aktivitet;
     redigerer: boolean;
     redigererAnnetVilkår: boolean;
     startRedigering: () => boolean;
@@ -24,7 +22,6 @@ interface Props {
 
 export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = ({
     vilkår,
-    aktivitet,
     redigerer,
     startRedigering,
     avsluttRedigering,
@@ -61,7 +58,6 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
             {erStegRedigerbart && redigerer ? (
                 <EndreVilkårReiseOppstartAvslutningHjemreise
                     vilkår={vilkår}
-                    aktivitet={aktivitet}
                     lagre={lagre}
                     slett={slett}
                     avsluttRedigering={avsluttRedigering}

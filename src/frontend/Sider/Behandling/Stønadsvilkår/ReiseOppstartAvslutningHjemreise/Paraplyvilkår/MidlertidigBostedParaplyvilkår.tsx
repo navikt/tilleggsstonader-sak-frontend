@@ -205,7 +205,6 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
                     )}
                     {vilkår && (
                         <ReiserIParaplyvilkår
-                            aktivitet={aktivitet}
                             paraplyvilkår={vilkår}
                             kanLeggeTilReise={!redigerer}
                             redigeringslås={redigeringslås}

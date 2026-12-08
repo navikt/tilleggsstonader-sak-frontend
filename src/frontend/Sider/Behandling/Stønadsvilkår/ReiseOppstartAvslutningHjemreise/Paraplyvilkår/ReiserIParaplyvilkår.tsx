@@ -3,7 +3,6 @@ import React from 'react';
 import { VStack } from '@navikt/ds-react';
 
 import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
-import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { NyttVilkårReiseOppstartAvslutningHjemreise } from '../EndreVilkår/NyttVilkårReiseOppstartAvslutningHjemreise';
 import {
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
@@ -13,11 +12,10 @@ import {
 import { VisEllerEndreVilkårReiseOppstartAvslutningHjemreise } from '../VisEllerEndreVilkårReiseOppstartAvslutningHjemreise';
 
 export const ReiserIParaplyvilkår: React.FC<{
-    aktivitet: Aktivitet;
     paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
     kanLeggeTilReise: boolean;
     redigeringslås: RedigeringslåsROAH;
-}> = ({ aktivitet, paraplyvilkår, kanLeggeTilReise, redigeringslås }) => {
+}> = ({ paraplyvilkår, kanLeggeTilReise, redigeringslås }) => {
     const { lagreNyttVilkår, oppdaterVilkår, slettVilkår } =
         useVilkårReiseOppstartAvslutningHjemreise();
 
@@ -40,7 +38,6 @@ export const ReiserIParaplyvilkår: React.FC<{
                 <VisEllerEndreVilkårReiseOppstartAvslutningHjemreise
                     key={reise.id}
                     vilkår={reise}
-                    aktivitet={aktivitet}
                     redigerer={redigererId === reise.id}
                     redigererAnnetVilkår={redigererId !== undefined && redigererId !== reise.id}
                     startRedigering={() => startRedigering(reise.id)}
@@ -51,7 +48,6 @@ export const ReiserIParaplyvilkår: React.FC<{
             ))}
             {kanLeggeTilReise && (
                 <NyttVilkårReiseOppstartAvslutningHjemreise
-                    aktivitet={aktivitet}
                     leggerTilNyttVilkår={redigererId === nyReiseId}
                     startRedigering={() => startRedigering(nyReiseId)}
                     avsluttRedigering={avsluttRedigering}
