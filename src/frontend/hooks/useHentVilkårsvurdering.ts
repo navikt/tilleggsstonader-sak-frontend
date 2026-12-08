@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
 import { useBehandling } from '../context/BehandlingContext';
-import { vilkårFraAktiviteter } from '../context/VilkårReiseOppstartAvslutningHjemreiseContext/utils';
+import { paraplyvilkårFraAktiviteter } from '../context/VilkårReiseOppstartAvslutningHjemreiseContext/utils';
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
 import {
-    AktivitetMedReiser,
-    VilkårROAH,
+    AktivitetMedParaplyvilkår,
+    ParaplyvilkårReiseOppstartAvslutningHjemreise,
 } from '../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
 import { Vilkårsvurdering } from '../Sider/Behandling/vilkår';
@@ -111,23 +111,23 @@ export const useHentVilkårReiseTilSamling = (): {
 };
 
 export const useHentVilkårReiseOppstartAvslutningHjemreise = (): {
-    eksisterendeVilkår: Ressurs<VilkårROAH[]>;
+    eksisterendeVilkår: Ressurs<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>;
 } => {
     const { request } = useApp();
     const { behandling } = useBehandling();
 
     const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårROAH[]>>(byggTomRessurs());
+        useState<Ressurs<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>>(byggTomRessurs());
 
     const hentEksisterendeVilkår = useCallback(() => {
-        // Backend grupperer reisene per aktivitet. Vi flater ut til en enkel liste, og grupperer på nytt
-        // for visning basert på aktivitetene i konteksten.
-        request<AktivitetMedReiser[], null>(
+        request<AktivitetMedParaplyvilkår[], null>(
             `/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/${behandling.id}`,
             'GET'
         ).then((respons) => {
             if (respons.status === RessursStatus.SUKSESS) {
-                settEksisterendeVilkår(byggRessursSuksess(vilkårFraAktiviteter(respons.data)));
+                settEksisterendeVilkår(
+                    byggRessursSuksess(paraplyvilkårFraAktiviteter(respons.data))
+                );
             } else {
                 settEksisterendeVilkår(respons);
             }

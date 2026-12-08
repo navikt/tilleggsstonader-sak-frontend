@@ -6,6 +6,7 @@ import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../conte
 import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { NyttVilkårReiseOppstartAvslutningHjemreise } from '../EndreVilkår/NyttVilkårReiseOppstartAvslutningHjemreise';
 import {
+    LagreVilkårFunksjon,
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
     RedigeringslåsROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
@@ -17,20 +18,21 @@ export const ReiserIParaplyvilkår: React.FC<{
     kanLeggeTilReise: boolean;
     redigeringslås: RedigeringslåsROAH;
 }> = ({ aktivitet, paraplyvilkår, kanLeggeTilReise, redigeringslås }) => {
-    const {
-        reiser: alleReiser,
-        lagreNyttVilkår,
-        oppdaterVilkår,
-        slettVilkår,
-    } = useVilkårReiseOppstartAvslutningHjemreise();
+    const { lagreNyttVilkår, oppdaterVilkår, slettVilkår } =
+        useVilkårReiseOppstartAvslutningHjemreise();
 
     const { redigererId, startRedigering, avsluttRedigering } = redigeringslås;
     const nyReiseId = `ny-reise-${paraplyvilkår.id}`;
+    const globalId = paraplyvilkår.globalId;
 
-    // Vilkår uten globalId kan ikke refereres til, så de har ingen reiser
-    const reiser = paraplyvilkår.globalId
-        ? alleReiser.filter((vilkår) => vilkår.parentVilkår === paraplyvilkår.globalId)
-        : [];
+    if (!globalId) return null;
+
+    const lagreMedParentVilkår = (vilkår: Parameters<LagreVilkårFunksjon>[0]) => ({
+        ...vilkår,
+        parentVilkår: globalId,
+    });
+
+    const reiser = paraplyvilkår.reiser;
 
     return (
         <VStack gap="space-16">
@@ -43,12 +45,7 @@ export const ReiserIParaplyvilkår: React.FC<{
                     redigererAnnetVilkår={redigererId !== undefined && redigererId !== reise.id}
                     startRedigering={() => startRedigering(reise.id)}
                     avsluttRedigering={avsluttRedigering}
-                    lagre={(vilkår) =>
-                        oppdaterVilkår(reise.id, {
-                            ...vilkår,
-                            parentVilkår: paraplyvilkår.globalId,
-                        })
-                    }
+                    lagre={(vilkår) => oppdaterVilkår(reise.id, lagreMedParentVilkår(vilkår))}
                     slett={slettVilkår}
                 />
             ))}
@@ -58,9 +55,7 @@ export const ReiserIParaplyvilkår: React.FC<{
                     leggerTilNyttVilkår={redigererId === nyReiseId}
                     startRedigering={() => startRedigering(nyReiseId)}
                     avsluttRedigering={avsluttRedigering}
-                    lagre={(vilkår) =>
-                        lagreNyttVilkår({ ...vilkår, parentVilkår: paraplyvilkår.globalId })
-                    }
+                    lagre={(vilkår) => lagreNyttVilkår(lagreMedParentVilkår(vilkår))}
                 />
             )}
         </VStack>

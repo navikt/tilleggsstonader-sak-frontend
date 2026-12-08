@@ -2,7 +2,6 @@ import React from 'react';
 
 import { BodyShort, HStack, Label } from '@navikt/ds-react';
 
-import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
 import { PeriodeStatus } from '../../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 import { Vilkårsresultat } from '../../../vilkår';
 import { RegelIdROAH } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
@@ -27,13 +26,8 @@ const erPgaSærligBehov = (reise: VilkårReiseOppstartAvslutningHjemreise) =>
 export const AntallHjemreiser: React.FC<{
     paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
 }> = ({ paraplyvilkår }) => {
-    const { reiser } = useVilkårReiseOppstartAvslutningHjemreise();
-
-    if (!paraplyvilkår.globalId) return null;
-
-    const hjemreiser = reiser.filter(
+    const hjemreiser = paraplyvilkår.reiser.filter(
         (reise) =>
-            reise.parentVilkår === paraplyvilkår.globalId &&
             reise.fakta.typeReiseformål === 'HJEMREISE' &&
             reise.resultat === Vilkårsresultat.OPPFYLT &&
             (reise.status as string) !== PeriodeStatus.SLETTET

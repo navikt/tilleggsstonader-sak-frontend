@@ -1,4 +1,5 @@
 import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
+import { VilkårBase } from '../../../vilkår';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
@@ -15,12 +16,11 @@ import {
 import {
     SvarVilkårReiseOppstartAvslutningHjemreise,
     TypeReiseformål,
-    VilkårROAH,
     VilkårReiseOppstartAvslutningHjemreise,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 export const initierSvar = (
-    eksisterendeVilkår: VilkårROAH | undefined
+    eksisterendeVilkår: VilkårBase | undefined
 ): SvarVilkårReiseOppstartAvslutningHjemreise => {
     if (!eksisterendeVilkår) {
         return tomtSvar;

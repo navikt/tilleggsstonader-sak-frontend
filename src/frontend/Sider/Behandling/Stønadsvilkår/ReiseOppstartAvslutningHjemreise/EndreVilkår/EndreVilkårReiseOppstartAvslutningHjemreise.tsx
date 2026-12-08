@@ -61,7 +61,6 @@ interface Props {
 
 export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
     vilkår,
-    aktivitet,
     lagre,
     slett,
     avsluttRedigering,
@@ -147,7 +146,6 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         const response = await lagre({
             fom: periode.fom,
             tom: typeReiseformål === 'HJEMREISE' ? periode.tom : periode.fom,
-            aktivitetId: aktivitet.globalId,
             reiseId: reiseId,
             type: 'REISEVILKÅR',
             svar: svar,

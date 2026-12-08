@@ -2,28 +2,23 @@ import { useState } from 'react';
 
 import constate from 'constate';
 
-import { fjernVilkårFraListe, oppdaterVilkårIListe, vilkårFraAktiviteter } from './utils';
+import { byttUtParaplyvilkår, fjernParaplyvilkår } from './utils';
 import { Aktivitet } from '../../Sider/Behandling/Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { RegelstrukturROAH } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
-    AktivitetMedReiser,
-    erParaplyvilkår,
-    erReise,
     LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise,
     LagreNyttVilkårReiseOppstartAvslutningHjemreise,
     LagreVilkårROAH,
     SlettVilkårReiseOppstartAvslutningHjemreiseRequest,
     SlettVilkårReiseOppstartAvslutningHjemreiseRespons,
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
-    VilkårROAH,
-    VilkårReiseOppstartAvslutningHjemreise,
 } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 import { RessursFeilet, RessursStatus, RessursSuksess } from '../../typer/ressurs';
 import { useApp } from '../AppContext';
 import { useBehandling } from '../BehandlingContext';
 
 interface Props {
-    eksisterendeVilkår: VilkårROAH[];
+    eksisterendeVilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise[];
     regelstruktur: RegelstrukturROAH;
     aktiviteter: Aktivitet[];
 }
@@ -31,17 +26,16 @@ interface Props {
 type LagreRespons<T> = Promise<RessursSuksess<T> | RessursFeilet>;
 
 interface UseVilkårReiseOppstartAvslutningHjemreiseResponse {
-    reiser: VilkårReiseOppstartAvslutningHjemreise[];
     paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise[];
     regelstruktur: RegelstrukturROAH;
     aktiviteter: Aktivitet[];
     lagreNyttVilkår: (
         nyttVilkår: LagreNyttVilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<VilkårReiseOppstartAvslutningHjemreise>;
+    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
     oppdaterVilkår: (
         vilkårId: string,
         vilkårSomSkalOppdateres: LagreNyttVilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<VilkårReiseOppstartAvslutningHjemreise>;
+    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
     lagreNyttParaplyvilkår: (
         nyttVilkår: LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise
     ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
@@ -69,32 +63,19 @@ export const [
         const { request } = useApp();
         const { behandling } = useBehandling();
 
-        const [vilkårsett, settVilkårsett] = useState<VilkårROAH[]>(eksisterendeVilkår);
+        const [vilkårsett, settVilkårsett] =
+            useState<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>(eksisterendeVilkår);
 
         const url = `/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/${behandling.id}`;
 
-        const hentVilkårPåNytt = async () => {
-            const respons = await request<AktivitetMedReiser[], null>(url, 'GET');
+        const lagre = async (vilkår: LagreVilkårROAH, vilkårId?: string) => {
+            const respons = await request<
+                ParaplyvilkårReiseOppstartAvslutningHjemreise,
+                LagreVilkårROAH
+            >(vilkårId ? `${url}/${vilkårId}` : url, vilkårId ? 'PUT' : 'POST', vilkår);
 
             if (respons.status === RessursStatus.SUKSESS) {
-                settVilkårsett(vilkårFraAktiviteter(respons.data));
-            }
-        };
-
-        const lagre = async <T extends VilkårROAH>(vilkår: LagreVilkårROAH, vilkårId?: string) => {
-            const respons = await request<T, LagreVilkårROAH>(
-                vilkårId ? `${url}/${vilkårId}` : url,
-                vilkårId ? 'PUT' : 'POST',
-                vilkår
-            );
-
-            if (respons.status === RessursStatus.SUKSESS) {
-                settVilkårsett((prev) =>
-                    vilkårId ? oppdaterVilkårIListe(prev, respons.data) : [...prev, respons.data]
-                );
-                if (vilkårId && erParaplyvilkår(respons.data)) {
-                    await hentVilkårPåNytt();
-                }
+                settVilkårsett((prev) => byttUtParaplyvilkår(prev, respons.data));
             }
 
             return respons;
@@ -107,31 +88,24 @@ export const [
             >(`${url}/${vilkårId}`, 'DELETE', { kommentar: slettetKommentar });
 
             if (respons.status === RessursStatus.SUKSESS) {
-                if (respons.data.slettetPermanent) {
-                    settVilkårsett((prev) => fjernVilkårFraListe(prev, vilkårId));
-                } else {
-                    settVilkårsett((prev) => oppdaterVilkårIListe(prev, respons.data.vilkår));
-                }
-                if (erParaplyvilkår(respons.data.vilkår)) {
-                    await hentVilkårPåNytt();
-                }
+                settVilkårsett((prev) =>
+                    respons.data.paraplyvilkår
+                        ? byttUtParaplyvilkår(prev, respons.data.paraplyvilkår)
+                        : fjernParaplyvilkår(prev, respons.data.vilkårId)
+                );
             }
 
             return respons;
         };
 
         return {
-            reiser: vilkårsett.filter(erReise),
-            paraplyvilkår: vilkårsett.filter(erParaplyvilkår),
+            paraplyvilkår: vilkårsett,
             regelstruktur,
             aktiviteter,
-            lagreNyttVilkår: (vilkår) => lagre<VilkårReiseOppstartAvslutningHjemreise>(vilkår),
-            oppdaterVilkår: (vilkårId, vilkår) =>
-                lagre<VilkårReiseOppstartAvslutningHjemreise>(vilkår, vilkårId),
-            lagreNyttParaplyvilkår: (vilkår) =>
-                lagre<ParaplyvilkårReiseOppstartAvslutningHjemreise>(vilkår),
-            oppdaterParaplyvilkår: (vilkårId, vilkår) =>
-                lagre<ParaplyvilkårReiseOppstartAvslutningHjemreise>(vilkår, vilkårId),
+            lagreNyttVilkår: (vilkår) => lagre(vilkår),
+            oppdaterVilkår: (vilkårId, vilkår) => lagre(vilkår, vilkårId),
+            lagreNyttParaplyvilkår: (vilkår) => lagre(vilkår),
+            oppdaterParaplyvilkår: (vilkårId, vilkår) => lagre(vilkår, vilkårId),
             slettVilkår,
         };
     }
