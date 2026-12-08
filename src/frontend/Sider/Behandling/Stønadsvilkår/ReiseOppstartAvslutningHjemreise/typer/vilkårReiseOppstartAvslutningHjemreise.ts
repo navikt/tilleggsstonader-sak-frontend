@@ -20,6 +20,10 @@ export interface ParaplyvilkårReiseOppstartAvslutningHjemreise extends VilkårB
     reiser: VilkårReiseOppstartAvslutningHjemreise[];
 }
 
+export const erReisevilkår = (
+    vilkår: VilkårReiseOppstartAvslutningHjemreise | ParaplyvilkårReiseOppstartAvslutningHjemreise
+): vilkår is VilkårReiseOppstartAvslutningHjemreise => 'reiseId' in vilkår;
+
 export type TypeReiseOppstartAvslutningHjemreise =
     'OFFENTLIG_TRANSPORT' | 'PRIVAT_BIL' | 'UBESTEMT';
 

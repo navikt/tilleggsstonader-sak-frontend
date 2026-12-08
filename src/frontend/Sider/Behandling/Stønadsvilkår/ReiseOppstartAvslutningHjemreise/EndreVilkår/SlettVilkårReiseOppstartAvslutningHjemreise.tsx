@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilkårModal';
 import {
+    erReisevilkår,
     SlettVilkårFunksjon,
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
     VilkårReiseOppstartAvslutningHjemreise,
@@ -35,9 +36,9 @@ export const SlettVilkårReiseOppstartAvslutningHjemreise: FC<EndreVilkårProps>
                 avsluttRedigering={avsluttRedigering}
                 kanSlettesPermanent={lagretVilkår?.status === 'NY'}
                 slettVilkår={slettLagretVilkår}
-                metadataLabel={'reiseId' in lagretVilkår ? 'Reiseformål' : 'Vilkår'}
+                metadataLabel={erReisevilkår(lagretVilkår) ? 'Reiseformål' : 'Vilkår'}
                 metadata={
-                    'reiseId' in lagretVilkår
+                    erReisevilkår(lagretVilkår)
                         ? (lagretVilkår.fakta.typeReiseformål ?? '-')
                         : 'Midlertidig bosted'
                 }
