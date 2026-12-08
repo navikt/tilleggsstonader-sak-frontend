@@ -55,7 +55,7 @@ export const FagsakOversikt: React.FC<Props> = ({
 
     return (
         <div className={styles.container}>
-            <HStack gap="space-128" justify="start">
+            <HStack gap="space-40" justify="start">
                 <HStack className={styles.tittelLinje}>
                     <Heading size="small" level="3">
                         {stønadstypeTilTekst[stønadstype]}
@@ -67,7 +67,7 @@ export const FagsakOversikt: React.FC<Props> = ({
                         </Tag>
                     )}
                 </HStack>
-                <HStack className={styles.switchContainer}>
+                <HStack>
                     {stønadstype === 'DAGLIG_REISE_TSO' || stønadstype === 'DAGLIG_REISE_TSR' ? (
                         <Switch
                             position="left"

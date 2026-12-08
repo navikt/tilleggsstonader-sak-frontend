@@ -104,7 +104,7 @@ const BehandlingTabell: React.FC<Props> = ({ tabellbehandlinger, visNyeKjøresli
                             {visNyeKjøresliter === true && (
                                 <Table.DataCell>
                                     {behandling.type === BehandlingType.KJØRELISTE
-                                        ? `Levert kjøreliste for uke: ${behandling.nyKjørelisteUker?.join(', ')}`
+                                        ? `Levert kjøreliste for uke: ${behandling.nyeKjørelisteUker?.join(', ')}`
                                         : ''}
                                 </Table.DataCell>
                             )}

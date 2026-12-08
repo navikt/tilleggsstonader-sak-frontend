@@ -46,7 +46,7 @@ export interface BehandlingDetaljer {
     henlagtBegrunnelse?: string;
     vedtaksperiode?: Vedtaksperiode;
     opphørsdato?: string;
-    nyKjørelisteUker: string[];
+    nyeKjørelisteUker: string[];
 }
 
 export interface Vedtaksperiode {
