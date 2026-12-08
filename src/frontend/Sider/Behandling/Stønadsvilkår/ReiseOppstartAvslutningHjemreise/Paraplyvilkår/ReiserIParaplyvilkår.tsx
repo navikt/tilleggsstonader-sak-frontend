@@ -6,9 +6,9 @@ import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../conte
 import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { NyttVilkårReiseOppstartAvslutningHjemreise } from '../EndreVilkår/NyttVilkårReiseOppstartAvslutningHjemreise';
 import {
-    LagreVilkårFunksjon,
     ParaplyvilkårReiseOppstartAvslutningHjemreise,
     RedigeringslåsROAH,
+    VilkårSomSkalLagresReiseOppstartAvslutningHjemreise,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 import { VisEllerEndreVilkårReiseOppstartAvslutningHjemreise } from '../VisEllerEndreVilkårReiseOppstartAvslutningHjemreise';
 
@@ -27,7 +27,7 @@ export const ReiserIParaplyvilkår: React.FC<{
 
     if (!globalId) return null;
 
-    const lagreMedParentVilkår = (vilkår: Parameters<LagreVilkårFunksjon>[0]) => ({
+    const lagreMedParentVilkår = (vilkår: VilkårSomSkalLagresReiseOppstartAvslutningHjemreise) => ({
         ...vilkår,
         parentVilkår: globalId,
     });
