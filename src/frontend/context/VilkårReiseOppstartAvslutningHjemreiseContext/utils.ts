@@ -1,20 +1,32 @@
 import {
-    AktivitetMedReiser,
-    VilkårROAH,
+    AktivitetMedParaplyvilkår,
+    ParaplyvilkårReiseOppstartAvslutningHjemreise,
 } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 
-export const oppdaterVilkårIListe = (
-    eksisterendeVilkår: VilkårROAH[],
-    oppdatertVilkår: VilkårROAH
-): VilkårROAH[] =>
-    eksisterendeVilkår.map((vilkår) =>
-        vilkår.id === oppdatertVilkår.id ? oppdatertVilkår : vilkår
+export const byttUtParaplyvilkår = (
+    paraplyvilkårListe: ParaplyvilkårReiseOppstartAvslutningHjemreise[],
+    oppdatertParaplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise
+): ParaplyvilkårReiseOppstartAvslutningHjemreise[] => {
+    const finnesFraFør = paraplyvilkårListe.some(
+        (paraplyvilkår) => paraplyvilkår.id === oppdatertParaplyvilkår.id
     );
 
-export const fjernVilkårFraListe = (
-    eksisterendeVilkår: VilkårROAH[],
-    slettetVilkårId: string
-): VilkårROAH[] => eksisterendeVilkår.filter((vilkår) => vilkår.id !== slettetVilkårId);
+    return finnesFraFør
+        ? paraplyvilkårListe.map((paraplyvilkår) =>
+              paraplyvilkår.id === oppdatertParaplyvilkår.id
+                  ? oppdatertParaplyvilkår
+                  : paraplyvilkår
+          )
+        : [...paraplyvilkårListe, oppdatertParaplyvilkår];
+};
 
-export const vilkårFraAktiviteter = (aktiviteter: AktivitetMedReiser[]): VilkårROAH[] =>
-    aktiviteter.flatMap((aktivitet) => [...aktivitet.reiser, ...aktivitet.paraplyvilkår]);
+export const fjernParaplyvilkår = (
+    paraplyvilkårListe: ParaplyvilkårReiseOppstartAvslutningHjemreise[],
+    slettetParaplyvilkårId: string
+): ParaplyvilkårReiseOppstartAvslutningHjemreise[] =>
+    paraplyvilkårListe.filter((paraplyvilkår) => paraplyvilkår.id !== slettetParaplyvilkårId);
+
+export const paraplyvilkårFraAktiviteter = (
+    aktiviteter: AktivitetMedParaplyvilkår[]
+): ParaplyvilkårReiseOppstartAvslutningHjemreise[] =>
+    aktiviteter.flatMap((aktivitet) => aktivitet.paraplyvilkår);

@@ -5,11 +5,9 @@ import { VStack } from '@navikt/ds-react';
 import { EndreVilkårReiseOppstartAvslutningHjemreise } from './EndreVilkårReiseOppstartAvslutningHjemreise';
 import { LeggTilNyPeriodeKnapp } from './LeggTilNyPeriodeKnapp';
 import { useSteg } from '../../../../../context/StegContext';
-import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { LagreVilkårFunksjon } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 interface Props {
-    aktivitet: Aktivitet;
     leggerTilNyttVilkår: boolean;
     startRedigering: () => boolean;
     avsluttRedigering: () => void;
@@ -17,7 +15,6 @@ interface Props {
 }
 
 export const NyttVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
-    aktivitet,
     leggerTilNyttVilkår,
     startRedigering,
     avsluttRedigering,
@@ -48,7 +45,6 @@ export const NyttVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         <VStack gap="space-8">
             {leggerTilNyttVilkår ? (
                 <EndreVilkårReiseOppstartAvslutningHjemreise
-                    aktivitet={aktivitet}
                     lagre={lagre}
                     avsluttRedigering={avsluttRedigering}
                 />

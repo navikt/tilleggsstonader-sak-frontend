@@ -33,7 +33,6 @@ import { RessursStatus } from '../../../../../typer/ressurs';
 import { Periode } from '../../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
-import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
 import { EndreFaktaReiseOppstartAvslutningHjemreise } from '../EndreFakta/EndreFaktaReiseOppstartAvslutningHjemreise';
 import { EndreVurderinger } from '../EndreVilkårsVurderinger/EndreVurderinger';
@@ -53,7 +52,6 @@ import {
 
 interface Props {
     vilkår?: VilkårReiseOppstartAvslutningHjemreise;
-    aktivitet: Aktivitet;
     lagre: LagreVilkårFunksjon;
     slett?: SlettVilkårFunksjon;
     avsluttRedigering: () => void;
@@ -61,7 +59,6 @@ interface Props {
 
 export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
     vilkår,
-    aktivitet,
     lagre,
     slett,
     avsluttRedigering,
@@ -147,7 +144,6 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         const response = await lagre({
             fom: periode.fom,
             tom: typeReiseformål === 'HJEMREISE' ? periode.tom : periode.fom,
-            aktivitetId: aktivitet.globalId,
             reiseId: reiseId,
             type: 'REISEVILKÅR',
             svar: svar,
