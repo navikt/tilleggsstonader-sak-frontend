@@ -51,7 +51,7 @@ export const FagsakOversikt: React.FC<Props> = ({
         appEnv
     );
 
-    const [visNyeKjøresliter, setvisNyeKjøresliter] = useState(false);
+    const [visNyeKjørelister, setvisNyeKjørelister] = useState(false);
 
     return (
         <div className={styles.container}>
@@ -72,17 +72,17 @@ export const FagsakOversikt: React.FC<Props> = ({
                         <Switch
                             position="left"
                             size="small"
-                            checked={visNyeKjøresliter}
-                            onChange={() => setvisNyeKjøresliter((prev) => !prev)}
+                            checked={visNyeKjørelister}
+                            onChange={() => setvisNyeKjørelister((prev) => !prev)}
                         >
-                            Vis kjørelistedestaljer
+                            Vis kjørelistedetaljer
                         </Switch>
                     ) : null}
                 </HStack>
             </HStack>
             <BehandlingTabell
                 tabellbehandlinger={tabellbehandlinger}
-                visNyeKjøresliter={visNyeKjøresliter}
+                visNyeKjørelister={visNyeKjørelister}
             />
             {kanOppretteBehandling && (
                 <OpprettNyBehandlingModal
