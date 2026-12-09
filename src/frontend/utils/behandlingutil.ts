@@ -54,6 +54,7 @@ export const mapFagsakPersonTilTabellrader = (
             henlagtBegrunnelse: behandling.henlagtBegrunnelse,
             vedtaksperiode: behandling.vedtaksperiode,
             opphørsdato: behandling.opphørsdato,
+            ukenummerNyeKjørelister: behandling.ukenummerNyeKjørelister,
         };
     });
     return tabellBehandlinger ?? [];
@@ -73,6 +74,7 @@ export const mapKlagesakerTilTabellrader = (
         henlagtÅrsak: klageBehandling.henlagtÅrsak,
         henlagtBegrunnelse: klageBehandling.henlagtBegrunnelse,
         klageinstansResultat: klageBehandling.klageinstansResultat,
+        ukenummerNyeKjørelister: undefined,
     })) ?? [];
 
 export interface TabellBehandling {
@@ -87,6 +89,7 @@ export interface TabellBehandling {
     henlagtBegrunnelse: string | undefined;
     vedtaksperiode?: Vedtaksperiode;
     opphørsdato?: string;
+    ukenummerNyeKjørelister: string[] | undefined;
 }
 
 export interface TabelllBehandlingKlage extends TabellBehandling {
