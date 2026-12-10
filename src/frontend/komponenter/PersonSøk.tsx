@@ -27,6 +27,8 @@ const PersonSøk: React.FC = () => {
     >();
     const [feilmelding, settFeilmelding] = useState<Feil>();
 
+    const [oppretterFaksakPerson, settOppretterFaksakPerson] = useState<boolean>(false);
+
     const nullstillSøkefelt = () => {
         settSøkeresultat(undefined);
         settSøkestreng('');
@@ -83,6 +85,7 @@ const PersonSøk: React.FC = () => {
 
     const opprettFagsakPerson = () => {
         if (!søkestreng) return;
+        settOppretterFaksakPerson(true);
 
         request<string, { ident: string }>(`/api/sak/fagsak-person`, 'POST', {
             ident: søkestreng,
@@ -93,6 +96,8 @@ const PersonSøk: React.FC = () => {
             } else {
                 settSøkeresultat(resultat);
             }
+
+            settOppretterFaksakPerson(false);
         });
     };
 
@@ -133,7 +138,11 @@ const PersonSøk: React.FC = () => {
                         <Alert className={styles.alertMedFastBredde} variant="info">
                             <VStack>
                                 <span>Personen finnes i Arena</span>
-                                <Button size={'small'} onClick={opprettFagsakPerson}>
+                                <Button
+                                    size={'small'}
+                                    onClick={opprettFagsakPerson}
+                                    loading={oppretterFaksakPerson}
+                                >
                                     Opprett personen
                                 </Button>
                             </VStack>
