@@ -10,6 +10,7 @@ import {
     variabelBeregningstabellId,
     variabelBeregningstabellPrivatBilId,
     variabelInnvilgedePerioderPunktlisteId,
+    variabelRammevedtakOgBeregningId,
     variabelRammevedtaktabellReiseMedBil,
 } from './htmlVariabler';
 import { MellomlagretBrevDto, parseMellomlagretBrev } from './mellomlagring';
@@ -143,18 +144,22 @@ export const Brevmeny: React.FC<Props> = ({
     };
 
     function genererHtmlVariabler() {
+        const rammevedtakstabellPrivatBil = lagRammevedtakstabell(behandling, vedtak);
+        const beregningstabellPrivatBil = lagVedtakstabellPrivatBil(
+            behandling,
+            vedtak,
+            oppsummertBeregningPrivatBil
+        );
+        const beregningstabell = lagVedtakstabell(behandling, vedtak);
         const htmlVariabler: Record<string, string> = {
             [variabelInnvilgedePerioderPunktlisteId]: lagInnvilgetPerioderPunktliste(
                 behandling,
                 vedtak
             ),
-            [variabelBeregningstabellId]: lagVedtakstabell(behandling, vedtak),
-            [variabelRammevedtaktabellReiseMedBil]: lagRammevedtakstabell(behandling, vedtak),
-            [variabelBeregningstabellPrivatBilId]: lagVedtakstabellPrivatBil(
-                behandling,
-                vedtak,
-                oppsummertBeregningPrivatBil
-            ),
+            [variabelBeregningstabellId]: beregningstabell,
+            [variabelRammevedtaktabellReiseMedBil]: rammevedtakstabellPrivatBil,
+            [variabelBeregningstabellPrivatBilId]: beregningstabellPrivatBil,
+            [variabelRammevedtakOgBeregningId]: rammevedtakstabellPrivatBil + beregningstabell,
         };
         return htmlVariabler;
     }
