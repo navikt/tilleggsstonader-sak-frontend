@@ -125,7 +125,9 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
                 </Table.DataCell>
             )}
             {oppgaveRequest.oppgaverPåVent && (
-                <Table.DataCell>{oppgave.sattPåVentAv}</Table.DataCell>
+                <Table.DataCell>
+                    {oppgave.sattPåVentAv === 'VL' ? 'TS-sak' : oppgave.sattPåVentAv}
+                </Table.DataCell>
             )}
             <Table.DataCell>
                 <Oppgaveknapp

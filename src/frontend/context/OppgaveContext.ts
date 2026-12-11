@@ -22,10 +22,6 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
 
     const [oppgaveRequest, settOppgaveRequest] = useState<OppgaveRequest>(defaultOppgaveRequest);
     const sistInitialisert = useRef<string | undefined>(undefined);
-    const [
-        inkluderOppgaverSomVenterPåAnnenBehandling,
-        settInkluderOppgaverSomVenterPåAnnenBehandling,
-    ] = useState(true);
 
     const hentOppgaver = useCallback(
         (data: OppgaveRequest) => {
@@ -67,7 +63,5 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         lasterOppgaveRequestFraLocaleStorage,
         oppgaveRequest,
         settOppgaveRequest,
-        inkluderOppgaverSomVenterPåAnnenBehandling,
-        settInkluderOppgaverSomVenterPåAnnenBehandling,
     };
 });

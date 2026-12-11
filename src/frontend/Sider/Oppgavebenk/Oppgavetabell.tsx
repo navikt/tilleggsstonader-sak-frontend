@@ -19,7 +19,6 @@ import {
     OppgaverResponse,
 } from './typer/oppgave';
 import { useOppgave } from '../../context/OppgaveContext';
-import { ÅrsakSettPåVent } from '../../komponenter/SettPåVent/typer';
 import { PartialRecord } from '../../typer/common';
 
 interface Props {
@@ -60,12 +59,7 @@ const utledTabellSort = (oppgaveRequest: OppgaveRequest): SortState => ({
 });
 
 const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
-    const {
-        oppgaveRequest,
-        settOppgaveRequest,
-        hentOppgaver,
-        inkluderOppgaverSomVenterPåAnnenBehandling,
-    } = useOppgave();
+    const { oppgaveRequest, settOppgaveRequest, hentOppgaver } = useOppgave();
     const side = utledSide(oppgaveRequest);
     const antallSider = utledAntallSider(oppgaverResponse);
 
@@ -119,15 +113,9 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
                     </Table.Row>
                 </Table.Header>
                 <Table.Body>
-                    {oppgaverResponse.oppgaver
-                        .filter(
-                            (oppgave) =>
-                                inkluderOppgaverSomVenterPåAnnenBehandling ||
-                                !oppgave.venterPå?.includes(ÅrsakSettPåVent.ANNEN_BEHANDLING)
-                        )
-                        .map((oppgave) => (
-                            <Oppgaverad key={oppgave.id} oppgave={oppgave} />
-                        ))}
+                    {oppgaverResponse.oppgaver.map((oppgave) => (
+                        <Oppgaverad key={oppgave.id} oppgave={oppgave} />
+                    ))}
                 </Table.Body>
             </Table>
             <HStack align="center" gap="space-56">
