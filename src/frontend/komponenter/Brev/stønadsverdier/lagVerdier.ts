@@ -95,6 +95,14 @@ function behandleInnvilgelse(
                 innvilgelseFlytting.gjelderTilOgMed
             );
         }
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: {
+            const innvilgelse = vedtak as InnvilgelseReiseOppstartAvslutningHjemreise;
+            return mapVedtaksDatoerForPreutfyllingIBrevfanen(
+                innvilgelse.gjelderFraOgMed,
+                innvilgelse.gjelderTilOgMed
+            );
+        }
         default:
             return TOMME_VERDIER;
     }
