@@ -1,6 +1,7 @@
 import { Beregningsplan } from './beregningsplan';
 import { TypeVedtak } from './vedtak';
 import { Vedtaksperiode } from './vedtakperiode';
+import { TypeReiseformål } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 
 export type VedtakReiseOppstartAvslutningHjemreise = InnvilgelseReiseOppstartAvslutningHjemreise;
 
@@ -12,32 +13,47 @@ export type BeregnReiseOppstartAvslutningHjemreiseRequest = {
     vedtaksperioder: Vedtaksperiode[];
 };
 
-export interface BeregningReiseOppstartAvslutningHjemreise {
-    offentligTransport?: BeregningsresultatOffentligTransport[];
-    privatBil?: BeregningsresultatPrivatBil[];
+export interface BeregningsresultatROAH {
     beregningsplan: Beregningsplan;
+    perioder: BeregningsresultatPeriodeMidlertidigBosted[];
 }
 
-export interface BeregningsresultatOffentligTransport {
-    reiseId: string;
-    adresse?: string;
+export interface BeregningsresultatPeriodeMidlertidigBosted {
+    adresseOriginaltBosted: string;
+    adresseMidlertidigBosted: string;
     fom: string;
     tom: string;
+    reiser: BeregningsresultatReiseROAH[];
+}
+
+export interface BeregningsresultatReiseROAH {
+    reiseId: string;
     beløp: number;
-    aktivitetId: string;
+    grunnlag: BeregningsgrunnlagOffentligTransportROAH | BeregningsgrunnlagPrivatBilROAH;
 }
 
-export interface BeregningsresultatPrivatBil {
-    reiseId: string;
-    adresse?: string;
+interface BeregningsgrunnlagFellesROAH {
+    typeReiseformål: TypeReiseformål;
     fom: string;
     tom: string;
+    begrunnelse?: string;
+}
+
+export interface BeregningsgrunnlagOffentligTransportROAH extends BeregningsgrunnlagFellesROAH {
+    transportmiddel: 'OFFENTLIG_TRANSPORT';
+    utgifter: number;
+}
+
+export interface BeregningsgrunnlagPrivatBilROAH extends BeregningsgrunnlagFellesROAH {
+    transportmiddel: 'PRIVAT_BIL';
     sats: number;
     totalReiseavstand: number;
-    beløp: number;
-    aktivitetId: string;
-    bompenger?: number;
-    fergekostnad?: number;
+    ekstrakostnader: {
+        bompenger?: number | null;
+        fergekostnad?: number | null;
+        parkering?: number | null;
+        piggdekkavgift?: number | null;
+    };
 }
 
 export interface InnvilgelseReiseOppstartAvslutningHjemreise {
@@ -46,5 +62,5 @@ export interface InnvilgelseReiseOppstartAvslutningHjemreise {
     gjelderFraOgMed?: string;
     gjelderTilOgMed?: string;
     begrunnelse?: string;
-    beregningsresultat?: BeregningReiseOppstartAvslutningHjemreise;
+    beregningsresultat?: BeregningsresultatROAH;
 }
