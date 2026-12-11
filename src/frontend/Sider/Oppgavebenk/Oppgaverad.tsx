@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { CopyButton, HStack, Popover, Table, Tag } from '@navikt/ds-react';
+import { ChatElipsisIcon } from '@navikt/aksel-icons';
+import { Button, CopyButton, HStack, Popover, Table, Tag } from '@navikt/ds-react';
 
 import Oppgaveknapp from './Oppgaveknapp';
 import { utledetFolkeregisterIdent } from './Oppgavetabell';
@@ -9,6 +10,7 @@ import { Oppgave } from './typer/oppgave';
 import { oppgaveTypeTilTekst } from './typer/oppgavetema';
 import { useApp } from '../../context/AppContext';
 import { useOppgave } from '../../context/OppgaveContext';
+import { årsakTilTekst } from '../../komponenter/SettPåVent/typer';
 import { formaterNullableIsoDato, formaterNullableIsoDatoTid } from '../../utils/dato';
 import { Saksbehandler } from '../../utils/saksbehandler';
 
@@ -24,8 +26,13 @@ const utledTildeltRessurs = (oppgave: Oppgave, saksbehandler: Saksbehandler) => 
 
 const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
     const { saksbehandler } = useApp();
-    const { settFeilmeldingHåndterOppgave, oppdaterOppgaveEtterOppdatering, laster, settLaster } =
-        useOppgave();
+    const {
+        settFeilmeldingHåndterOppgave,
+        oppdaterOppgaveEtterOppdatering,
+        laster,
+        settLaster,
+        oppgaveRequest,
+    } = useOppgave();
 
     const [anker, settAnker] = useState<Element | null>(null);
 
@@ -34,6 +41,10 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
     };
 
     const folkeregistrertIdent = utledetFolkeregisterIdent(oppgave);
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+    const [openState, setOpenState] = useState(false);
+
+    const popoverId = `venter-pa-kommentar-${oppgave.id}`;
 
     return (
         <Table.Row key={oppgave.id}>
@@ -82,6 +93,42 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             </Table.DataCell>
             <Table.DataCell>{oppgave.navn}</Table.DataCell>
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
+            {oppgaveRequest.oppgaverPåVent && (
+                <Table.DataCell>
+                    <HStack align="center" gap="space-8">
+                        {oppgave.venterPå?.map((årsak) => årsakTilTekst[årsak]).join(', ')}
+                        {oppgave.sattPåventKommentar && (
+                            <>
+                                <Button
+                                    ref={setAnchorEl}
+                                    onClick={() => setOpenState(!openState)}
+                                    aria-expanded={openState}
+                                    aria-controls={openState ? popoverId : undefined}
+                                    variant="tertiary"
+                                    icon={
+                                        <ChatElipsisIcon title="Vis kommentar" fontSize="1.5rem" />
+                                    }
+                                    size="xsmall"
+                                />
+
+                                <Popover
+                                    open={openState}
+                                    onClose={() => setOpenState(false)}
+                                    anchorEl={anchorEl}
+                                    id={popoverId}
+                                >
+                                    <Popover.Content>{oppgave.sattPåventKommentar}</Popover.Content>
+                                </Popover>
+                            </>
+                        )}
+                    </HStack>
+                </Table.DataCell>
+            )}
+            {oppgaveRequest.oppgaverPåVent && (
+                <Table.DataCell>
+                    {oppgave.sattPåVentAv === 'VL' ? 'TS-sak' : oppgave.sattPåVentAv}
+                </Table.DataCell>
+            )}
             <Table.DataCell>
                 <Oppgaveknapp
                     oppgave={oppgave}

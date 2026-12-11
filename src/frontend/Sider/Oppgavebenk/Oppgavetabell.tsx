@@ -33,6 +33,8 @@ const tabellHeaders: PartialRecord<keyof Oppgave, { tittel: string; orderBy?: Op
     bruker: { tittel: 'Ident' },
     navn: { tittel: 'Navn' },
     tilordnetRessurs: { tittel: 'Tildelt' },
+    venterPå: { tittel: 'Venter på' },
+    opprettetAv: { tittel: 'Satt på vent av' },
 };
 
 const orderByTilHeader: Record<OppgaveOrderBy, keyof Oppgave> = Object.entries(
@@ -92,15 +94,21 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
             >
                 <Table.Header>
                     <Table.Row>
-                        {Object.entries(tabellHeaders).map(([key, value], indeks) => (
-                            <Table.ColumnHeader
-                                key={`${indeks}${key}`}
-                                sortKey={key}
-                                sortable={!!value.orderBy}
-                            >
-                                {value.tittel}
-                            </Table.ColumnHeader>
-                        ))}
+                        {Object.entries(tabellHeaders)
+                            .filter(
+                                ([key]) =>
+                                    oppgaveRequest.oppgaverPåVent ||
+                                    (key !== 'venterPå' && key !== 'opprettetAv')
+                            )
+                            .map(([key, value], indeks) => (
+                                <Table.ColumnHeader
+                                    key={`${indeks}${key}`}
+                                    sortKey={key}
+                                    sortable={!!value.orderBy}
+                                >
+                                    {value.tittel}
+                                </Table.ColumnHeader>
+                            ))}
                         <Table.ColumnHeader /* Knapp */ />
                     </Table.Row>
                 </Table.Header>
