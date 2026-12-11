@@ -25,11 +25,11 @@ interface Props {
 }
 
 export const Beregningsresultat: FC<Props> = ({ beregningsresultat }) => (
-    <VStack gap="space-16">
+    <VStack gap="space-48">
         {beregningsresultat &&
             (beregningsresultat.perioder?.length ? (
                 beregningsresultat.perioder.map((periode) => (
-                    <BeregningPeriode
+                    <BeregningsresultatMidlertidigBosted
                         key={`${periode.fom}-${periode.tom}-${periode.adresseOriginaltBosted}-${periode.adresseMidlertidigBosted}-${periode.reiser[0]?.reiseId ?? ''}`}
                         periode={periode}
                     />
@@ -40,15 +40,16 @@ export const Beregningsresultat: FC<Props> = ({ beregningsresultat }) => (
     </VStack>
 );
 
-const BeregningPeriode: FC<{ periode: BeregningsresultatPeriodeMidlertidigBosted }> = ({
-    periode,
-}) => {
+const BeregningsresultatMidlertidigBosted: FC<{
+    periode: BeregningsresultatPeriodeMidlertidigBosted;
+}> = ({ periode }) => {
     const headingId = useId();
 
     return (
         <VStack>
             <Heading spacing size="xsmall" level="4" id={headingId}>
-                Reiser i perioden {formaterIsoPeriode(periode.fom, periode.tom)}
+                Beregningsresultat for reiser i perioden{' '}
+                {formaterIsoPeriode(periode.fom, periode.tom)}
             </Heading>
             <VStack gap="space-8" marginBlock="space-0 space-16">
                 <HStack gap="space-8" align="center">
