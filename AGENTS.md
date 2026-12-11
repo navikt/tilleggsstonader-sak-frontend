@@ -87,3 +87,7 @@ Prefer validating changes with `yarn lint` and `yarn build`. If you only touched
 - Commit secrets, tokens, or `.env` values
 - Hand-edit generated output in `dist_*`
 - Claim a test suite passed when no test command exists in the repository
+
+## ROAH-vilkår
+
+Ved endringer i ROAH-vilkår (reise ved oppstart, avslutning og hjemreise): les [.github/instructions/vilkar-roah.instructions.md](.github/instructions/vilkar-roah.instructions.md).
