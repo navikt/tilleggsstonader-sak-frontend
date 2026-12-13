@@ -848,10 +848,10 @@
   dependencies:
     meow "^9.0.0"
 
-"@navikt/aksel-icons@^8.23.0":
-  version "8.23.0"
-  resolved "https://npm.pkg.github.com/download/@navikt/aksel-icons/8.23.0/311555ce46b07fdc883d5398adbb0c7a47be45cd#311555ce46b07fdc883d5398adbb0c7a47be45cd"
-  integrity sha512-Nm7cP5l6A9oI4iw1zN2hllwmQFqTUq3sLVPYQULsg5yjeu4OHy4thNXg6ljb7Q+W0X/r/Gv0drAsKAqlfN9CFg==
+"@navikt/aksel-icons@^8.24.0":
+  version "8.24.0"
+  resolved "https://npm.pkg.github.com/download/@navikt/aksel-icons/8.24.0/428b0c6f7dd71d6014b3152ce86d389b88a912be#428b0c6f7dd71d6014b3152ce86d389b88a912be"
+  integrity sha512-Idx1iSyyzP1cvc0p6bNo/aAMN23gdj1CBvP3OTbUSfy/PFJNCrd9B9PMpz5V+FMDtc4Ii1oH8TGtuUuZP3psSQ==
 
 "@navikt/aksel-stylelint@^8.23.0":
   version "8.23.0"
@@ -874,27 +874,27 @@
     jscodeshift "17.4.0"
     lodash "4.18.1"
 
-"@navikt/ds-css@^8.23.0":
-  version "8.23.0"
-  resolved "https://npm.pkg.github.com/download/@navikt/ds-css/8.23.0/25c581536d7651058a0d1652a6814b4657761dc0#25c581536d7651058a0d1652a6814b4657761dc0"
-  integrity sha512-F2mErCyfcKUOXXMF56TVW4OtTzLqIceEO/Y3V3opc8B6jh8TfaK4QD2UysmPPZ+QY6XnWKp93X3dsqyIQNTewg==
+"@navikt/ds-css@^8.24.0":
+  version "8.24.0"
+  resolved "https://npm.pkg.github.com/download/@navikt/ds-css/8.24.0/cf2dd5efd2a710d99e55b9796e81f881661ed5e7#cf2dd5efd2a710d99e55b9796e81f881661ed5e7"
+  integrity sha512-3ZOiD48WtJ7pXQopVN2KSYDREY5qO1D7xWFj6X8vNRDTYHgw51N2Oq07OEe9sNcDjvJd/sk5rD3NET+Hq/4bBw==
 
-"@navikt/ds-react@^8.23.0":
-  version "8.23.0"
-  resolved "https://npm.pkg.github.com/download/@navikt/ds-react/8.23.0/2719a502c207c16a55528c580b2d5fc88697d0b1#2719a502c207c16a55528c580b2d5fc88697d0b1"
-  integrity sha512-tTD8PgqQTlCh5xovdKneM8l62Jy7KswP+N2WNKs1U5JvO8ruwZ9X6oROJKHdOzkEdXvWPAP8Y67qNws2+si1Eg==
+"@navikt/ds-react@^8.24.0":
+  version "8.24.0"
+  resolved "https://npm.pkg.github.com/download/@navikt/ds-react/8.24.0/ab253d5e8c337ed7eb30a24a66339204b15dc825#ab253d5e8c337ed7eb30a24a66339204b15dc825"
+  integrity sha512-WHdw1SmYVKZxZzI7ybVszk/DcQn4lDSVqNQ5n94I2fY2ewCzpZUDgEzjtG82kSVdi6Eoe/CNYCmYbL7evYQLCw==
   dependencies:
     "@floating-ui/react" "0.27.20"
     "@floating-ui/react-dom" "^2.1.9"
-    "@navikt/aksel-icons" "^8.23.0"
-    "@navikt/ds-tokens" "^8.23.0"
+    "@navikt/aksel-icons" "^8.24.0"
+    "@navikt/ds-tokens" "^8.24.0"
     date-fns "^4.0.0"
     react-day-picker "10.0.2"
 
-"@navikt/ds-tokens@^8.2.0", "@navikt/ds-tokens@^8.23.0":
-  version "8.23.2"
-  resolved "https://npm.pkg.github.com/download/@navikt/ds-tokens/8.23.2/f81e8ca281eeb12b0ed253fb5b7ddd1683a902b5#f81e8ca281eeb12b0ed253fb5b7ddd1683a902b5"
-  integrity sha512-ShgPiGRUOCyLEn0w7RpkAZJFUhZSKBDTOIhNJpRUO0zbVP0OzpFERsF2zMrcUv7Bk8DAqosxQeaXSHu+lX+Slg==
+"@navikt/ds-tokens@^8.2.0", "@navikt/ds-tokens@^8.24.0":
+  version "8.24.0"
+  resolved "https://npm.pkg.github.com/download/@navikt/ds-tokens/8.24.0/d4575dcb12694992fce622d5a53dbb60171be03c#d4575dcb12694992fce622d5a53dbb60171be03c"
+  integrity sha512-s5rMY2WdKXp/gxv/9sQ3gX/wqie+hDCXK+86xcxSf4+L9Drjk54AX0vCiI0ygl2yPPf6wsP4O8hd1Exo1ARwqA==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
