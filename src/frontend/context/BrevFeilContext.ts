@@ -6,6 +6,7 @@ import {
     variabelBeregningstabellId,
     variabelBeregningstabellPrivatBilId,
     variabelInnvilgedePerioderPunktlisteId,
+    variabelRammevedtakOgBeregningId,
     variabelRammevedtaktabellReiseMedBil,
 } from '../komponenter/Brev/htmlVariabler';
 import { Delmal, MalStruktur, Valg, Valgfelt, Variabel } from '../komponenter/Brev/typer';
@@ -20,6 +21,7 @@ const htmlVariabler = new Set([
     variabelBeregningstabellPrivatBilId,
     variabelRammevedtaktabellReiseMedBil,
     variabelInnvilgedePerioderPunktlisteId,
+    variabelRammevedtakOgBeregningId,
 ]);
 
 export type FeilIDelmalType = Variabel | Valgfelt;
