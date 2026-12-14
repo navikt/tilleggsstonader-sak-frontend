@@ -21,6 +21,18 @@ export interface SaksinformasjonAndreForeldre {
     hentetTidspunkt: string;
     harBehandlingUnderArbeid: boolean;
     vedtaksperioderBarn: Periode[];
+    barnetilsynEF?: BarnetilsynEF | null;
+}
+
+export interface BarnetilsynEF {
+    perioder: PeriodeBarnetilsynEF[];
+    hentetFom: string;
+    hentetTom: string;
+}
+
+export interface PeriodeBarnetilsynEF {
+    fom: string;
+    tom: string | null;
 }
 
 interface SøknadsgrunnlagBarn {
