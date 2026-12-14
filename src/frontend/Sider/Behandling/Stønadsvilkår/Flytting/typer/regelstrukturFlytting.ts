@@ -1,16 +1,26 @@
 import { TypeVilkårFaktaFlytting } from './faktaFlytting';
 import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
 
+/**
+ * Grunnen til at det her er 3 versjoner av "må flytte for å starte i arbeid" er at TSR har et spørsmål som er duplisert for å slippe å lage en workaround på hvordan oppfylt/ikke oppfylt fungerer.
+ * Siden TSO har det samme spørsmålet, men som ikke følger samme oppfylt/ikke oppfylt struktur så må vi ha 3 stk for å representere det samme spørsmålet.
+ */
 export enum RegelIdFlytting {
+    // FLYTTING FELLES
     HAR_UTGIFTER_TIL_FLYTTING = 'HAR_UTGIFTER_TIL_FLYTTING',
+    HVORDAN_SKAL_BRUKER_FLYTTE = 'HVORDAN_SKAL_BRUKER_FLYTTE',
+
+    // FLYTTING TSO
     HVILKEN_FORBINDELSE_FLYTTER_BRUKER = 'HVILKEN_FORBINDELSE_FLYTTER_BRUKER',
     MÅ_FLYTTE_FOR_Å_GJENNOMFØRE_AKTIVITET = 'MÅ_FLYTTE_FOR_Å_GJENNOMFØRE_AKTIVITET',
     FLYTTER_IFBM_ARBEID_ETTER_AKTIVITET = 'FLYTTER_IFBM_ARBEID_ETTER_AKTIVITET',
     MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID = 'MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID',
-    HVORDAN_SKAL_BRUKER_FLYTTE = 'HVORDAN_SKAL_BRUKER_FLYTTE',
+
+    // FLYTTING TSR
     SØKER_FØR_FLYTTING_ER_GJENNOMFØRT = 'SØKER_FØR_FLYTTING_ER_GJENNOMFØRT',
-    HAR_FÅTT_ORIENTERING_OM_FLYTTESTØNAD = 'HAR_FÅTT_ORIENTERING_OM_FLYTTESTØNAD',
-    ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE = 'ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_OPPFYLT = 'MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_OPPFYLT',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT = 'MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT',
+    FORELIGGER_DET_UNNTAK = 'FORELIGGER_DET_UNNTAK',
 }
 
 export const begrunnelseHjelpeteksterForFlytteforbindelse: Partial<Record<SvarId, string>> = {

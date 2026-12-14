@@ -101,7 +101,12 @@ function hentBegrunnelseHjelpetekst(
     if (regelId == RegelIdFlytting.FLYTTER_IFBM_ARBEID_ETTER_AKTIVITET && svar) {
         return begrunnelseHjelpeteksterForFlyttingArbeid[svar];
     }
-    if (regelId == RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID && svar) {
+    if (
+        (regelId == RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID ||
+            regelId == RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_OPPFYLT ||
+            regelId == RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT) &&
+        svar
+    ) {
         return begrunnelseHjelpeteksterForFlyttingArbeid[svar];
     }
     if (regelId == RegelIdFlytting.MÅ_FLYTTE_FOR_Å_GJENNOMFØRE_AKTIVITET && svar) {
@@ -342,9 +347,11 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
     };
 
     const aktive = initierAktiveDelvilkår(svar, regelstruktur);
+
     const børVurdereOverføringTilNay =
-        aktive.includes(RegelIdFlytting.ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE) &&
-        svar[RegelIdFlytting.ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE]?.svar === 'NEI';
+        aktive.includes(RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT) &&
+        svar[RegelIdFlytting.MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT]?.svar === 'JA';
+
     const manglerMålgruppeForEnsligForsørgerEllerGjenlevende =
         svar[RegelIdFlytting.HVILKEN_FORBINDELSE_FLYTTER_BRUKER]?.svar ===
             'ENSLIG_FORSØRGER_ELLER_GJENLEVENDE_STARTER_I_ARBEID' &&
@@ -440,13 +447,16 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
                 {børVurdereOverføringTilNay && (
                     <LocalAlert status="warning" size="small">
                         <LocalAlert.Header>
-                            <LocalAlert.Title>Vurder overføring til Nay</LocalAlert.Title>
+                            <LocalAlert.Title>
+                                Saken bør sendes til Nav Arbeid og ytelser
+                            </LocalAlert.Title>
                         </LocalAlert.Header>
                         <LocalAlert.Content>
-                            Siden søknaden er mottatt etter at flyttingen er skjedd, bruker ikke kan
-                            påberope seg manglende informasjon fra Nav, og bruker ikke er fra et
-                            annet land og formidlet i arbeid, så bør du vurdere om denne saken skal
-                            overføres til Nay for vurdering.
+                            Bruker må flytte, men søknaden er fremmet etter flytting, og ingen av
+                            unntakene for å behandle søknaden er oppfylt. Send saken til Nav Arbeid
+                            og ytelser for vurdering av rett til flyttestønad etter folketrygdloven
+                            og tilleggsstønadsforskriften § 6 1. eller 2. ledd. Vurderingene må
+                            lagres i saken før oversendelse.
                         </LocalAlert.Content>
                     </LocalAlert>
                 )}
