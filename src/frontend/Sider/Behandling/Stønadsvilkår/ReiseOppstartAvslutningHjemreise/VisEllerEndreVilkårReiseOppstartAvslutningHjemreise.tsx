@@ -36,7 +36,9 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
     slett,
 }) => {
     const { erStegRedigerbart } = useSteg();
-    const [visDetaljer, settVisDetaljer] = useState(false);
+    const [visDetaljer, settVisDetaljer] = useState<boolean>(
+        vilkår.status === PeriodeStatus.NY || vilkår.status === PeriodeStatus.ENDRET
+    );
     const [visRedigeringsfeil, settVisRedigeringsfeil] = useState(false);
     const knappRef = useRef<HTMLButtonElement>(null);
 
