@@ -82,6 +82,10 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
         hentOppgaver(oppdatertOppgaveRequest);
     };
 
+    function skalViseKolonne([key]: [string, unknown]): boolean {
+        return oppgaveRequest.oppgaverPåVent || key !== 'venterPå';
+    }
+
     return (
         <>
             <Table
@@ -94,7 +98,7 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
                 <Table.Header>
                     <Table.Row>
                         {Object.entries(tabellHeaders)
-                            .filter(([key]) => oppgaveRequest.oppgaverPåVent || key !== 'venterPå')
+                            .filter(skalViseKolonne)
                             .map(([key, value], indeks) => (
                                 <Table.ColumnHeader
                                     key={`${indeks}${key}`}

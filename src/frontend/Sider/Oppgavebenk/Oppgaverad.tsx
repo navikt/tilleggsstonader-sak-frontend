@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { ChatElipsisIcon } from '@navikt/aksel-icons';
-import { Button, CopyButton, HStack, Popover, Table, Tag, VStack } from '@navikt/ds-react';
+import { Button, CopyButton, HGrid, HStack, Popover, Table, Tag, VStack } from '@navikt/ds-react';
 
 import Oppgaveknapp from './Oppgaveknapp';
 import { utledetFolkeregisterIdent } from './Oppgavetabell';
@@ -34,15 +34,16 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
         oppgaveRequest,
     } = useOppgave();
 
-    const [anker, settAnker] = useState<Element | null>(null);
+    const [registreringstidspunktAnker, settRegistreringstidspunktAnker] = useState<Element | null>(
+        null
+    );
 
-    const togglePopover = (element: React.MouseEvent<HTMLElement>) => {
-        settAnker(anker ? null : element.currentTarget);
+    const toggleRegistreringstidspunktPopover = (element: React.MouseEvent<HTMLElement>) => {
+        settRegistreringstidspunktAnker(registreringstidspunktAnker ? null : element.currentTarget);
     };
 
     const folkeregistrertIdent = utledetFolkeregisterIdent(oppgave);
-    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const [openState, setOpenState] = useState(false);
+    const [kommentarAnker, settKommentarAnker] = useState<HTMLElement | null>(null);
 
     const popoverId = `venter-pa-kommentar-${oppgave.id}`;
 
@@ -68,13 +69,16 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             <Table.DataCell>
                 {utledTypeBehandling(oppgave.behandlingstype, oppgave.behandlingstema)}
             </Table.DataCell>
-            <Table.DataCell onMouseEnter={togglePopover} onMouseLeave={togglePopover}>
+            <Table.DataCell
+                onMouseEnter={toggleRegistreringstidspunktPopover}
+                onMouseLeave={toggleRegistreringstidspunktPopover}
+            >
                 {formaterNullableIsoDato(oppgave.opprettetTidspunkt)}
                 <Popover
                     id={`registreringstidspunkt-for-oppgave-${oppgave.id}`}
-                    anchorEl={anker}
-                    open={!!anker}
-                    onClose={() => settAnker(null)}
+                    anchorEl={registreringstidspunktAnker}
+                    open={!!registreringstidspunktAnker}
+                    onClose={() => settRegistreringstidspunktAnker(null)}
                     placement={'right'}
                     tabIndex={-1}
                 >
@@ -95,7 +99,7 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
             {oppgaveRequest.oppgaverPåVent && (
                 <Table.DataCell>
-                    <HStack align="start" gap="space-8" wrap={false}>
+                    <HGrid columns="minmax(0, 1fr) auto" align="center" gap="space-8">
                         <VStack gap="space-4">
                             {oppgave.venterPå?.map((årsak) => (
                                 <span key={årsak}>{årsakTilTekst[årsak]}</span>
@@ -104,10 +108,13 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
                         {oppgave.sattPåventKommentar && (
                             <>
                                 <Button
-                                    ref={setAnchorEl}
-                                    onClick={() => setOpenState(!openState)}
-                                    aria-expanded={openState}
-                                    aria-controls={openState ? popoverId : undefined}
+                                    onClick={(event) =>
+                                        settKommentarAnker(
+                                            kommentarAnker ? null : event.currentTarget
+                                        )
+                                    }
+                                    aria-expanded={!!kommentarAnker}
+                                    aria-controls={kommentarAnker ? popoverId : undefined}
                                     variant="tertiary"
                                     icon={
                                         <ChatElipsisIcon title="Vis kommentar" fontSize="1.5rem" />
@@ -116,16 +123,16 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
                                 />
 
                                 <Popover
-                                    open={openState}
-                                    onClose={() => setOpenState(false)}
-                                    anchorEl={anchorEl}
+                                    open={!!kommentarAnker}
+                                    onClose={() => settKommentarAnker(null)}
+                                    anchorEl={kommentarAnker}
                                     id={popoverId}
                                 >
                                     <Popover.Content>{oppgave.sattPåventKommentar}</Popover.Content>
                                 </Popover>
                             </>
                         )}
-                    </HStack>
+                    </HGrid>
                 </Table.DataCell>
             )}
             <Table.DataCell>
