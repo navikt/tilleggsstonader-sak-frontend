@@ -4,6 +4,7 @@ import { lagVedtakstabellLæremidler } from './lagVedtakstabellLæremidler';
 import { lagVedtakstabellPassAvBarn } from './lagVedtakstabellPassAvBarn';
 import { lagVedtakstabellFlytting } from './VedtakstabellFlytting';
 import { lagVedtakstabellReiseTilSamling } from './vedtakstabellReiseTilSamling/VedtakstabellReiseTilSamling';
+import { lagVedtakstabellROAH } from './VedtakstabellROAH';
 import { Behandling } from '../../../typer/behandling/behandling';
 import { Stønadstype } from '../../../typer/behandling/behandlingTema';
 import { VedtakResponse } from '../../../typer/vedtak/vedtak';
@@ -12,6 +13,7 @@ import { BeregningsresultatDagligReise } from '../../../typer/vedtak/vedtakDagli
 import { BeregningsresultatFlytting } from '../../../typer/vedtak/vedtakFlytting';
 import { BeregningsresultatLæremidler } from '../../../typer/vedtak/vedtakLæremidler';
 import { BeregningsresultatPassAvBarn } from '../../../typer/vedtak/vedtakPassAvBarn';
+import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { BeregningResultatReiseTilSamling } from '../../../typer/vedtak/vedtakReiseTilSamling';
 
 /**
@@ -58,6 +60,9 @@ export const lagVedtakstabell = (
             return lagVedtakstabellReiseTilSamling(
                 vedtak.beregningsresultat as BeregningResultatReiseTilSamling
             );
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
+            return lagVedtakstabellROAH(vedtak.beregningsresultat as BeregningsresultatROAH);
         case Stønadstype.FLYTTING_TSO:
         case Stønadstype.FLYTTING_TSR:
             return lagVedtakstabellFlytting(

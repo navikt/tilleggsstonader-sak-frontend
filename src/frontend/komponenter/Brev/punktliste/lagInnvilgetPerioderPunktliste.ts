@@ -1,8 +1,10 @@
+import { lagPunktlisteReisedatoerROAH } from './lagPunktlisteReisedatoerROAH';
 import { Behandling } from '../../../typer/behandling/behandling';
 import { Stønadstype } from '../../../typer/behandling/behandlingTema';
 import { VedtakResponse } from '../../../typer/vedtak/vedtak';
 import { BeregningsresultatBoutgifter } from '../../../typer/vedtak/vedtakBoutgifter';
 import { BeregningsresultatFlytting } from '../../../typer/vedtak/vedtakFlytting';
+import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { BeregningResultatReiseTilSamling } from '../../../typer/vedtak/vedtakReiseTilSamling';
 import { formaterTilTekstligDato } from '../../../utils/dato';
 import { Periode } from '../../../utils/periode';
@@ -20,6 +22,11 @@ export const lagInnvilgetPerioderPunktliste = (
     }
 
     switch (behandling?.stønadstype) {
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
+            return lagPunktlisteReisedatoerROAH(
+                vedtak.beregningsresultat as BeregningsresultatROAH | undefined
+            );
         case Stønadstype.BOUTGIFTER:
             return lagPunktlisteInnvilgedePerioderForBoutgifter(
                 vedtak.beregningsresultat as BeregningsresultatBoutgifter
