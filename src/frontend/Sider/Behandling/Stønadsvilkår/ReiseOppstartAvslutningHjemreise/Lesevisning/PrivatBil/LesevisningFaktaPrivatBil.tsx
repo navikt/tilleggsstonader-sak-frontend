@@ -12,7 +12,10 @@ export const LesevisningFaktaPrivatBil: FC<{
 }> = ({ fakta }) => {
     return (
         <VStack gap="space-16" paddingBlock="space-16 space-0">
-            <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
+            <LesevisningNødvendigUtgift
+                nødvendigUtgift={fakta.nødvendigUtgift}
+                medToppPadding={false}
+            />
             <VStack gap="space-8">
                 <HStack justify={'space-between'}>
                     <BodyShort size="small" weight="semibold">
