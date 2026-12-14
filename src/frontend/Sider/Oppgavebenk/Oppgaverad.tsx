@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { ChatElipsisIcon } from '@navikt/aksel-icons';
-import { Button, CopyButton, HStack, Popover, Table, Tag } from '@navikt/ds-react';
+import { Button, CopyButton, HStack, Popover, Table, Tag, VStack } from '@navikt/ds-react';
 
 import Oppgaveknapp from './Oppgaveknapp';
 import { utledetFolkeregisterIdent } from './Oppgavetabell';
@@ -95,8 +95,12 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
             {oppgaveRequest.oppgaverPåVent && (
                 <Table.DataCell>
-                    <HStack align="center" gap="space-8">
-                        {oppgave.venterPå?.map((årsak) => årsakTilTekst[årsak]).join(', ')}
+                    <HStack align="start" gap="space-8" wrap={false}>
+                        <VStack gap="space-4">
+                            {oppgave.venterPå?.map((årsak) => (
+                                <span key={årsak}>{årsakTilTekst[årsak]}</span>
+                            ))}
+                        </VStack>
                         {oppgave.sattPåventKommentar && (
                             <>
                                 <Button
@@ -122,11 +126,6 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
                             </>
                         )}
                     </HStack>
-                </Table.DataCell>
-            )}
-            {oppgaveRequest.oppgaverPåVent && (
-                <Table.DataCell>
-                    {oppgave.sattPåVentAv === 'VL' ? 'TS-sak' : oppgave.sattPåVentAv}
                 </Table.DataCell>
             )}
             <Table.DataCell>
