@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import constate from 'constate';
 
@@ -9,7 +9,6 @@ import { defaultOppgaveRequest } from '../Sider/Oppgavebenk/oppgaverequestUtil';
 import { oppdaterOppgaveIOppgaveResponse } from '../Sider/Oppgavebenk/oppgaveutils';
 import { Oppgave, OppgaveRequest, OppgaverResponse } from '../Sider/Oppgavebenk/typer/oppgave';
 import { byggHenterRessurs, byggTomRessurs, Ressurs } from '../typer/ressurs';
-import { harStrengtFortroligRolle } from '../utils/roller';
 
 export const [OppgaveProvider, useOppgave] = constate(() => {
     const { request, saksbehandler, appEnv } = useApp();
@@ -22,8 +21,7 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         useState<FeilmeldingHåndterOppgave>();
 
     const [oppgaveRequest, settOppgaveRequest] = useState<OppgaveRequest>(defaultOppgaveRequest);
-
-    const harSaksbehandlerStrengtFortroligRolle = harStrengtFortroligRolle(appEnv, saksbehandler);
+    const sistInitialisert = useRef<string | undefined>(undefined);
 
     const hentOppgaver = useCallback(
         (data: OppgaveRequest) => {
@@ -36,11 +34,17 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
     );
 
     useEffect(() => {
+        const initialiseringsnøkkel = `${saksbehandler.navIdent}:${appEnv.unleashEnv}`;
+        if (sistInitialisert.current === initialiseringsnøkkel) {
+            return;
+        }
+
+        sistInitialisert.current = initialiseringsnøkkel;
         const lagretFiltrering = hentLagretOppgaveRequest(appEnv, saksbehandler);
         settOppgaveRequest(lagretFiltrering);
         settLasterOppgaveRequestFraLocaleStorage(false);
         hentOppgaver(lagretFiltrering);
-    }, [hentOppgaver, harSaksbehandlerStrengtFortroligRolle, saksbehandler, appEnv]);
+    }, [hentOppgaver, saksbehandler, appEnv]);
 
     const oppdaterOppgaveEtterOppdatering = (oppdatertOppgave: Oppgave) => {
         settOppgaveRessurs((prevState) =>

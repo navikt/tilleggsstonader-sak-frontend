@@ -44,6 +44,7 @@ export enum ÅrsakSettPåVent {
     ANNET = 'ANNET',
     AVVENTER_OPPSTART_TILTAK = 'AVVENTER_OPPSTART_TILTAK',
     BEHANDLE_KJØRELISTE_PÅ_VENT = 'BEHANDLE_KJØRELISTE_PÅ_VENT',
+    ANNEN_BEHANDLING = 'ANNEN_BEHANDLING',
 }
 
 export const årsakTilTekst: Record<ÅrsakSettPåVent, string> = {
@@ -58,6 +59,7 @@ export const årsakTilTekst: Record<ÅrsakSettPåVent, string> = {
     ANNET: 'Annet',
     AVVENTER_OPPSTART_TILTAK: 'Avventer oppstart tiltak',
     BEHANDLE_KJØRELISTE_PÅ_VENT: 'Behandle kjøreliste på vent',
+    ANNEN_BEHANDLING: 'Annen behandling',
 };
 
 const årsaker: Record<SettPåVentContext, Record<ÅrsakSettPåVent, boolean>> = {
@@ -73,6 +75,7 @@ const årsaker: Record<SettPåVentContext, Record<ÅrsakSettPåVent, boolean>> =
         [ÅrsakSettPåVent.AVVENTER_OPPSTART_TILTAK]: false,
         [ÅrsakSettPåVent.BEHANDLE_KJØRELISTE_PÅ_VENT]: true,
         [ÅrsakSettPåVent.ANNET]: true,
+        [ÅrsakSettPåVent.ANNEN_BEHANDLING]: false,
     },
     SAK_TSR: {
         [ÅrsakSettPåVent.DOKUMENTASJON_FRA_BRUKER]: true,
@@ -86,6 +89,7 @@ const årsaker: Record<SettPåVentContext, Record<ÅrsakSettPåVent, boolean>> =
         [ÅrsakSettPåVent.AVVENTER_OPPSTART_TILTAK]: true,
         [ÅrsakSettPåVent.BEHANDLE_KJØRELISTE_PÅ_VENT]: true,
         [ÅrsakSettPåVent.ANNET]: true,
+        [ÅrsakSettPåVent.ANNEN_BEHANDLING]: false,
     },
     KLAGE: {
         [ÅrsakSettPåVent.DOKUMENTASJON_FRA_BRUKER]: true,
@@ -99,6 +103,7 @@ const årsaker: Record<SettPåVentContext, Record<ÅrsakSettPåVent, boolean>> =
         [ÅrsakSettPåVent.AVVENTER_OPPSTART_TILTAK]: false,
         [ÅrsakSettPåVent.BEHANDLE_KJØRELISTE_PÅ_VENT]: false,
         [ÅrsakSettPåVent.ANNET]: true,
+        [ÅrsakSettPåVent.ANNEN_BEHANDLING]: false,
     },
 };
 
@@ -128,6 +133,7 @@ export const årsakTilFrist: Record<ÅrsakSettPåVent, number | undefined> = {
     AVVENTER_OPPSTART_TILTAK: undefined,
     BEHANDLE_KJØRELISTE_PÅ_VENT: undefined,
     ANNET: undefined,
+    ANNEN_BEHANDLING: undefined,
 };
 
 export const stønadstypeTilSettPåVentContext: Record<Stønadstype, SettPåVentContext> = {
