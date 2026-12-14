@@ -58,7 +58,7 @@ const utledTabellSort = (oppgaveRequest: OppgaveRequest): SortState => ({
 });
 
 const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
-    const { oppgaveRequest, settOppgaveRequest, hentOppgaver } = useOppgave();
+    const { oppgaveRequest, settOppgaveRequest, hentOppgaver, viserOppgaverPåVent } = useOppgave();
     const side = utledSide(oppgaveRequest);
     const antallSider = utledAntallSider(oppgaverResponse);
 
@@ -83,7 +83,7 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
     };
 
     function skalViseKolonne([key]: [string, unknown]): boolean {
-        return oppgaveRequest.oppgaverPåVent || key !== 'venterPå';
+        return viserOppgaverPåVent || key !== 'venterPå';
     }
 
     return (

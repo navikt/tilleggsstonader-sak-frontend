@@ -31,7 +31,7 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
         oppdaterOppgaveEtterOppdatering,
         laster,
         settLaster,
-        oppgaveRequest,
+        viserOppgaverPåVent,
     } = useOppgave();
 
     const [registreringstidspunktAnker, settRegistreringstidspunktAnker] = useState<Element | null>(
@@ -97,7 +97,7 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             </Table.DataCell>
             <Table.DataCell>{oppgave.navn}</Table.DataCell>
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
-            {oppgaveRequest.oppgaverPåVent && (
+            {viserOppgaverPåVent && (
                 <Table.DataCell>
                     <HGrid columns="minmax(0, 1fr) auto" align="center" gap="space-8">
                         <VStack gap="space-4">

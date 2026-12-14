@@ -8,7 +8,7 @@ import { hentLagretOppgaveRequest } from '../Sider/Oppgavebenk/filter/oppgavefil
 import { defaultOppgaveRequest } from '../Sider/Oppgavebenk/oppgaverequestUtil';
 import { oppdaterOppgaveIOppgaveResponse } from '../Sider/Oppgavebenk/oppgaveutils';
 import { Oppgave, OppgaveRequest, OppgaverResponse } from '../Sider/Oppgavebenk/typer/oppgave';
-import { byggHenterRessurs, byggTomRessurs, Ressurs } from '../typer/ressurs';
+import { byggHenterRessurs, byggTomRessurs, Ressurs, RessursStatus } from '../typer/ressurs';
 
 export const [OppgaveProvider, useOppgave] = constate(() => {
     const { request, saksbehandler, appEnv } = useApp();
@@ -21,13 +21,19 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         useState<FeilmeldingHåndterOppgave>();
 
     const [oppgaveRequest, settOppgaveRequest] = useState<OppgaveRequest>(defaultOppgaveRequest);
+    const [viserOppgaverPåVent, settViserOppgaverPåVent] = useState(false);
     const sistInitialisert = useRef<string | undefined>(undefined);
 
     const hentOppgaver = useCallback(
         (data: OppgaveRequest) => {
             settOppgaveRessurs(byggHenterRessurs());
             request<OppgaverResponse, OppgaveRequest>(`/api/sak/oppgave/soek`, 'POST', data).then(
-                settOppgaveRessurs
+                (response) => {
+                    if (response.status === RessursStatus.SUKSESS) {
+                        settViserOppgaverPåVent(data.oppgaverPåVent);
+                    }
+                    settOppgaveRessurs(response);
+                }
             );
         },
         [request]
@@ -63,5 +69,6 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         lasterOppgaveRequestFraLocaleStorage,
         oppgaveRequest,
         settOppgaveRequest,
+        viserOppgaverPåVent,
     };
 });
