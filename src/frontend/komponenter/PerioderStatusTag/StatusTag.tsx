@@ -3,12 +3,13 @@ import React from 'react';
 import { Tag } from '@navikt/ds-react';
 
 import styles from './StatusTag.module.css';
+import { PeriodeStatus as InngangsvilkårPeriodeStatus } from '../../Sider/Behandling/Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 import { PeriodeStatus } from '../../typer/behandling/periodeStatus';
 
-export const StatusTag: React.FC<{ status?: PeriodeStatus; lesevisning: boolean }> = ({
-    status,
-    lesevisning,
-}) => {
+export const StatusTag: React.FC<{
+    status?: PeriodeStatus | InngangsvilkårPeriodeStatus;
+    lesevisning: boolean;
+}> = ({ status, lesevisning }) => {
     if (status === PeriodeStatus.UENDRET) {
         return (
             <Tag data-color="warning" size="small" variant="outline" className={styles.statusTag}>
@@ -29,6 +30,14 @@ export const StatusTag: React.FC<{ status?: PeriodeStatus; lesevisning: boolean 
         return (
             <Tag data-color="success" size="small" variant="outline" className={styles.statusTag}>
                 Ny
+            </Tag>
+        );
+    }
+
+    if (lesevisning && status === InngangsvilkårPeriodeStatus.SLETTET) {
+        return (
+            <Tag data-color="danger" size="small" variant="outline" className={styles.statusTag}>
+                Slettet
             </Tag>
         );
     }

@@ -14,8 +14,8 @@ import {
 } from './typer/vilkårReiseOppstartAvslutningHjemreise';
 import { useSteg } from '../../../../context/StegContext';
 import { FargetVilkårsresultatIkon } from '../../../../komponenter/Ikoner/Vurderingsresultat/VilkårsresultatIkon';
+import { StatusTag } from '../../../../komponenter/PerioderStatusTag/StatusTag';
 import { formaterNullableIsoDato, formaterNullablePeriode } from '../../../../utils/dato';
-import { formaterEnumVerdi } from '../../../../utils/tekstformatering';
 import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 
 interface Props {
@@ -94,7 +94,7 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
                     : typeReiseOppstartAvslutningHjemreiseTilTekst[fakta.type]}
             </Table.DataCell>
             <Table.DataCell>
-                {status !== PeriodeStatus.UENDRET ? formaterEnumVerdi(status) : null}
+                {status && <StatusTag status={status} lesevisning={true} />}
             </Table.DataCell>
             <Table.DataCell>
                 {visHandlinger && (
