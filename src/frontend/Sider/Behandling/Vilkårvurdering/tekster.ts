@@ -25,6 +25,7 @@ export const svarIdTilTekst: Record<SvarId, string> = {
         'Ja, bruker har ikke fått tilstrekkelig orientering fra Nav om muligheten til å søke om flyttestønad og fristen for å fremsette krav',
     JA_FRA_ANNET_LAND_ARBEID_I_NORGE:
         'Ja, bruker er formidlet av Nav fra et annet land til arbeid i Norge, og har flyttet for å begynne i arbeidet',
+    NEI_INGEN_UNNTAK: 'Nei, foreligger ingen unntak',
 
     // PASS_BARN
     TRENGER_MER_TILSYN_ENN_JEVNALDRENDE:
@@ -57,6 +58,7 @@ export const svarIdTilTekstKorversjon: Record<string, string> = {
         'Ja, bruker har ikke fått tilstrekkelig orientering fra Nav om muligheten til å søke om flyttestønad og fristen for å fremsette krav',
     JA_FRA_ANNET_LAND_ARBEID_I_NORGE:
         'Ja, bruker er formidlet av Nav fra et annet land til arbeid i Norge, og har flyttet for å begynne i arbeidet',
+    NEI_INGEN_UNNTAK: 'Nei, foreligger ingen unntak',
 
     // PASS_BARN
     TRENGER_MER_TILSYN_ENN_JEVNALDRENDE:
