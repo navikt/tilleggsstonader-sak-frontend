@@ -6,7 +6,9 @@ import { Toggle } from './toggles';
  * Feature flags er automatisk enabled, hvis man ønsker å overskreve de brukes eks
  * [Toggle.KAN_OPPRETTE_REVURDERING]: false,
  */
-const featureFlags: Partial<Record<Toggle, boolean>> = {};
+const featureFlags: Partial<Record<Toggle, boolean>> = {
+    [Toggle.VIS_REISE_ARBEID]: false,
+};
 
 export const mockFlags: IToggle[] = Object.values(Toggle).map((toggle) => {
     const enabled = featureFlags[toggle] ?? true;

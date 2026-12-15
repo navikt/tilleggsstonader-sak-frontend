@@ -117,6 +117,7 @@ export enum Behandlingstema {
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR = 'ab0295',
     FLYTTING_TSO = 'ab0290',
     FLYTTING_TSR = 'ab0289',
+    REISE_ARBEID = 'ab0297',
 }
 
 export const behandlingstemaTilTekst: Record<Behandlingstema, string> = {
@@ -131,6 +132,7 @@ export const behandlingstemaTilTekst: Record<Behandlingstema, string> = {
     ab0295: 'Reise oppstart avslutning hjemreise - Tiltaksenheten',
     ab0290: 'Flytting - Nay',
     ab0289: 'Flytting - Tiltaksenheten',
+    ab0297: 'Reise for å komme i arbeid',
 };
 
 export enum OppgaveBehandlingstype {
@@ -169,8 +171,13 @@ export interface Mappe {
 
 export const erGyldigBehandlingstemaForEnhet = (
     behandlingstema: Behandlingstema,
-    valgtEnhet: Enheter | undefined
+    valgtEnhet: Enheter | undefined,
+    visReiseArbeid: boolean
 ): boolean => {
+    if (behandlingstema === Behandlingstema.REISE_ARBEID && !visReiseArbeid) {
+        return false;
+    }
+
     switch (valgtEnhet) {
         case undefined:
             return false;
@@ -180,7 +187,8 @@ export const erGyldigBehandlingstemaForEnhet = (
                 behandlingstema !== Behandlingstema.DAGLIG_REISE_TSR &&
                 behandlingstema !== Behandlingstema.REISE_TIL_SAMLING_TSR &&
                 behandlingstema !== Behandlingstema.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR &&
-                behandlingstema !== Behandlingstema.FLYTTING_TSR
+                behandlingstema !== Behandlingstema.FLYTTING_TSR &&
+                behandlingstema !== Behandlingstema.REISE_ARBEID
             );
         case IkkeFortroligEnhet.TILTAK_OSLO:
         case IkkeFortroligEnhet.NAV_EGNE_ANSATTE_OSLO:
@@ -188,7 +196,8 @@ export const erGyldigBehandlingstemaForEnhet = (
                 behandlingstema === Behandlingstema.DAGLIG_REISE_TSR ||
                 behandlingstema === Behandlingstema.REISE_TIL_SAMLING_TSR ||
                 behandlingstema === Behandlingstema.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR ||
-                behandlingstema === Behandlingstema.FLYTTING_TSR
+                behandlingstema === Behandlingstema.FLYTTING_TSR ||
+                behandlingstema === Behandlingstema.REISE_ARBEID
             );
         case IkkeFortroligEnhet.NAY_ROMERIKE:
         case FortroligEnhet.VIKAFOSSEN:
