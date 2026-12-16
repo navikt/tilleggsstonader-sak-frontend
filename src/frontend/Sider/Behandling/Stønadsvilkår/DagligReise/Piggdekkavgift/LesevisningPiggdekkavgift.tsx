@@ -14,9 +14,7 @@ import { formaterTallMedTusenSkilleEllerStrek } from '../../../../../utils/fomat
 interface Props {
     vilkår: VilkårDagligReisePiggdekk;
     skalViseRedigeringsknapp: boolean;
-    skalViseSletteknapp?: boolean;
     startRedigering: () => void;
-    slettVilkår?: () => void;
     feilmeldingRedigering?: string;
     nullstillFeilmeldingRedigering: () => void;
 }
@@ -24,9 +22,7 @@ interface Props {
 export const LesevisningPiggdekkavgift: FC<Props> = ({
     vilkår,
     skalViseRedigeringsknapp,
-    skalViseSletteknapp,
     startRedigering,
-    slettVilkår,
     feilmeldingRedigering,
     nullstillFeilmeldingRedigering,
 }) => {
@@ -51,17 +47,12 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                                 }}
                             />
                         )}
-                        {skalViseSletteknapp && slettVilkår && (
-                            <SmallButton variant="tertiary" onClick={slettVilkår}>
-                                Slett
-                            </SmallButton>
-                        )}
                     </HStack>
                 </HStack>
             }
         >
             <VStack>
-                <HStack gap="space-32" wrap={false}>
+                <HStack gap="space-32" wrap={false} marginBlock="space-0 space-12">
                     <VStack gap="space-2">
                         <BodyShort size="small">Periode</BodyShort>
                         <Label size="small">{formaterIsoPeriode(vilkår.fom, vilkår.tom)}</Label>
@@ -69,7 +60,7 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                     <VStack gap="space-2">
                         <BodyShort size="small">Type</BodyShort>
                         <Label size="small">
-                            {vilkår.fakta.typeOblat
+                            {vilkår.resultat === 'OPPFYLT' && vilkår.fakta.typeOblat
                                 ? oblatTypeTilTekst[vilkår.fakta.typeOblat]
                                 : '-'}
                         </Label>
@@ -77,7 +68,7 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                     <VStack gap="space-2">
                         <BodyShort size="small">Beløp som dekkes</BodyShort>
                         <Label size="small">
-                            {vilkår.fakta.beløp
+                            {vilkår.resultat === 'OPPFYLT' && vilkår.fakta.beløp
                                 ? `${formaterTallMedTusenSkilleEllerStrek(vilkår.fakta.beløp)} kr`
                                 : '-'}
                         </Label>

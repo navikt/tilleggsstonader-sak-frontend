@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useId, useState } from 'react';
 
-import { SnowIcon } from '@navikt/aksel-icons';
+import { PlusCircleIcon, SnowIcon } from '@navikt/aksel-icons';
 import { BodyShort, VStack } from '@navikt/ds-react';
 
 import { VisEllerEndrePiggdekkavgift } from './VisEllerEndrePiggdekkavgift';
@@ -102,6 +102,7 @@ const PiggdekkPanelInnhold: FC = () => {
                         onClick={() => {
                             startRedigering('nytt');
                         }}
+                        icon={<PlusCircleIcon />}
                     >
                         Legg til piggdekkavgift
                     </SmallButton>

@@ -33,6 +33,7 @@ import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskompon
 import { RessursFeilet, RessursStatus, RessursSuksess } from '../../../../../typer/ressurs';
 import { harTallverdi, tilHeltall } from '../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../utils/utils';
+import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilkårModal';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
 
 interface Props {
@@ -41,9 +42,17 @@ interface Props {
         vilkår: PiggdekkavgiftVilkårSkjema
     ) => Promise<RessursSuksess<VilkårDagligReisePiggdekk> | RessursFeilet>;
     avsluttRedigering: () => void;
+    slettVilkår?: (
+        slettetBegrunnelse: string | undefined
+    ) => Promise<RessursSuksess<unknown> | RessursFeilet>;
 }
 
-export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigering }) => {
+export const EndrePiggdekkavgift: FC<Props> = ({
+    vilkår,
+    lagre,
+    avsluttRedigering,
+    slettVilkår,
+}) => {
     const [skjemaVilkår, settSkjemaVilkår] = useState<PiggdekkavgiftVilkårSkjema>(() =>
         mapTilSkjemaVilkår(vilkår)
     );
@@ -52,6 +61,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigeri
     const [feilmeldingVedLagring, settFeilmeldingVedLagring] = useState<Feil | undefined>(
         undefined
     );
+    const skalViseVidereFelter = skjemaVilkår.harNødvendigeUtgifter === 'JA';
 
     const nullstillFeilmeldingerFor = (feltListe: Array<keyof FeilmeldingerPiggdekkavgift>) => {
         settFeilmeldinger((forrige) => {
@@ -67,6 +77,28 @@ export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigeri
     ) => {
         settSkjemaVilkår((forrige) => ({ ...forrige, [felt]: verdi }));
         nullstillFeilmeldingerFor([felt as keyof FeilmeldingerPiggdekkavgift]);
+    };
+
+    const oppdaterNødvendigeUtgifter = (svar: 'JA' | 'NEI') => {
+        settSkjemaVilkår((forrige) => ({
+            ...forrige,
+            harNødvendigeUtgifter: svar,
+            ...(svar === 'NEI'
+                ? {
+                      vurderingBilligsteOblat: '',
+                      typeOblat: undefined,
+                      beløp: undefined,
+                  }
+                : {}),
+        }));
+
+        nullstillFeilmeldingerFor([
+            'harNødvendigeUtgifter',
+            'begrunnelseNødvendigeUtgifter',
+            'vurderingBilligsteOblat',
+            'typeOblat',
+            'beløp',
+        ]);
     };
 
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -134,13 +166,10 @@ export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigeri
 
                     <div className={styles.sporsmalOgBegrunnelse}>
                         <RadioGroup
-                            legend="Har bruker nødvendige utgifter til piggdekkavgift?"
-                            description="Behov må være dokumentert og aktivitet fører til kjøring i områder som krever piggdekkavgift."
+                            legend="Har bruker utgifter til piggdekkavgift?"
                             value={skjemaVilkår.harNødvendigeUtgifter}
                             error={feilmeldinger.harNødvendigeUtgifter}
-                            onChange={(svar) =>
-                                oppdaterVilkår('harNødvendigeUtgifter', svar as 'JA' | 'NEI')
-                            }
+                            onChange={(svar) => oppdaterNødvendigeUtgifter(svar as 'JA' | 'NEI')}
                             size="small"
                         >
                             <Radio value="JA">Ja</Radio>
@@ -149,8 +178,8 @@ export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigeri
 
                         <Textarea
                             autoComplete="off"
-                            label="Begrunnelse"
-                            description="Obligatorisk begrunnelse."
+                            label="Begrunnelse (obligatorisk)"
+                            description="Behov må være dokumentert.Aktivitet må føre til kjøring i områder som krever piggdekkavgift."
                             value={skjemaVilkår.begrunnelseNødvendigeUtgifter}
                             onChange={(event) =>
                                 oppdaterVilkår('begrunnelseNødvendigeUtgifter', event.target.value)
@@ -161,66 +190,105 @@ export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigeri
                         />
                     </div>
 
-                    <Skillelinje />
+                    {skalViseVidereFelter && (
+                        <>
+                            <Skillelinje />
 
-                    <Textarea
-                        autoComplete="off"
-                        label="Vurder det billigste oblatalternativet som dekker brukerens behov"
-                        description="Beskriv hvordan du kom frem til summen som dekkes. Begrunn også hvorfor bruker eventuelt ikke får dekt det hen har lagt ut for."
-                        value={skjemaVilkår.vurderingBilligsteOblat}
-                        onChange={(event) =>
-                            oppdaterVilkår('vurderingBilligsteOblat', event.target.value)
-                        }
-                        error={feilmeldinger.vurderingBilligsteOblat}
-                        minRows={4}
-                        size="small"
-                    />
+                            <VStack gap="space-16">
+                                <Box maxWidth="480px">
+                                    <Textarea
+                                        autoComplete="off"
+                                        label="Vurder det billigste oblatalternativet som dekker brukerens behov"
+                                        description="Beskriv hvordan du kom frem til summen som dekkes. Begrunn også hvorfor bruker eventuelt ikke får dekt det hen har lagt ut for."
+                                        value={skjemaVilkår.vurderingBilligsteOblat}
+                                        onChange={(event) =>
+                                            oppdaterVilkår(
+                                                'vurderingBilligsteOblat',
+                                                event.target.value
+                                            )
+                                        }
+                                        error={feilmeldinger.vurderingBilligsteOblat}
+                                        minRows={4}
+                                        size="small"
+                                    />
+                                </Box>
 
-                    <Box maxWidth="240px">
-                        <VStack gap="space-8">
-                            <Select
-                                label="Type oblat"
-                                size="small"
-                                value={skjemaVilkår.typeOblat || ''}
-                                error={feilmeldinger.typeOblat}
-                                onChange={(event) => {
-                                    const typeOblat = event.target.value as OblatType | '';
-                                    oppdaterVilkår(
-                                        'typeOblat',
-                                        typeOblat === '' ? undefined : (typeOblat as OblatType)
-                                    );
-                                }}
+                                <Box maxWidth="240px">
+                                    <VStack gap="space-16">
+                                        <Select
+                                            label="Type oblat"
+                                            size="small"
+                                            value={skjemaVilkår.typeOblat || ''}
+                                            error={feilmeldinger.typeOblat}
+                                            onChange={(event) => {
+                                                const typeOblat = event.target.value;
+                                                oppdaterVilkår(
+                                                    'typeOblat',
+                                                    typeOblat === ''
+                                                        ? undefined
+                                                        : (typeOblat as OblatType)
+                                                );
+                                            }}
+                                        >
+                                            <option value="">Velg type oblat</option>
+                                            {Object.entries(oblatTypeTilTekst).map(
+                                                ([type, tekst]) => (
+                                                    <option key={type} value={type}>
+                                                        {tekst}
+                                                    </option>
+                                                )
+                                            )}
+                                        </Select>
+
+                                        <TextField
+                                            autoComplete="off"
+                                            label="Beløp bruker skal få utbetalt per måned"
+                                            size="small"
+                                            inputMode="numeric"
+                                            error={feilmeldinger.beløp}
+                                            value={
+                                                harTallverdi(skjemaVilkår.beløp)
+                                                    ? skjemaVilkår.beløp
+                                                    : ''
+                                            }
+                                            onChange={(event) =>
+                                                oppdaterVilkår(
+                                                    'beløp',
+                                                    tilHeltall(fjernSpaces(event.target.value))
+                                                )
+                                            }
+                                        />
+                                    </VStack>
+                                </Box>
+                            </VStack>
+                        </>
+                    )}
+
+                    <HStack justify="space-between">
+                        <HStack gap="space-16">
+                            <SmallButton disabled={laster}>Lagre</SmallButton>
+                            <SmallButton
+                                variant="secondary"
+                                type="button"
+                                onClick={avsluttRedigering}
                             >
-                                <option value="">Velg type oblat</option>
-                                {Object.entries(oblatTypeTilTekst).map(([type, tekst]) => (
-                                    <option key={type} value={type}>
-                                        {tekst}
-                                    </option>
-                                ))}
-                            </Select>
-
-                            <TextField
-                                autoComplete="off"
-                                label="Beløp bruker skal få utbetalt"
-                                size="small"
-                                inputMode="numeric"
-                                error={feilmeldinger.beløp}
-                                value={harTallverdi(skjemaVilkår.beløp) ? skjemaVilkår.beløp : ''}
-                                onChange={(event) =>
-                                    oppdaterVilkår(
-                                        'beløp',
-                                        tilHeltall(fjernSpaces(event.target.value))
-                                    )
+                                Avbryt
+                            </SmallButton>
+                        </HStack>
+                        {vilkår && slettVilkår && (
+                            <SlettVilkårModal
+                                vilkår={vilkår}
+                                avsluttRedigering={avsluttRedigering}
+                                kanSlettesPermanent={vilkår.status === 'NY'}
+                                slettVilkår={slettVilkår}
+                                metadataLabel="Type oblat"
+                                metadata={
+                                    vilkår.fakta.typeOblat
+                                        ? oblatTypeTilTekst[vilkår.fakta.typeOblat]
+                                        : '-'
                                 }
                             />
-                        </VStack>
-                    </Box>
-
-                    <HStack gap="space-16">
-                        <SmallButton disabled={laster}>Lagre</SmallButton>
-                        <SmallButton variant="secondary" type="button" onClick={avsluttRedigering}>
-                            Avbryt
-                        </SmallButton>
+                        )}
                     </HStack>
                     {feilmeldingVedLagring && <Feilmelding feil={feilmeldingVedLagring} />}
                 </VStack>

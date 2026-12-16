@@ -1,5 +1,6 @@
 import React, { FC, useState } from 'react';
 
+import { PlusCircleIcon } from '@navikt/aksel-icons';
 import { BodyShort, VStack } from '@navikt/ds-react';
 
 import { EndrePiggdekkavgift } from './EndrePiggdekkavgift';
@@ -8,7 +9,6 @@ import styles from './Piggdekkavgift.module.css';
 import {
     finnHovedregelIdPiggdekk,
     mapSkjemaTilLagrePayload,
-    oblatTypeTilTekst,
     PiggdekkavgiftVilkårSkjema,
     VilkårDagligReisePiggdekk,
 } from './typer';
@@ -16,7 +16,6 @@ import { useSteg } from '../../../../../context/StegContext';
 import { useVilkårDagligReisePiggdekk } from '../../../../../context/VilkårDagligReisePiggdekkContext/VilkårDagligReisePiggdekkContext';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { RessursStatus } from '../../../../../typer/ressurs';
-import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilkårModal';
 
 interface Props {
     vilkår: VilkårDagligReisePiggdekk | undefined;
@@ -65,11 +64,16 @@ export const VisEllerEndrePiggdekkavgift: FC<Props> = ({
     };
 
     if (erStegRedigerbart && redigerer) {
+        const slett = vilkår
+            ? (slettetBegrunnelse: string | undefined) => slettVilkår(vilkår.id, slettetBegrunnelse)
+            : undefined;
+
         return (
             <EndrePiggdekkavgift
                 vilkår={vilkår}
                 lagre={lagre}
                 avsluttRedigering={avsluttRedigering}
+                slettVilkår={slett}
             />
         );
     }
@@ -77,9 +81,12 @@ export const VisEllerEndrePiggdekkavgift: FC<Props> = ({
     if (!vilkår) {
         return (
             <VStack gap="space-8">
-                <BodyShort size="small">Ingen piggdekkavgift registrert.</BodyShort>
                 {erStegRedigerbart && (
-                    <SmallButton variant="secondary" onClick={handleStartRedigering}>
+                    <SmallButton
+                        variant="secondary"
+                        onClick={handleStartRedigering}
+                        icon={<PlusCircleIcon />}
+                    >
                         Registrer piggdekkavgift
                     </SmallButton>
                 )}
@@ -93,24 +100,12 @@ export const VisEllerEndrePiggdekkavgift: FC<Props> = ({
     }
 
     return (
-        <>
-            <LesevisningPiggdekkavgift
-                vilkår={vilkår}
-                skalViseRedigeringsknapp={!!erStegRedigerbart}
-                startRedigering={handleStartRedigering}
-                feilmeldingRedigering={feilmeldingRedigering}
-                nullstillFeilmeldingRedigering={nullstillFeilmeldingRedigering}
-            />
-            {erStegRedigerbart && (
-                <SlettVilkårModal
-                    vilkår={vilkår}
-                    avsluttRedigering={avsluttRedigering}
-                    kanSlettesPermanent={vilkår.status === 'NY'}
-                    slettVilkår={(slettetBegrunnelse) => slettVilkår(vilkår.id, slettetBegrunnelse)}
-                    metadataLabel="Type oblat"
-                    metadata={oblatTypeTilTekst[vilkår.fakta.typeOblat]}
-                />
-            )}
-        </>
+        <LesevisningPiggdekkavgift
+            vilkår={vilkår}
+            skalViseRedigeringsknapp={!!erStegRedigerbart}
+            startRedigering={handleStartRedigering}
+            feilmeldingRedigering={feilmeldingRedigering}
+            nullstillFeilmeldingRedigering={nullstillFeilmeldingRedigering}
+        />
     );
 };

@@ -35,6 +35,10 @@ export function validerPiggdekkavgift(
         feil.begrunnelseNødvendigeUtgifter = 'Du må skrive en begrunnelse';
     }
 
+    if (vilkår.harNødvendigeUtgifter !== 'JA') {
+        return feil;
+    }
+
     if (!vilkår.vurderingBilligsteOblat.trim()) {
         feil.vurderingBilligsteOblat = 'Du må beskrive vurderingen';
     }

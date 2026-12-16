@@ -8,8 +8,8 @@ export type OblatType = 'SESONGOBLAT' | 'MÅNEDSOBLAT' | 'DAGSOBLAT';
 
 export interface PiggdekkavgiftFakta {
     vurderingBilligsteOblat: string;
-    typeOblat: OblatType;
-    beløp: number;
+    typeOblat?: OblatType;
+    beløp?: number;
     begrunnelse?: string;
 }
 
@@ -124,15 +124,17 @@ export function mapSkjemaTilLagrePayload(
     if (!vilkår.harNødvendigeUtgifter) {
         throw new Error('Mangler svar på nødvendige utgifter for piggdekk');
     }
-    if (!vilkår.typeOblat) {
-        throw new Error('Mangler type oblat for piggdekk');
-    }
-    if (vilkår.beløp === undefined) {
-        throw new Error('Mangler beløp for piggdekk');
-    }
-
     const svar = vilkår.harNødvendigeUtgifter === 'JA' ? 'JA' : 'NEI';
     const begrunnelse = vilkår.begrunnelseNødvendigeUtgifter.trim() || undefined;
+    const erOppfylt = svar === 'JA';
+
+    if (erOppfylt && !vilkår.typeOblat) {
+        throw new Error('Mangler type oblat for piggdekk');
+    }
+
+    if (erOppfylt && vilkår.beløp === undefined) {
+        throw new Error('Mangler beløp for piggdekk');
+    }
 
     return {
         fom: vilkår.periode.fom,
@@ -144,9 +146,9 @@ export function mapSkjemaTilLagrePayload(
             },
         },
         fakta: {
-            vurderingBilligsteOblat: vilkår.vurderingBilligsteOblat,
-            typeOblat: vilkår.typeOblat,
-            beløp: vilkår.beløp,
+            vurderingBilligsteOblat: erOppfylt ? vilkår.vurderingBilligsteOblat : '',
+            typeOblat: erOppfylt ? vilkår.typeOblat : undefined,
+            beløp: erOppfylt ? vilkår.beløp : undefined,
             begrunnelse,
         },
     };
