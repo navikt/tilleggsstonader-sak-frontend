@@ -34,7 +34,7 @@ import {
 
 export const Oppgavefiltrering = () => {
     const { saksbehandler, appEnv } = useApp();
-    const { oppgaveRequest, settOppgaveRequest, hentOppgaver, visReiseArbeid } = useOppgave();
+    const { oppgaveRequest, settOppgaveRequest, hentOppgaver } = useOppgave();
     const kanBehandleAktivitetspenger = useFlag(Toggle.KAN_BEHANDLE_AKTIVITETSPENGER);
 
     const gyldigeEnheterForSaksbehandler = hentEnheterSaksbehandlerHarTilgangTil(
@@ -64,8 +64,7 @@ export const Oppgavefiltrering = () => {
             oppgaveRequest.behandlingstema &&
             !erGyldigBehandlingstemaForEnhet(
                 oppgaveRequest.behandlingstema,
-                oppdatertEnhet as Enheter,
-                visReiseArbeid
+                oppdatertEnhet as Enheter
             )
         ) {
             oppdaterOppgave('behandlingstema')(undefined);
@@ -162,8 +161,7 @@ export const Oppgavefiltrering = () => {
                         .filter(([type]) =>
                             erGyldigBehandlingstemaForEnhet(
                                 type as Behandlingstema,
-                                oppgaveRequest.enhet,
-                                visReiseArbeid
+                                oppgaveRequest.enhet
                             )
                         )
                         .map(([type, val]) => (

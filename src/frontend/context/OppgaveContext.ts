@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { useFlag } from '@unleash/proxy-client-react';
 import constate from 'constate';
 
 import { useApp } from './AppContext';
@@ -8,19 +7,11 @@ import { FeilmeldingHåndterOppgave } from '../Sider/Oppgavebenk/FeilmeldingHån
 import { hentLagretOppgaveRequest } from '../Sider/Oppgavebenk/filter/oppgavefilterStorage';
 import { defaultOppgaveRequest } from '../Sider/Oppgavebenk/oppgaverequestUtil';
 import { oppdaterOppgaveIOppgaveResponse } from '../Sider/Oppgavebenk/oppgaveutils';
-import {
-    Behandlingstema,
-    Oppgave,
-    OppgaveRequest,
-    OppgaverResponse,
-} from '../Sider/Oppgavebenk/typer/oppgave';
+import { Oppgave, OppgaveRequest, OppgaverResponse } from '../Sider/Oppgavebenk/typer/oppgave';
 import { byggHenterRessurs, byggTomRessurs, Ressurs, RessursStatus } from '../typer/ressurs';
-import { Toggle } from '../utils/toggles';
 
 export const [OppgaveProvider, useOppgave] = constate(() => {
     const { request, saksbehandler, appEnv } = useApp();
-    const visReiseArbeidToggle = useFlag(Toggle.VIS_REISE_ARBEID);
-    const visReiseArbeid = appEnv.unleashEnv !== 'production' && visReiseArbeidToggle;
     const [oppgaveRessurs, settOppgaveRessurs] =
         useState<Ressurs<OppgaverResponse>>(byggTomRessurs());
     const [laster, settLaster] = useState<boolean>(false);
@@ -33,29 +24,19 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
     const [viserOppgaverPåVent, settViserOppgaverPåVent] = useState(false);
     const sistInitialisert = useRef<string | undefined>(undefined);
 
-    const fjernSkjultBehandlingstema = useCallback(
-        (data: OppgaveRequest): OppgaveRequest =>
-            !visReiseArbeid && data.behandlingstema === Behandlingstema.REISE_ARBEID
-                ? { ...data, behandlingstema: undefined, offset: 0 }
-                : data,
-        [visReiseArbeid]
-    );
-
     const hentOppgaver = useCallback(
         (data: OppgaveRequest) => {
             settOppgaveRessurs(byggHenterRessurs());
-            request<OppgaverResponse, OppgaveRequest>(
-                `/api/sak/oppgave/soek`,
-                'POST',
-                fjernSkjultBehandlingstema(data)
-            ).then((response) => {
-                if (response.status === RessursStatus.SUKSESS) {
-                    settViserOppgaverPåVent(data.oppgaverPåVent);
+            request<OppgaverResponse, OppgaveRequest>(`/api/sak/oppgave/soek`, 'POST', data).then(
+                (response) => {
+                    if (response.status === RessursStatus.SUKSESS) {
+                        settViserOppgaverPåVent(data.oppgaverPåVent);
+                    }
+                    settOppgaveRessurs(response);
                 }
-                settOppgaveRessurs(response);
-            });
+            );
         },
-        [request, fjernSkjultBehandlingstema]
+        [request]
     );
 
     useEffect(() => {
@@ -65,13 +46,11 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         }
 
         sistInitialisert.current = initialiseringsnøkkel;
-        const lagretFiltrering = fjernSkjultBehandlingstema(
-            hentLagretOppgaveRequest(appEnv, saksbehandler)
-        );
+        const lagretFiltrering = hentLagretOppgaveRequest(appEnv, saksbehandler);
         settOppgaveRequest(lagretFiltrering);
         settLasterOppgaveRequestFraLocaleStorage(false);
         hentOppgaver(lagretFiltrering);
-    }, [hentOppgaver, saksbehandler, appEnv, fjernSkjultBehandlingstema]);
+    }, [hentOppgaver, saksbehandler, appEnv]);
 
     const oppdaterOppgaveEtterOppdatering = (oppdatertOppgave: Oppgave) => {
         settOppgaveRessurs((prevState) =>
@@ -88,9 +67,8 @@ export const [OppgaveProvider, useOppgave] = constate(() => {
         settFeilmeldingHåndterOppgave,
         oppdaterOppgaveEtterOppdatering,
         lasterOppgaveRequestFraLocaleStorage,
-        oppgaveRequest: fjernSkjultBehandlingstema(oppgaveRequest),
+        oppgaveRequest,
         settOppgaveRequest,
         viserOppgaverPåVent,
-        visReiseArbeid,
     };
 });

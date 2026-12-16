@@ -171,13 +171,8 @@ export interface Mappe {
 
 export const erGyldigBehandlingstemaForEnhet = (
     behandlingstema: Behandlingstema,
-    valgtEnhet: Enheter | undefined,
-    visReiseArbeid: boolean
+    valgtEnhet: Enheter | undefined
 ): boolean => {
-    if (behandlingstema === Behandlingstema.REISE_ARBEID && !visReiseArbeid) {
-        return false;
-    }
-
     switch (valgtEnhet) {
         case undefined:
             return false;
