@@ -9,3 +9,7 @@
 .popoverContent {
     width: max-content;
 }
+
+.redigeringsboks {
+    border: 1px dashed var(--ax-border-info-strong);
+}

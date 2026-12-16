@@ -1,6 +1,6 @@
 import React, { FC, Fragment } from 'react';
 
-import { BodyShort, HGrid, HStack, Label, VStack } from '@navikt/ds-react';
+import { Bleed, BodyShort, Box, Heading, HGrid, HStack, Label, VStack } from '@navikt/ds-react';
 
 import { AntallHjemreiser } from './AntallHjemreiser';
 import begrunnelseStyles from '../../../../../komponenter/Begrunnelse.module.css';
@@ -42,49 +42,69 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
                 </HStack>
                 <AntallHjemreiser paraplyvilkår={vilkår} />
             </HStack>
-            <Skillelinje utenMargin />
-            <HGrid
-                gap="space-16 space-24"
-                columns="minmax(100px, max-content) 1fr"
-                height="fit-content"
-            >
-                {/* Besvarte spørsmål med svar og begrunnelse */}
-                {vurderinger.map((vurdering) => {
-                    if (!vurdering.svar) return null;
-                    return (
-                        <Fragment key={vurdering.regelId}>
-                            <VStack gap="space-2">
-                                <BodyShort size="small" weight="semibold">
-                                    {regelIdTilSpørsmålROAH[vurdering.regelId as RegelIdROAH]}
-                                </BodyShort>
-                                <BodyShort size="small">
-                                    {svarIdTilTekst[vurdering.svar] ?? vurdering.svar}
-                                </BodyShort>
-                            </VStack>
-                            <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
-                                {vurdering.begrunnelse}
-                            </BodyShort>
-                        </Fragment>
-                    );
-                })}
-                {vilkår.fakta.antallHjemreiserOrdinærKvote != null && (
-                    <Fragment>
-                        <VStack gap="space-2">
-                            <BodyShort size="small" weight="semibold">
-                                Antall hjemreiser innenfor ordinær kvote
-                            </BodyShort>
-                            <BodyShort size="small">
-                                {vilkår.fakta.antallHjemreiserOrdinærKvote}
-                            </BodyShort>
-                        </VStack>
-                        {vilkår.fakta.begrunnelseAntallHjemreiser && (
-                            <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
-                                {vilkår.fakta.begrunnelseAntallHjemreiser}
-                            </BodyShort>
+            <Bleed marginInline="space-16 space-64">
+                <Skillelinje utenMargin />
+            </Bleed>
+
+            <div>
+                <Heading level="5" size="xsmall" spacing>
+                    Vurderinger
+                </Heading>
+                <Box background="neutral-soft" padding="space-16">
+                    <HGrid
+                        gap="space-16 space-24"
+                        columns="minmax(100px, max-content) 1fr"
+                        height="fit-content"
+                    >
+                        {/* Besvarte spørsmål med svar og begrunnelse */}
+                        {vurderinger.map((vurdering) => {
+                            if (!vurdering.svar) return null;
+                            return (
+                                <Fragment key={vurdering.regelId}>
+                                    <VStack gap="space-2">
+                                        <BodyShort size="small" weight="semibold">
+                                            {
+                                                regelIdTilSpørsmålROAH[
+                                                    vurdering.regelId as RegelIdROAH
+                                                ]
+                                            }
+                                        </BodyShort>
+                                        <BodyShort size="small">
+                                            {svarIdTilTekst[vurdering.svar] ?? vurdering.svar}
+                                        </BodyShort>
+                                    </VStack>
+                                    <BodyShort
+                                        size="small"
+                                        className={begrunnelseStyles.bevarLinjeskift}
+                                    >
+                                        {vurdering.begrunnelse}
+                                    </BodyShort>
+                                </Fragment>
+                            );
+                        })}
+                        {vilkår.fakta.antallHjemreiserOrdinærKvote != null && (
+                            <Fragment>
+                                <VStack gap="space-2">
+                                    <BodyShort size="small" weight="semibold">
+                                        Antall hjemreiser innenfor ordinær kvote
+                                    </BodyShort>
+                                    <BodyShort size="small">
+                                        {vilkår.fakta.antallHjemreiserOrdinærKvote}
+                                    </BodyShort>
+                                </VStack>
+                                {vilkår.fakta.begrunnelseAntallHjemreiser && (
+                                    <BodyShort
+                                        size="small"
+                                        className={begrunnelseStyles.bevarLinjeskift}
+                                    >
+                                        {vilkår.fakta.begrunnelseAntallHjemreiser}
+                                    </BodyShort>
+                                )}
+                            </Fragment>
                         )}
-                    </Fragment>
-                )}
-            </HGrid>
+                    </HGrid>
+                </Box>
+            </div>
             <TypeTagForResultat resultat={vilkår.resultat} style={{ alignSelf: 'start' }} />
         </VStack>
     );

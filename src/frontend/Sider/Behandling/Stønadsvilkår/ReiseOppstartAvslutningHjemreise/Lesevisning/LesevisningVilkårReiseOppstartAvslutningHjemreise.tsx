@@ -1,60 +1,43 @@
 import React, { FC } from 'react';
 
-import { RedigerVilkårProps } from '../../DagligReise/Lesevisning/Felles/LesevisningFooter';
-import { VilkårReiseOppstartAvslutningHjemreise } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
-import { LesevisningVilkårKort } from './Felles/LesevisningVilkårKort';
-import { LesevisningVilkårOffentligTransport } from './OffentligTransport/LesevisningVilkårOffentligTransport';
-import { LesevisningVilkårPrivatBil } from './PrivatBil/LesevisningVilkårPrivatBil';
+import { Box, HGrid } from '@navikt/ds-react';
+
+import { LesevisningFaktaOffentligTransport } from './OffentligTransport/LesevisningFaktaOffentligTransport';
+import { LesevisningFaktaPrivatBil } from './PrivatBil/LesevisningFaktaPrivatBil';
+import { VertikalSkillelinje } from '../../../../../komponenter/VertikalSkillelinje';
 import { LesevisningDelvilkår } from '../../Felles/Lesevisning/LesevisningDelvilkår';
-import { TypeTagForResultat } from '../../Felles/Lesevisning/TypeTagForResultat';
+import {
+    erFaktaOffentligTransport,
+    erFaktaPrivatBil,
+} from '../typer/faktaReiseOppstartAvslutningHjemreise';
+import { VilkårReiseOppstartAvslutningHjemreise } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
-interface VilkårProps {
+export const LesevisningVilkårReiseOppstartAvslutningHjemreise: FC<{
     vilkår: VilkårReiseOppstartAvslutningHjemreise;
-    startRedigering?: () => void;
-    skalViseRedigeringsknapp: boolean;
-    feilmeldingRedigering?: string;
-    nullstillFeilmeldingRedigering?: () => void;
-}
+}> = ({ vilkår }) => {
+    const { fakta, delvilkårsett } = vilkår;
 
-export const LesevisningVilkårReiseOppstartAvslutningHjemreise: FC<VilkårProps> = ({
-    vilkår,
-    startRedigering,
-    skalViseRedigeringsknapp,
-    feilmeldingRedigering,
-    nullstillFeilmeldingRedigering,
-}) => {
-    const redigerVilkårProps: RedigerVilkårProps = {
-        startRedigering,
-        skalViseRedigeringsknapp,
-        feilmeldingRedigering,
-        nullstillFeilmeldingRedigering,
-    };
-
-    if (vilkår.fakta.type === 'OFFENTLIG_TRANSPORT') {
-        return (
-            <LesevisningVilkårOffentligTransport
-                vilkår={vilkår}
-                redigerVilkårProps={redigerVilkårProps}
-            />
-        );
-    }
-
-    if (vilkår.fakta.type === 'PRIVAT_BIL') {
-        return (
-            <LesevisningVilkårPrivatBil vilkår={vilkår} redigerVilkårProps={redigerVilkårProps} />
-        );
-    }
+    const erOffentligTransport = erFaktaOffentligTransport(fakta);
+    const erPrivatBil = erFaktaPrivatBil(fakta);
 
     return (
-        <LesevisningVilkårKort
-            vilkår={vilkår}
-            redigerVilkårProps={redigerVilkårProps}
-            typeTag={<TypeTagForResultat resultat={vilkår.resultat} />}
-        >
-            <LesevisningDelvilkår
-                delvilkårsett={vilkår.delvilkårsett}
-                skalViseSkillelinje={false}
-            />
-        </LesevisningVilkårKort>
+        <Box background="neutral-soft" paddingBlock="space-8 space-24" paddingInline="space-24">
+            {erOffentligTransport || erPrivatBil ? (
+                <HGrid
+                    gap={{ md: 'space-16', lg: 'space-32' }}
+                    columns="minmax(auto, 234px) 1px auto"
+                >
+                    {erOffentligTransport && <LesevisningFaktaOffentligTransport fakta={fakta} />}
+                    {erPrivatBil && <LesevisningFaktaPrivatBil fakta={fakta} />}
+                    <VertikalSkillelinje />
+                    <LesevisningDelvilkår
+                        delvilkårsett={delvilkårsett}
+                        skalViseSkillelinje={false}
+                    />
+                </HGrid>
+            ) : (
+                <LesevisningDelvilkår delvilkårsett={delvilkårsett} skalViseSkillelinje={false} />
+            )}
+        </Box>
     );
 };

@@ -2,8 +2,9 @@ import React, { useId, useState } from 'react';
 
 import { v7 } from 'uuid';
 
-import { HStack, Select } from '@navikt/ds-react';
+import { Box, HStack, Select } from '@navikt/ds-react';
 
+import styles from './EndreVilkårReiseOppstartAvslutningHjemreise.module.css';
 import { SlettVilkårReiseOppstartAvslutningHjemreise } from './SlettVilkårReiseOppstartAvslutningHjemreise';
 import {
     finnRegelstrukturForReiseformål,
@@ -25,7 +26,6 @@ import {
     feiletRessursTilFeilmelding,
 } from '../../../../../komponenter/Feil/feilmeldingUtils';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
-import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatusKort/ResultatOgStatusKort';
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import DateInputMedLeservisning from '../../../../../komponenter/Skjema/DateInputMedLeservisning';
 import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
@@ -205,7 +205,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
 
     return (
         <form autoComplete="off" onSubmit={validerOgLagre}>
-            <ResultatOgStatusKort periode={vilkår} redigeres>
+            <Box background="info-soft" padding="space-32" className={styles.redigeringsboks}>
                 <HStack gap="space-16" align="start">
                     <FeilmeldingMaksBredde $maxWidth={200}>
                         <Select
@@ -301,7 +301,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
                     bekreftLagre={lagreVilkår}
                     laster={laster}
                 />
-            </ResultatOgStatusKort>
+            </Box>
         </form>
     );
 };

@@ -16,7 +16,10 @@ export const LesevisningFaktaOffentligTransport: FC<{
 
     return (
         <VStack gap="space-12" paddingBlock="space-16 space-0">
-            <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
+            <LesevisningNødvendigUtgift
+                nødvendigUtgift={fakta.nødvendigUtgift}
+                medToppPadding={false}
+            />
             <HStack justify={'space-between'}>
                 <BodyShort size="small" weight="semibold">
                     {'Utgifter offentlig transport'}
