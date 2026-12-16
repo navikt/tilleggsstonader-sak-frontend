@@ -6,6 +6,7 @@ const MAKS_PIGGDEKKAVGIFT = 1400;
 export interface FeilmeldingerPiggdekkavgift {
     fom?: string;
     tom?: string;
+    aktivitet?: string;
     harNødvendigeUtgifter?: string;
     begrunnelseNødvendigeUtgifter?: string;
     vurderingBilligsteOblat?: string;
@@ -14,7 +15,8 @@ export interface FeilmeldingerPiggdekkavgift {
 }
 
 export function validerPiggdekkavgift(
-    vilkår: PiggdekkavgiftVilkårSkjema
+    vilkår: PiggdekkavgiftVilkårSkjema,
+    harGyldigAktivitet: boolean
 ): FeilmeldingerPiggdekkavgift {
     const feil: FeilmeldingerPiggdekkavgift = {};
     const periodefeil = validerPeriode(vilkår.periode);
@@ -25,6 +27,10 @@ export function validerPiggdekkavgift(
 
     if (periodefeil?.tom) {
         feil.tom = periodefeil.tom;
+    }
+
+    if (!harGyldigAktivitet) {
+        feil.aktivitet = 'Du må velge en aktivitet';
     }
 
     if (!vilkår.harNødvendigeUtgifter) {

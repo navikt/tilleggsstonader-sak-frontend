@@ -10,6 +10,10 @@ import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatu
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import { formaterIsoPeriode } from '../../../../../utils/dato';
 import { formaterTallMedTusenSkilleEllerStrek } from '../../../../../utils/fomatering';
+import {
+    AktivitetType,
+    AktivitetTypeTilTekst,
+} from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 
 interface Props {
     vilkår: VilkårDagligReisePiggdekk;
@@ -26,6 +30,7 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
     feilmeldingRedigering,
     nullstillFeilmeldingRedigering,
 }) => {
+    const aktivitetType = vilkår.fakta.aktivitetType;
     return (
         <ResultatOgStatusKort
             periode={vilkår}
@@ -56,6 +61,15 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                     <VStack gap="space-2">
                         <BodyShort size="small">Periode</BodyShort>
                         <Label size="small">{formaterIsoPeriode(vilkår.fom, vilkår.tom)}</Label>
+                    </VStack>
+                    <VStack gap="space-2">
+                        <BodyShort size="small">Aktivitet</BodyShort>
+                        <Label size="small">
+                            {aktivitetType
+                                ? (AktivitetTypeTilTekst[aktivitetType as AktivitetType] ??
+                                  aktivitetType)
+                                : 'Aktiviteten er ikke tilgjengelig'}
+                        </Label>
                     </VStack>
                     <VStack gap="space-2">
                         <BodyShort size="small">Type</BodyShort>

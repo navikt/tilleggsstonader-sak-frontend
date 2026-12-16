@@ -20,6 +20,7 @@ import {
     VilkårDagligReisePiggdekk,
 } from './typer';
 import { harFeil, FeilmeldingerPiggdekkavgift, validerPiggdekkavgift } from './validering';
+import { useVilkårDagligReise } from '../../../../../context/VilkårDagligReiseContext/VilkårDagligReiseContext';
 import { Feilmelding } from '../../../../../komponenter/Feil/Feilmelding';
 import {
     Feil,
@@ -31,10 +32,12 @@ import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import DateInputMedLeservisning from '../../../../../komponenter/Skjema/DateInputMedLeservisning';
 import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
 import { RessursFeilet, RessursStatus, RessursSuksess } from '../../../../../typer/ressurs';
+import { Periode } from '../../../../../utils/periode';
 import { harTallverdi, tilHeltall } from '../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../utils/utils';
 import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilkårModal';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
+import { Aktivitetsvalg, finnOppfylteAktiviteter } from '../Aktivitetsvalg';
 
 interface Props {
     vilkår?: VilkårDagligReisePiggdekk;
@@ -53,6 +56,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
     avsluttRedigering,
     slettVilkår,
 }) => {
+    const { aktiviteter } = useVilkårDagligReise();
     const [skjemaVilkår, settSkjemaVilkår] = useState<PiggdekkavgiftVilkårSkjema>(() =>
         mapTilSkjemaVilkår(vilkår)
     );
@@ -62,6 +66,10 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         undefined
     );
     const skalViseVidereFelter = skjemaVilkår.harNødvendigeUtgifter === 'JA';
+    const oppfylteAktiviteter = finnOppfylteAktiviteter(aktiviteter, skjemaVilkår.periode);
+    const valgtAktivitet = oppfylteAktiviteter.find(
+        (aktivitet) => aktivitet.globalId === skjemaVilkår.aktivitetId
+    );
 
     const nullstillFeilmeldingerFor = (feltListe: Array<keyof FeilmeldingerPiggdekkavgift>) => {
         settFeilmeldinger((forrige) => {
@@ -76,7 +84,22 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         verdi: PiggdekkavgiftVilkårSkjema[Felt]
     ) => {
         settSkjemaVilkår((forrige) => ({ ...forrige, [felt]: verdi }));
-        nullstillFeilmeldingerFor([felt as keyof FeilmeldingerPiggdekkavgift]);
+        nullstillFeilmeldingerFor([
+            felt === 'aktivitetId' ? 'aktivitet' : (felt as keyof FeilmeldingerPiggdekkavgift),
+        ]);
+    };
+
+    const oppdaterPeriode = (felt: keyof Periode, dato: string | undefined) => {
+        const periode = { ...skjemaVilkår.periode, [felt]: dato || '' };
+        const aktiviteterForPerioden = finnOppfylteAktiviteter(aktiviteter, periode);
+        settSkjemaVilkår((forrige) => ({
+            ...forrige,
+            periode,
+            aktivitetId: aktiviteterForPerioden.some((a) => a.globalId === forrige.aktivitetId)
+                ? forrige.aktivitetId
+                : undefined,
+        }));
+        nullstillFeilmeldingerFor(['fom', 'tom', 'aktivitet']);
     };
 
     const oppdaterNødvendigeUtgifter = (svar: 'JA' | 'NEI') => {
@@ -107,7 +130,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
             return;
         }
 
-        const valideringsfeil = validerPiggdekkavgift(skjemaVilkår);
+        const valideringsfeil = validerPiggdekkavgift(skjemaVilkår, valgtAktivitet !== undefined);
         settFeilmeldinger(valideringsfeil);
 
         if (harFeil(valideringsfeil)) {
@@ -134,13 +157,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                             <DateInputMedLeservisning
                                 label="Fra"
                                 value={skjemaVilkår.periode.fom}
-                                onChange={(dato) => {
-                                    oppdaterVilkår('periode', {
-                                        ...skjemaVilkår.periode,
-                                        fom: dato || '',
-                                    });
-                                    nullstillFeilmeldingerFor(['fom', 'tom']);
-                                }}
+                                onChange={(dato) => oppdaterPeriode('fom', dato)}
                                 size="small"
                                 feil={feilmeldinger.fom}
                             />
@@ -149,17 +166,17 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                             <DateInputMedLeservisning
                                 label="Til"
                                 value={skjemaVilkår.periode.tom}
-                                onChange={(dato) => {
-                                    oppdaterVilkår('periode', {
-                                        ...skjemaVilkår.periode,
-                                        tom: dato || '',
-                                    });
-                                    nullstillFeilmeldingerFor(['fom', 'tom']);
-                                }}
+                                onChange={(dato) => oppdaterPeriode('tom', dato)}
                                 size="small"
                                 feil={feilmeldinger.tom}
                             />
                         </FeilmeldingMaksBredde>
+                        <Aktivitetsvalg
+                            aktiviteter={oppfylteAktiviteter}
+                            aktivitetId={valgtAktivitet?.globalId}
+                            velgAktivitet={(id) => oppdaterVilkår('aktivitetId', id || undefined)}
+                            feil={feilmeldinger.aktivitet}
+                        />
                     </HStack>
 
                     <Skillelinje />

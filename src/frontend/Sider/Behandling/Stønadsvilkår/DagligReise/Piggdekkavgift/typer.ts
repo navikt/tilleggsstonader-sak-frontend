@@ -7,6 +7,7 @@ export type JaNeiSvar = 'JA' | 'NEI';
 export type OblatType = 'SESONGOBLAT' | 'MÅNEDSOBLAT' | 'DAGSOBLAT';
 
 export interface PiggdekkavgiftFakta {
+    aktivitetId: string;
     vurderingBilligsteOblat: string;
     typeOblat?: OblatType;
     beløp?: number;
@@ -30,7 +31,7 @@ export type SvarVilkårDagligReisePiggdekk = Record<
 export interface VilkårDagligReisePiggdekk extends VilkårBase {
     fom: string;
     tom: string;
-    fakta: PiggdekkavgiftFakta;
+    fakta: PiggdekkavgiftFakta & { aktivitetType?: string | null };
 }
 
 export interface LagreNyttVilkårDagligReisePiggdekk {
@@ -51,6 +52,7 @@ export interface SlettVilkårDagligReisePiggdekkRespons {
 
 export interface PiggdekkavgiftVilkårSkjema {
     periode: Periode;
+    aktivitetId: string | undefined;
     harNødvendigeUtgifter: JaNeiSvar | undefined;
     begrunnelseNødvendigeUtgifter: string;
     vurderingBilligsteOblat: string;
@@ -76,6 +78,7 @@ export type RegelstrukturDagligReisePiggdekk = Record<
 export function tomtPiggdekkavgiftVilkår(): PiggdekkavgiftVilkårSkjema {
     return {
         periode: tomPeriode,
+        aktivitetId: undefined,
         harNødvendigeUtgifter: undefined,
         begrunnelseNødvendigeUtgifter: '',
         vurderingBilligsteOblat: '',
@@ -97,6 +100,7 @@ export function mapTilSkjemaVilkår(
             tom: vilkår.tom,
         },
         harNødvendigeUtgifter: vilkår.resultat === Vilkårsresultat.OPPFYLT ? 'JA' : 'NEI',
+        aktivitetId: vilkår.fakta.aktivitetId,
         begrunnelseNødvendigeUtgifter: vilkår.fakta.begrunnelse || '',
         vurderingBilligsteOblat: vilkår.fakta.vurderingBilligsteOblat,
         typeOblat: vilkår.fakta.typeOblat,
@@ -121,6 +125,10 @@ export function mapSkjemaTilLagrePayload(
     vilkår: PiggdekkavgiftVilkårSkjema,
     regelId: RegelIdDagligReisePiggdekk
 ): LagreNyttVilkårDagligReisePiggdekk {
+    if (!vilkår.aktivitetId) {
+        throw new Error('Mangler aktivitet for piggdekk');
+    }
+
     if (!vilkår.harNødvendigeUtgifter) {
         throw new Error('Mangler svar på nødvendige utgifter for piggdekk');
     }
@@ -146,6 +154,7 @@ export function mapSkjemaTilLagrePayload(
             },
         },
         fakta: {
+            aktivitetId: vilkår.aktivitetId,
             vurderingBilligsteOblat: erOppfylt ? vilkår.vurderingBilligsteOblat : '',
             typeOblat: erOppfylt ? vilkår.typeOblat : undefined,
             beløp: erOppfylt ? vilkår.beløp : undefined,

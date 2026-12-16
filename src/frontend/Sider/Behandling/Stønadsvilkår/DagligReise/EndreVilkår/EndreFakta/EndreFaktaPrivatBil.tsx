@@ -1,20 +1,17 @@
 import React, { useEffect } from 'react';
 
 import { TrashIcon } from '@navikt/aksel-icons';
-import { Heading, HStack, Select, Switch, Textarea, TextField, VStack } from '@navikt/ds-react';
+import { Heading, HStack, Switch, Textarea, TextField, VStack } from '@navikt/ds-react';
 
 import SmallButton from '../../../../../../komponenter/Knapper/SmallButton';
 import { Skillelinje } from '../../../../../../komponenter/Skillelinje';
 import DateInputMedLeservisning from '../../../../../../komponenter/Skjema/DateInputMedLeservisning';
 import { FeilmeldingMaksBredde } from '../../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
 import { BegrunnelseRegel } from '../../../../../../typer/regel';
-import { formaterIsoPeriode } from '../../../../../../utils/dato';
 import { harTallverdi, tilHeltall, tilTallverdi } from '../../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../../utils/utils';
-import {
-    Aktivitet,
-    AktivitetTypeTilTekst,
-} from '../../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
+import { Aktivitet } from '../../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
+import { Aktivitetsvalg } from '../../Aktivitetsvalg';
 import {
     FaktaDagligReise,
     FaktaDelperiodePrivatBil,
@@ -336,25 +333,12 @@ export const EndreFaktaPrivatBil: React.FC<Props> = ({
                         }}
                     />
                 </FeilmeldingMaksBredde>
-                <FeilmeldingMaksBredde $maxWidth={300}>
-                    <Select
-                        label={'Aktivitet'}
-                        size="small"
-                        error={feilmeldinger?.[0]?.aktivitet}
-                        value={fakta.aktivitetId || ''}
-                        onChange={(e) => {
-                            oppdaterAktivitet(e.target.value);
-                        }}
-                    >
-                        <option value="">Velg aktivitet</option>
-                        {oppfylteAktiviteter.map((aktivitet) => (
-                            <option key={aktivitet.globalId} value={aktivitet.globalId}>
-                                {AktivitetTypeTilTekst[aktivitet.type]} (
-                                {formaterIsoPeriode(aktivitet.fom, aktivitet.tom)})
-                            </option>
-                        ))}
-                    </Select>
-                </FeilmeldingMaksBredde>
+                <Aktivitetsvalg
+                    aktiviteter={oppfylteAktiviteter}
+                    aktivitetId={fakta.aktivitetId}
+                    velgAktivitet={oppdaterAktivitet}
+                    feil={feilmeldinger?.[0]?.aktivitet}
+                />
             </HStack>
         </VStack>
     );
