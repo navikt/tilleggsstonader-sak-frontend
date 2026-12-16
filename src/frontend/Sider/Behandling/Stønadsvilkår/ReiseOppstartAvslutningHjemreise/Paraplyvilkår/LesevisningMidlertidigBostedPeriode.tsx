@@ -19,7 +19,7 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
 }> = ({ vilkår }) => {
     const besvarteVurderinger = vilkår.delvilkårsett
         .flatMap((delvilkår) => delvilkår.vurderinger)
-        .flatMap(({ svar, ...vurdering }) => (svar == null ? [] : [{ ...vurdering, svar }]));
+        .filter((vurdering) => vurdering.svar != null);
 
     return (
         <VStack gap="space-16">
