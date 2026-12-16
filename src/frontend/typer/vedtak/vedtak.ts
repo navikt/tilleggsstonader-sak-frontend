@@ -3,8 +3,8 @@ import { VedtakDagligReise } from './vedtakDagligReise';
 import { VedtakFlytting } from './vedtakFlytting';
 import { VedtakLæremidler } from './vedtakLæremidler';
 import { VedtakPassAvBarn } from './vedtakPassAvBarn';
-import { VedtakROAH } from './vedtakReiseOppstartAvslutningHjemreise';
 import { VedtakReiseTilSamling } from './vedtakReiseTilSamling';
+import { VedtakROAH } from './vedtakROAH';
 import { Stønadstype } from '../behandling/behandlingTema';
 
 export type VedtakResponse =

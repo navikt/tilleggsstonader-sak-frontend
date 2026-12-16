@@ -13,8 +13,8 @@ import { BeregningsresultatDagligReise } from '../../../typer/vedtak/vedtakDagli
 import { BeregningsresultatFlytting } from '../../../typer/vedtak/vedtakFlytting';
 import { BeregningsresultatLæremidler } from '../../../typer/vedtak/vedtakLæremidler';
 import { BeregningsresultatPassAvBarn } from '../../../typer/vedtak/vedtakPassAvBarn';
-import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { BeregningResultatReiseTilSamling } from '../../../typer/vedtak/vedtakReiseTilSamling';
+import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakROAH';
 
 /**
  * Lager en vedtakstabell i html som vises i innvilgelsebrevet

@@ -1,0 +1,84 @@
+import React, { useId } from 'react';
+
+import { Heading, Table, VStack } from '@navikt/ds-react';
+
+import { useVilkårROAH } from '../../../../../context/VilkårROAHContext/VilkårROAHContext';
+import { NyttReisevilkårROAH } from '../EndreVilkår/NyttReisevilkårROAH';
+import {
+    VilkårMidlertidigBosted,
+    RedigeringslåsROAH,
+    VilkårSomSkalLagresROAH,
+} from '../typer/vilkårROAH';
+import { VisEllerEndreVilkårROAH } from '../VisEllerEndreVilkårROAH';
+
+export const ReiserIParaplyvilkår: React.FC<{
+    paraplyvilkår: VilkårMidlertidigBosted;
+    kanLeggeTilReise: boolean;
+    redigeringslås: RedigeringslåsROAH;
+}> = ({ paraplyvilkår, kanLeggeTilReise, redigeringslås }) => {
+    const { lagreNyttVilkår, oppdaterVilkår, slettVilkår } = useVilkårROAH();
+    const overskriftId = useId();
+
+    const { redigererId, startRedigering, avsluttRedigering } = redigeringslås;
+    const nyReiseId = `ny-reise-${paraplyvilkår.id}`;
+    const globalId = paraplyvilkår.globalId;
+
+    if (!globalId) return null;
+
+    const lagreMedParentVilkår = (vilkår: VilkårSomSkalLagresROAH) => ({
+        ...vilkår,
+        parentVilkår: globalId,
+    });
+
+    const reiser = paraplyvilkår.reiser;
+
+    return (
+        <VStack gap="space-16">
+            {reiser.length > 0 && (
+                <VStack paddingBlock="space-12 space-0" gap="space-8">
+                    <Heading id={overskriftId} size="xsmall" level="5">
+                        Reiser
+                    </Heading>
+                    <Table size="small" aria-labelledby={overskriftId}>
+                        <Table.Header>
+                            <Table.Row>
+                                <Table.HeaderCell scope="col" align="center">
+                                    Resultat
+                                </Table.HeaderCell>
+                                <Table.HeaderCell scope="col">Dato</Table.HeaderCell>
+                                <Table.HeaderCell scope="col">Reiseformål</Table.HeaderCell>
+                                <Table.HeaderCell scope="col">Reisemåte</Table.HeaderCell>
+                                <Table.HeaderCell scope="col">Status</Table.HeaderCell>
+                                <Table.HeaderCell scope="col" aria-label="Handlinger" />
+                                <Table.HeaderCell scope="col" aria-label="Reisedetaljer" />
+                            </Table.Row>
+                        </Table.Header>
+                        <Table.Body>
+                            {reiser.map((reise) => (
+                                <VisEllerEndreVilkårROAH
+                                    key={reise.id}
+                                    vilkår={reise}
+                                    redigerer={redigererId === reise.id}
+                                    startRedigering={() => startRedigering(reise.id)}
+                                    avsluttRedigering={avsluttRedigering}
+                                    lagre={(vilkår) =>
+                                        oppdaterVilkår(reise.id, lagreMedParentVilkår(vilkår))
+                                    }
+                                    slett={slettVilkår}
+                                />
+                            ))}
+                        </Table.Body>
+                    </Table>
+                </VStack>
+            )}
+            {kanLeggeTilReise && (
+                <NyttReisevilkårROAH
+                    leggerTilNyttVilkår={redigererId === nyReiseId}
+                    startRedigering={() => startRedigering(nyReiseId)}
+                    avsluttRedigering={avsluttRedigering}
+                    lagre={(vilkår) => lagreNyttVilkår(lagreMedParentVilkår(vilkår))}
+                />
+            )}
+        </VStack>
+    );
+};

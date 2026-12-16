@@ -19,8 +19,8 @@ import { RegistrerKjørelisteFane } from './Kjøreliste/RegistrerKjørelisteManu
 import { Simulering } from './Simulering/Simulering';
 import { StønadsvilkårDagligReise } from './Stønadsvilkår/DagligReise/StønadsvilkårDagligReise';
 import { StønadsvilkårFlytting } from './Stønadsvilkår/Flytting/StønadsvilkårFlytting';
-import { StønadsvilkårROAH } from './Stønadsvilkår/ReiseOppstartAvslutningHjemreise/StønadsvilkårReiseOppstartAvslutningHjemreise';
 import { StønadsvilkårReiseTilSamling } from './Stønadsvilkår/ReiseTilSamling/StønadsvilkårReiseTilSamling';
+import { StønadsvilkårROAH } from './Stønadsvilkår/ROAH/StønadsvilkårROAH';
 import Stønadsvilkår from './Stønadsvilkår/Stønadsvilkår';
 import { VedtakOgBeregningBoutgifter } from './VedtakOgBeregning/Boutgifter/VedtakOgBeregningBoutgifter';
 import { BeregningFaneDagligReise } from './VedtakOgBeregning/DagligReise/BeregningFane/BeregningFaneDagligReise';
@@ -28,8 +28,8 @@ import { VedtakOgBeregningDagligReise } from './VedtakOgBeregning/DagligReise/Ve
 import { VedtakOgBeregningFlytting } from './VedtakOgBeregning/Flytting/VedtakOgBeregningFlytting';
 import VedtakOgBeregningLæremidler from './VedtakOgBeregning/Læremidler/VedtakOgBeregningLæremidler';
 import VedtakOgBeregningPassAvBarn from './VedtakOgBeregning/PassAvBarn/VedtakOgBeregningPassAvBarn';
-import { VedtakOgBeregningReiseOppstartAvslutningHjemreise } from './VedtakOgBeregning/ReiseOppstartAvslutningHjemreise/VedtakOgBeregningReiseOppstartAvslutningHjemreise';
 import { VedtakOgBeregningReiseTilSamling } from './VedtakOgBeregning/ReiseTilSamling/VedtakOgBeregningReiseTilSamling';
+import { VedtakOgBeregningROAH } from './VedtakOgBeregning/ROAH/VedtakOgBeregningROAH';
 import { Behandling } from '../../typer/behandling/behandling';
 import { BehandlingResultat } from '../../typer/behandling/behandlingResultat';
 import { Stønadstype } from '../../typer/behandling/behandlingTema';
@@ -260,7 +260,7 @@ export const vedtakForBehandling = (behandling: Behandling): React.ReactNode => 
             return <VedtakOgBeregningFlytting />;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
-            return <VedtakOgBeregningReiseOppstartAvslutningHjemreise />;
+            return <VedtakOgBeregningROAH />;
     }
 };
 

@@ -22,8 +22,8 @@ import {
     studienivåTilTekst,
 } from '../../typer/vilkårperiode/aktivitetLæremidler';
 import { AktivitetPassAvBarn } from '../../typer/vilkårperiode/aktivitetPassAvBarn';
-import { AktivitetROAHTso } from '../../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
 import { AktivitetReiseTilSamlingTso } from '../../typer/vilkårperiode/aktivitetReiseTilSamlingTso';
+import { AktivitetROAHTso } from '../../typer/vilkårperiode/aktivitetROAH';
 import {
     harRettTilUtstyrsstipendSvarTilTekst,
     harUtgifterSvarTilTekst,

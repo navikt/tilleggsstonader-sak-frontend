@@ -2,14 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
 import { useBehandling } from '../context/BehandlingContext';
-import { paraplyvilkårFraAktiviteter } from '../context/VilkårReiseOppstartAvslutningHjemreiseContext/utils';
+import { paraplyvilkårFraAktiviteter } from '../context/VilkårROAHContext/utils';
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
+import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
 import {
     AktivitetMedVilkårMidlertidigBosted,
     VilkårMidlertidigBosted,
-} from '../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
-import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
+} from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
 import { Vilkårsvurdering } from '../Sider/Behandling/vilkår';
 import {
     byggHenterRessurs,

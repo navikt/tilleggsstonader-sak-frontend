@@ -3,13 +3,13 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { cellStyle, gråOverskrift } from './vedtakstabellReiseTilSamling/util';
-import { typeReiseformålTilTekst } from '../../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
+import { typeReiseformålTilTekst } from '../../../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
 import {
     BeregningsgrunnlagPrivatBilROAH,
     BeregningsresultatPeriodeMidlertidigBosted,
     BeregningsresultatReiseROAH,
     BeregningsresultatROAH,
-} from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
+} from '../../../typer/vedtak/vedtakROAH';
 import { formaterIsoDato } from '../../../utils/dato';
 import { formaterTallMedTusenSkille } from '../../../utils/fomatering';
 import { kronerMedTusenSkilleEllerStrek as kroner } from '../../../utils/tekstformatering';

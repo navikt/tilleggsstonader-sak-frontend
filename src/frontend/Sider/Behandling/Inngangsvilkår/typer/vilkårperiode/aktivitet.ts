@@ -24,14 +24,6 @@ import {
     AktivitetPassAvBarnFaktaOgVurderinger,
 } from './aktivitetPassAvBarn';
 import {
-    AktivitetROAHTso,
-    AktivitetROAHTsoFaktaOgSvar,
-    AktivitetROAHTsoFaktaOgVurderinger,
-    AktivitetROAHTsr,
-    AktivitetROAHTsrFaktaOgSvar,
-    AktivitetROAHTsrFaktaOgVurderinger,
-} from './aktivitetReiseOppstartAvslutningHjemreise';
-import {
     AktivitetReiseTilSamlingTso,
     AktivitetReiseTilSamlingTsoFaktaOgSvar,
     AktivitetReiseTilSamlingTsoFaktaOgVurderinger,
@@ -41,6 +33,14 @@ import {
     AktivitetReiseTilSamlingTsrFaktaOgSvar,
     AktivitetReiseTilSamlingTsrFaktaOgVurderinger,
 } from './aktivitetReiseTilSamlingTsr';
+import {
+    AktivitetROAHTso,
+    AktivitetROAHTsoFaktaOgSvar,
+    AktivitetROAHTsoFaktaOgVurderinger,
+    AktivitetROAHTsr,
+    AktivitetROAHTsrFaktaOgSvar,
+    AktivitetROAHTsrFaktaOgVurderinger,
+} from './aktivitetROAH';
 
 export type Aktivitet =
     | AktivitetPassAvBarn

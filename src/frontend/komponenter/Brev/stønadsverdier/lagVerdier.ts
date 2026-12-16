@@ -10,8 +10,8 @@ import { InnvilgelseDagligReise } from '../../../typer/vedtak/vedtakDagligReise'
 import { InnvilgelseFlytting } from '../../../typer/vedtak/vedtakFlytting';
 import { InnvilgelseLæremidler } from '../../../typer/vedtak/vedtakLæremidler';
 import { InnvilgelsePassAvBarn } from '../../../typer/vedtak/vedtakPassAvBarn';
-import { InnvilgelseROAH } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { InnvilgelseReiseTilSamling } from '../../../typer/vedtak/vedtakReiseTilSamling';
+import { InnvilgelseROAH } from '../../../typer/vedtak/vedtakROAH';
 
 const TOMME_VERDIER: Brevverdier = { variabelStore: {} };
 

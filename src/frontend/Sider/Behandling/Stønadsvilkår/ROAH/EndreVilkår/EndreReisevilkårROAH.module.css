@@ -1,0 +1,11 @@
+.redigeringsboks {
+    border: 1px dashed var(--ax-border-info-strong);
+}
+
+.buttonContainer {
+    width: fit-content;
+}
+
+.popoverContent {
+    width: max-content;
+}
