@@ -63,10 +63,8 @@ export const stønadstypeTilTekstUtenBehandlendeEnhet: Record<Stønadstype, stri
     DAGLIG_REISE_TSR: 'Daglige reiser',
     FLYTTING_TSO: 'Flytting',
     FLYTTING_TSR: 'Flytting',
-    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
-        'Støtte til reise ved oppstart, avslutning og hjemreise',
-    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
-        'Støtte til reise ved oppstart, avslutning og hjemreise',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO: 'Reise ved oppstart, avslutning og hjemreise',
+    REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: 'Reise ved oppstart, avslutning og hjemreise',
 };
 
 function finnEnheterSaksbehandlerKanBehandleFor(
