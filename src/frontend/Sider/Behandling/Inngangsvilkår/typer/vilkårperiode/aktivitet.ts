@@ -24,12 +24,12 @@ import {
     AktivitetPassAvBarnFaktaOgVurderinger,
 } from './aktivitetPassAvBarn';
 import {
-    AktivitetReiseOppstartAvslutningHjemreiseTso,
-    AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgSvar,
-    AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgVurderinger,
-    AktivitetReiseOppstartAvslutningHjemreiseTsr,
-    AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgSvar,
-    AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgVurderinger,
+    AktivitetROAHTso,
+    AktivitetROAHTsoFaktaOgSvar,
+    AktivitetROAHTsoFaktaOgVurderinger,
+    AktivitetROAHTsr,
+    AktivitetROAHTsrFaktaOgSvar,
+    AktivitetROAHTsrFaktaOgVurderinger,
 } from './aktivitetReiseOppstartAvslutningHjemreise';
 import {
     AktivitetReiseTilSamlingTso,
@@ -50,8 +50,8 @@ export type Aktivitet =
     | AktivitetDagligReiseTsr
     | AktivitetReiseTilSamlingTso
     | AktivitetReiseTilSamlingTsr
-    | AktivitetReiseOppstartAvslutningHjemreiseTso
-    | AktivitetReiseOppstartAvslutningHjemreiseTsr;
+    | AktivitetROAHTso
+    | AktivitetROAHTsr;
 
 export enum AktivitetType {
     TILTAK = 'TILTAK',
@@ -75,8 +75,8 @@ export type AktivitetFaktaOgVurderinger =
     | AktivitetDagligReiseTsrFaktaOgVurderinger
     | AktivitetReiseTilSamlingTsoFaktaOgVurderinger
     | AktivitetReiseTilSamlingTsrFaktaOgVurderinger
-    | AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgVurderinger
-    | AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgVurderinger;
+    | AktivitetROAHTsoFaktaOgVurderinger
+    | AktivitetROAHTsrFaktaOgVurderinger;
 
 export type AktivitetFaktaOgSvar =
     | AktivitetPassAvBarnFaktaOgSvar
@@ -86,8 +86,8 @@ export type AktivitetFaktaOgSvar =
     | AktivitetDagligReiseTsrFaktaOgSvar
     | AktivitetReiseTilSamlingTsoFaktaOgSvar
     | AktivitetReiseTilSamlingTsrFaktaOgSvar
-    | AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgSvar
-    | AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgSvar;
+    | AktivitetROAHTsoFaktaOgSvar
+    | AktivitetROAHTsrFaktaOgSvar;
 
 export const erAktivitetPassAvBarn = (
     aktivitet: Aktivitet | undefined
@@ -124,12 +124,12 @@ export const erAktivitetReiseTilSamlingTsr = (
 ): aktivitet is AktivitetReiseTilSamlingTsr =>
     aktivitet?.faktaOgVurderinger['@type'] === 'AKTIVITET_REISE_TIL_SAMLING_TSR';
 
-export const erAktivitetReiseOppstartAvslutningHjemreiseTso = (
+export const erAktivitetROAHTso = (
     aktivitet: Aktivitet | undefined
-): aktivitet is AktivitetReiseOppstartAvslutningHjemreiseTso =>
+): aktivitet is AktivitetROAHTso =>
     aktivitet?.faktaOgVurderinger['@type'] === 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO';
 
-export const erAktivitetReiseOppstartAvslutningHjemreiseTsr = (
+export const erAktivitetROAHTsr = (
     aktivitet: Aktivitet | undefined
-): aktivitet is AktivitetReiseOppstartAvslutningHjemreiseTsr =>
+): aktivitet is AktivitetROAHTsr =>
     aktivitet?.faktaOgVurderinger['@type'] === 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR';

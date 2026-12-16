@@ -5,7 +5,7 @@ import { VStack } from '@navikt/ds-react';
 import { EndreDelvilkår } from './EndreDelvilkår';
 import { SvarId } from '../../../../../typer/regel';
 import { initierAktiveDelvilkår } from '../EndreVilkår/utils';
-import { FeilmeldingerReiseOppstartAvslutningHjemreise } from '../EndreVilkår/validering';
+import { FeilmeldingerReisevilkårROAH } from '../EndreVilkår/validering';
 import {
     RegelIdROAH,
     regelIdTilBeskrivelseROAH,
@@ -14,17 +14,14 @@ import {
     SvarAlternativ,
     TypeVilkårFakta,
 } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
-import {
-    SvarOgBegrunnelse,
-    SvarVilkårReiseOppstartAvslutningHjemreise,
-} from '../typer/vilkårReiseOppstartAvslutningHjemreise';
+import { SvarOgBegrunnelse, SvarVilkårROAH } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 interface Props {
-    vurderinger: SvarVilkårReiseOppstartAvslutningHjemreise;
+    vurderinger: SvarVilkårROAH;
     regelstruktur: Regelstruktur;
-    oppdaterVurderinger: (nyeSvar: SvarVilkårReiseOppstartAvslutningHjemreise) => void;
+    oppdaterVurderinger: (nyeSvar: SvarVilkårROAH) => void;
     oppdaterGjeldendeFaktaType: (gjeldendeFakta: TypeVilkårFakta) => void;
-    feilmeldinger: FeilmeldingerReiseOppstartAvslutningHjemreise;
+    feilmeldinger: FeilmeldingerReisevilkårROAH;
 }
 
 export const EndreVurderinger: React.FC<Props> = ({

@@ -1,7 +1,7 @@
 import { initierSvar, tomtSvar } from '../EndreVilkår/utils';
 import {
-    SvarVilkårReiseOppstartAvslutningHjemreise,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    SvarVilkårROAH,
+    VilkårMidlertidigBosted,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 /** Paraplyvilkåret for midlertidig bosted mens det redigeres */
@@ -12,7 +12,7 @@ export interface MidlertidigBostedUtkast {
     tilAdresse: string;
     antallHjemreiserOrdinærKvote: string;
     begrunnelseAntallHjemreiser: string;
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise;
+    svar: SvarVilkårROAH;
 }
 
 export const tomtMidlertidigBostedUtkast: MidlertidigBostedUtkast = {
@@ -25,9 +25,7 @@ export const tomtMidlertidigBostedUtkast: MidlertidigBostedUtkast = {
     svar: tomtSvar,
 };
 
-export const tilUtkast = (
-    vilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise
-): MidlertidigBostedUtkast => ({
+export const tilUtkast = (vilkår: VilkårMidlertidigBosted): MidlertidigBostedUtkast => ({
     fom: vilkår.fom,
     tom: vilkår.tom,
     fraAdresse: vilkår.fakta.fraAdresse,
@@ -37,8 +35,6 @@ export const tilUtkast = (
     svar: initierSvar(vilkår),
 });
 
-export function erHovedspørsmålBesvartJa(
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise
-): boolean {
+export function erHovedspørsmålBesvartJa(svar: SvarVilkårROAH): boolean {
     return svar.ROAH_MÅ_BO_MIDLERTIDIG_BORTE?.svar === 'JA';
 }

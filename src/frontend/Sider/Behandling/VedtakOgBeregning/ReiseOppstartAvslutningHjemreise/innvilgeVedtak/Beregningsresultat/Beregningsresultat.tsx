@@ -17,7 +17,7 @@ import { tallMedTusenSkille } from '../../../../../../utils/fomatering';
 import { kronerMedTusenSkilleEllerStrek } from '../../../../../../utils/tekstformatering';
 import {
     typeReiseformålTilTekst,
-    typeReiseOppstartAvslutningHjemreiseTilTekst,
+    typeReiseROAHTilTekst,
 } from '../../../../Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 
 interface Props {
@@ -113,11 +113,7 @@ const BeregningsresultatMidlertidigBosted: FC<{
                                         {typeReiseformålTilTekst[typeReiseformål]}
                                     </TableDataCellSmall>
                                     <TableDataCellSmall>
-                                        {
-                                            typeReiseOppstartAvslutningHjemreiseTilTekst[
-                                                transportmiddel
-                                            ]
-                                        }
+                                        {typeReiseROAHTilTekst[transportmiddel]}
                                     </TableDataCellSmall>
                                     <TableDataCellSmall>
                                         {sats ? `${sats} kr/km` : '-'}

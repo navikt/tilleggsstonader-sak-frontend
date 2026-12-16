@@ -1,36 +1,29 @@
-import {
-    FaktaMidlertidigBosted,
-    FaktaReiseOppstartAvslutningHjemreise,
-} from './faktaReiseOppstartAvslutningHjemreise';
+import { FaktaMidlertidigBosted, FaktaReiseROAH } from './faktaReiseOppstartAvslutningHjemreise';
 import { RegelIdROAH } from './regelstrukturReiseOppstartAvslutningHjemreise';
 import { SvarId } from '../../../../../typer/regel';
 import { RessursFeilet, RessursSuksess } from '../../../../../typer/ressurs';
 import { VilkårBase } from '../../../vilkår';
 
-export interface VilkårReiseOppstartAvslutningHjemreise extends VilkårBase {
+export interface ReisevilkårROAH extends VilkårBase {
     globalId?: string;
     reiseId: string;
-    fakta: FaktaReiseOppstartAvslutningHjemreise;
+    fakta: FaktaReiseROAH;
 }
 
-export interface ParaplyvilkårReiseOppstartAvslutningHjemreise extends VilkårBase {
+export interface VilkårMidlertidigBosted extends VilkårBase {
     globalId?: string;
     aktivitetId: string;
     fakta: FaktaMidlertidigBosted;
-    reiser: VilkårReiseOppstartAvslutningHjemreise[];
+    reiser: ReisevilkårROAH[];
 }
 
 export const erReisevilkår = (
-    vilkår: VilkårReiseOppstartAvslutningHjemreise | ParaplyvilkårReiseOppstartAvslutningHjemreise
-): vilkår is VilkårReiseOppstartAvslutningHjemreise => 'reiseId' in vilkår;
+    vilkår: ReisevilkårROAH | VilkårMidlertidigBosted
+): vilkår is ReisevilkårROAH => 'reiseId' in vilkår;
 
-export type TypeReiseOppstartAvslutningHjemreise =
-    'OFFENTLIG_TRANSPORT' | 'PRIVAT_BIL' | 'UBESTEMT';
+export type TypeReiseROAH = 'OFFENTLIG_TRANSPORT' | 'PRIVAT_BIL' | 'UBESTEMT';
 
-export const typeReiseOppstartAvslutningHjemreiseTilTekst: Record<
-    TypeReiseOppstartAvslutningHjemreise,
-    string
-> = {
+export const typeReiseROAHTilTekst: Record<TypeReiseROAH, string> = {
     OFFENTLIG_TRANSPORT: 'Offentlig transport',
     PRIVAT_BIL: 'Privat bil',
     UBESTEMT: 'UBESTEMT',
@@ -53,39 +46,35 @@ export interface SvarOgBegrunnelse {
     begrunnelse: string | undefined;
 }
 
-export type SvarVilkårReiseOppstartAvslutningHjemreise = Partial<
-    Record<RegelIdROAH, SvarOgBegrunnelse | undefined>
->;
+export type SvarVilkårROAH = Partial<Record<RegelIdROAH, SvarOgBegrunnelse | undefined>>;
 
-export interface VilkårSomSkalLagresReiseOppstartAvslutningHjemreise {
+export interface VilkårSomSkalLagresROAH {
     type: 'REISEVILKÅR';
     fom: string;
     tom: string;
     reiseId: string;
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise;
-    fakta: FaktaReiseOppstartAvslutningHjemreise;
+    svar: SvarVilkårROAH;
+    fakta: FaktaReiseROAH;
 }
 
-export interface LagreNyttVilkårReiseOppstartAvslutningHjemreise extends VilkårSomSkalLagresReiseOppstartAvslutningHjemreise {
+export interface LagreNyttReisevilkårROAH extends VilkårSomSkalLagresROAH {
     parentVilkår: string;
 }
 
-export interface LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise {
+export interface LagreNyttVilkårMidlertidigBostedROAH {
     type: 'PARAPLYVILKÅR';
     fom: string;
     tom: string;
     aktivitetId: string;
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise;
+    svar: SvarVilkårROAH;
     fakta: FaktaMidlertidigBosted;
 }
 
-export type LagreVilkårROAH =
-    | LagreNyttVilkårReiseOppstartAvslutningHjemreise
-    | LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise;
+export type LagreVilkårROAH = LagreNyttReisevilkårROAH | LagreNyttVilkårMidlertidigBostedROAH;
 
 export type LagreVilkårFunksjon = (
-    vilkår: VilkårSomSkalLagresReiseOppstartAvslutningHjemreise
-) => Promise<RessursSuksess<ParaplyvilkårReiseOppstartAvslutningHjemreise> | RessursFeilet>;
+    vilkår: VilkårSomSkalLagresROAH
+) => Promise<RessursSuksess<VilkårMidlertidigBosted> | RessursFeilet>;
 
 export interface RedigeringslåsROAH {
     redigererId: string | undefined;
@@ -96,24 +85,24 @@ export interface RedigeringslåsROAH {
 export type SlettVilkårFunksjon = (
     vilkårId: string,
     slettetBegrunnelse: string | undefined
-) => Promise<RessursSuksess<SlettVilkårReiseOppstartAvslutningHjemreiseRespons> | RessursFeilet>;
+) => Promise<RessursSuksess<SlettVilkårROAHRespons> | RessursFeilet>;
 
-export interface SlettVilkårReiseOppstartAvslutningHjemreiseRequest {
+export interface SlettVilkårROAHRequest {
     kommentar?: string;
 }
 
-export interface SlettVilkårReiseOppstartAvslutningHjemreiseRespons {
+export interface SlettVilkårROAHRespons {
     slettetPermanent: boolean;
     vilkårId: string;
-    paraplyvilkår?: ParaplyvilkårReiseOppstartAvslutningHjemreise | null;
+    paraplyvilkår?: VilkårMidlertidigBosted | null;
 }
 
 /** Responsen fra GET-endepunktet grupperer paraplyvilkår per aktivitet. */
-export interface AktivitetMedParaplyvilkår {
+export interface AktivitetMedVilkårMidlertidigBosted {
     aktivitetId: string;
     aktivitetType: string;
     tiltaksvariant?: string;
     fom: string;
     tom: string;
-    paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise[];
+    paraplyvilkår: VilkårMidlertidigBosted[];
 }

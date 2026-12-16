@@ -1,4 +1,4 @@
-import { EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTsr';
+import { EndreAktivitetFormROAHTsr } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTsr';
 import { Stønadstype } from '../../../../typer/behandling/behandlingTema';
 import { Registeraktivitet } from '../../../../typer/registeraktivitet';
 import { dagensDato, førsteDagIMånederForut } from '../../../../utils/dato';
@@ -6,25 +6,25 @@ import { Periode } from '../../../../utils/periode';
 import { maksMånederTilbakeFraSøknadsdato } from '../../Felles/grunnlagAntallMndBakITiden';
 import { AktivitetType } from '../typer/vilkårperiode/aktivitet';
 import {
-    AktivitetReiseOppstartAvslutningHjemreiseTsr,
-    AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgSvar,
+    AktivitetROAHTsr,
+    AktivitetROAHTsrFaktaOgSvar,
 } from '../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
 import { BegrunnelseGrunner } from '../Vilkårperioder/Begrunnelse/utils';
 
 export const nyAktivitet = (
     aktivitetFraRegister: Registeraktivitet | undefined
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr =>
+): EndreAktivitetFormROAHTsr =>
     aktivitetFraRegister ? nyAktivitetFraRegister(aktivitetFraRegister) : nyTomAktivitet();
 
 export const mapEksisterendeAktivitet = (
-    eksisterendeAktivitet: AktivitetReiseOppstartAvslutningHjemreiseTsr
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr => ({
+    eksisterendeAktivitet: AktivitetROAHTsr
+): EndreAktivitetFormROAHTsr => ({
     ...eksisterendeAktivitet,
 });
 
 function nyAktivitetFraRegister(
     aktivitetFraRegister: Registeraktivitet
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr {
+): EndreAktivitetFormROAHTsr {
     return {
         type: AktivitetType.TILTAK,
         fom: aktivitetFraRegister.fom || '',
@@ -33,7 +33,7 @@ function nyAktivitetFraRegister(
     };
 }
 
-function nyTomAktivitet(): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr {
+function nyTomAktivitet(): EndreAktivitetFormROAHTsr {
     return {
         type: '',
         fom: '',
@@ -44,9 +44,9 @@ function nyTomAktivitet(): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr
 export const erTiltak = (type: AktivitetType | '') => type === AktivitetType.TILTAK;
 export const resettAktivitet = (
     nyType: AktivitetType,
-    eksisterendeAktivitetForm: EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr,
+    eksisterendeAktivitetForm: EndreAktivitetFormROAHTsr,
     søknadMottattTidspunkt?: string
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr => {
+): EndreAktivitetFormROAHTsr => {
     const { fom, tom } = resetPeriode(nyType, eksisterendeAktivitetForm, søknadMottattTidspunkt);
 
     return {
@@ -59,7 +59,7 @@ export const resettAktivitet = (
 
 const resetPeriode = (
     nyType: string,
-    eksisterendeForm: EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr,
+    eksisterendeForm: EndreAktivitetFormROAHTsr,
     søknadMottattTidspunkt?: string
 ): Periode => {
     if (nyType === AktivitetType.INGEN_AKTIVITET) {
@@ -92,6 +92,6 @@ export const finnBegrunnelseGrunnerAktivitet = (type: AktivitetType | '') => {
     return delvilkårSomMåBegrunnes;
 };
 
-export const faktaOgSvarRequest: AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgSvar = {
+export const faktaOgSvarRequest: AktivitetROAHTsrFaktaOgSvar = {
     '@type': 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR',
 };

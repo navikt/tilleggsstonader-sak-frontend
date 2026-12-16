@@ -9,12 +9,12 @@ import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import DateInputMedLeservisning from '../../../../../komponenter/Skjema/DateInputMedLeservisning';
 import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
-import { SlettVilkårReiseOppstartAvslutningHjemreise } from '../EndreVilkår/SlettVilkårReiseOppstartAvslutningHjemreise';
+import { SlettVilkårROAH } from '../EndreVilkår/SlettVilkårReiseOppstartAvslutningHjemreise';
 import { FeilmeldingerMidlertidigBostedPeriode } from '../EndreVilkår/validering';
 import { EndreVurderinger } from '../EndreVilkårsVurderinger/EndreVurderinger';
 import { Regelstruktur } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    VilkårMidlertidigBosted,
     SlettVilkårFunksjon,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
@@ -27,7 +27,7 @@ interface Props {
     regelstruktur: Regelstruktur;
     lagre: () => void;
     avbryt: () => void;
-    lagretVilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise | undefined;
+    lagretVilkår: VilkårMidlertidigBosted | undefined;
     avsluttRedigering: () => void;
     slett: SlettVilkårFunksjon;
 }
@@ -132,7 +132,7 @@ export const MidlertidigBostedFakta: React.FC<Props> = ({
                 </SmallButton>
             </HStack>
             {lagretVilkår && (
-                <SlettVilkårReiseOppstartAvslutningHjemreise
+                <SlettVilkårROAH
                     lagretVilkår={lagretVilkår}
                     avsluttRedigering={avsluttRedigering}
                     slett={slett}

@@ -1,29 +1,29 @@
 import { SvarJaNei, VilkårPeriodeAktivitet, Vurdering } from './vilkårperiode';
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTso extends VilkårPeriodeAktivitet {
+export interface AktivitetROAHTso extends VilkårPeriodeAktivitet {
     kildeId?: string;
-    faktaOgVurderinger: AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgVurderinger;
+    faktaOgVurderinger: AktivitetROAHTsoFaktaOgVurderinger;
 }
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgVurderinger {
+export interface AktivitetROAHTsoFaktaOgVurderinger {
     '@type': 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO';
     lønnet: Vurdering | undefined;
 }
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTsoFaktaOgSvar {
+export interface AktivitetROAHTsoFaktaOgSvar {
     '@type': 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO';
     svarLønnet: SvarJaNei | undefined;
 }
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTsr extends VilkårPeriodeAktivitet {
+export interface AktivitetROAHTsr extends VilkårPeriodeAktivitet {
     kildeId?: string;
-    faktaOgVurderinger: AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgVurderinger;
+    faktaOgVurderinger: AktivitetROAHTsrFaktaOgVurderinger;
 }
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgVurderinger {
+export interface AktivitetROAHTsrFaktaOgVurderinger {
     '@type': 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR';
 }
 
-export interface AktivitetReiseOppstartAvslutningHjemreiseTsrFaktaOgSvar {
+export interface AktivitetROAHTsrFaktaOgSvar {
     '@type': 'AKTIVITET_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR';
 }

@@ -14,7 +14,7 @@ import { tomtOffentligTransport } from '../EndreVilkår/utils';
 import { FeilmeldingerFaktaOffentligTransport } from '../EndreVilkår/validering';
 import {
     FaktaOffentligTransport,
-    FaktaReiseOppstartAvslutningHjemreise,
+    FaktaReiseROAH,
 } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 
 /**
@@ -23,7 +23,7 @@ import {
  */
 export const EndreFaktaOffentligTransport: React.FC<{
     fakta: FaktaOffentligTransport;
-    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseOppstartAvslutningHjemreise>>;
+    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseROAH>>;
     nullstillFeilOgUlagretkomponent: () => void;
     feilmeldinger: FeilmeldingerFaktaOffentligTransport | undefined;
 }> = ({ fakta, nullstillFeilOgUlagretkomponent, settFakta, feilmeldinger }) => {

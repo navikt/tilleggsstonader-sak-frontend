@@ -7,12 +7,12 @@ import { erHovedspørsmålBesvartJa } from '../Paraplyvilkår/typer';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
-    FaktaReiseOppstartAvslutningHjemreise,
+    FaktaReiseROAH,
 } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 import { RegelIdROAH, Regelstruktur } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
     SvarOgBegrunnelse,
-    SvarVilkårReiseOppstartAvslutningHjemreise,
+    SvarVilkårROAH,
     TypeReiseformål,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
@@ -41,7 +41,7 @@ type FeilmeldingerNødvendigUtgift = Pick<
     'nødvendigUtgift' | 'begrunnelseNødvendigUtgift'
 >;
 
-export type FeilmeldingerReiseOppstartAvslutningHjemreise = {
+export type FeilmeldingerReisevilkårROAH = {
     fom?: string;
     tom?: string;
     reiseId?: string;
@@ -61,7 +61,7 @@ export type FeilmeldingerMidlertidigBostedPeriode = {
     begrunnelse?: Partial<Record<RegelIdROAH, string>>;
 };
 
-export function harValideringsFeil(valideringsfeil: FeilmeldingerReiseOppstartAvslutningHjemreise) {
+export function harValideringsFeil(valideringsfeil: FeilmeldingerReisevilkårROAH) {
     const { fakta, ...resten } = valideringsfeil;
     const harAndreFeil = Object.keys(resten).length > 0;
     if (harAndreFeil) return true;
@@ -77,10 +77,10 @@ export function harValideringsFeil(valideringsfeil: FeilmeldingerReiseOppstartAv
 export const validerVilkår = (
     typeReiseformål: TypeReiseformål | undefined,
     periode: Periode,
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise,
-    fakta: FaktaReiseOppstartAvslutningHjemreise | undefined,
+    svar: SvarVilkårROAH,
+    fakta: FaktaReiseROAH | undefined,
     regelstruktur: Regelstruktur | undefined
-): FeilmeldingerReiseOppstartAvslutningHjemreise => {
+): FeilmeldingerReisevilkårROAH => {
     const typeReiseformålValidering = validerTypeReiseformål(typeReiseformål);
     const faktaValidering = validerFakta(fakta, svar);
     const svarValidering = validerSvar(svar, regelstruktur);
@@ -97,7 +97,7 @@ export const validerVilkår = (
 export const validerMidlertidigBostedPeriode = (
     periode: Periode,
     adresser: { fraAdresse: string; tilAdresse: string },
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise,
+    svar: SvarVilkårROAH,
     regelstruktur: Regelstruktur,
     hjemreiser: {
         antallHjemreiserOrdinærKvote: string;
@@ -140,7 +140,7 @@ export const validerMidlertidigBostedPeriode = (
 const validerDatoer = (
     periode: Periode,
     typeReiseformål?: TypeReiseformål
-): Partial<FeilmeldingerReiseOppstartAvslutningHjemreise> => {
+): Partial<FeilmeldingerReisevilkårROAH> => {
     if (typeReiseformål === 'HJEMREISE') {
         return { ...validerPeriode(periode) };
     } else if (harIkkeVerdi(periode.fom)) {
@@ -151,7 +151,7 @@ const validerDatoer = (
 
 const validerTypeReiseformål = (
     typeReiseformål: TypeReiseformål | undefined
-): Partial<FeilmeldingerReiseOppstartAvslutningHjemreise> => {
+): Partial<FeilmeldingerReisevilkårROAH> => {
     if (!typeReiseformål) {
         return {
             typeReiseformål: 'Du må velge om reisen gjelder oppstart, avslutning eller hjemreise',
@@ -161,9 +161,9 @@ const validerTypeReiseformål = (
 };
 
 const validerSvar = (
-    svarMap: SvarVilkårReiseOppstartAvslutningHjemreise | undefined,
+    svarMap: SvarVilkårROAH | undefined,
     regelstruktur: Regelstruktur | undefined
-): Partial<FeilmeldingerReiseOppstartAvslutningHjemreise> | undefined => {
+): Partial<FeilmeldingerReisevilkårROAH> | undefined => {
     if (!svarMap || !regelstruktur) {
         return;
     }
@@ -257,8 +257,8 @@ const validerFaktaPrivatBil = (
 };
 
 const validerFakta = (
-    fakta: FaktaReiseOppstartAvslutningHjemreise | undefined,
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise
+    fakta: FaktaReiseROAH | undefined,
+    svar: SvarVilkårROAH
 ):
     | Partial<FeilmeldingerFaktaOffentligTransport>
     | Partial<FeilmeldingerFaktaPrivatBil>

@@ -30,28 +30,28 @@ import { Periode } from '../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
 import { Aktivitet, AktivitetType } from '../typer/vilkårperiode/aktivitet';
-import { AktivitetReiseOppstartAvslutningHjemreiseTsr } from '../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
+import { AktivitetROAHTsr } from '../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
 import Begrunnelse from '../Vilkårperioder/Begrunnelse/Begrunnelse';
 import { EndreTypeOgDatoer } from '../Vilkårperioder/EndreTypeOgDatoer';
 import SlettVilkårperiode from '../Vilkårperioder/SlettVilkårperiodeModal';
 
-export interface EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr extends Periode {
+export interface EndreAktivitetFormROAHTsr extends Periode {
     type: AktivitetType | '';
     begrunnelse?: string;
     kildeId?: string;
 }
 
 const initaliserForm = (
-    eksisterendeAktivitet?: AktivitetReiseOppstartAvslutningHjemreiseTsr,
+    eksisterendeAktivitet?: AktivitetROAHTsr,
     aktivitetFraRegister?: Registeraktivitet
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr => {
+): EndreAktivitetFormROAHTsr => {
     return eksisterendeAktivitet === undefined
         ? nyAktivitet(aktivitetFraRegister)
         : mapEksisterendeAktivitet(eksisterendeAktivitet);
 };
 
-export const EndreAktivitetReiseOppstartAvslutningHjemreiseTsr: React.FC<{
-    aktivitet?: AktivitetReiseOppstartAvslutningHjemreiseTsr;
+export const EndreAktivitetROAHTsr: React.FC<{
+    aktivitet?: AktivitetROAHTsr;
     aktivitetFraRegister?: Registeraktivitet;
     avbrytRedigering: () => void;
 }> = ({ aktivitet, avbrytRedigering, aktivitetFraRegister }) => {
@@ -59,7 +59,7 @@ export const EndreAktivitetReiseOppstartAvslutningHjemreiseTsr: React.FC<{
     const { oppdaterAktivitet, leggTilAktivitet } = useInngangsvilkår();
     const { lagreVilkårperiode } = useLagreVilkårperiode();
 
-    const [form, settForm] = useState<EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr>(
+    const [form, settForm] = useState<EndreAktivitetFormROAHTsr>(
         initaliserForm(aktivitet, aktivitetFraRegister)
     );
 
@@ -122,10 +122,7 @@ export const EndreAktivitetReiseOppstartAvslutningHjemreiseTsr: React.FC<{
             .finally(() => settLaster(false));
     };
 
-    const oppdaterForm = (
-        key: keyof EndreAktivitetFormReiseOppstartAvslutningHjemreiseTsr,
-        nyVerdi: string
-    ) => {
+    const oppdaterForm = (key: keyof EndreAktivitetFormROAHTsr, nyVerdi: string) => {
         settForm((prevState) => ({ ...prevState, [key]: nyVerdi }));
     };
 

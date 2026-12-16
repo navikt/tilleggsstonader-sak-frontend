@@ -3,7 +3,7 @@ import { VedtakDagligReise } from './vedtakDagligReise';
 import { VedtakFlytting } from './vedtakFlytting';
 import { VedtakLæremidler } from './vedtakLæremidler';
 import { VedtakPassAvBarn } from './vedtakPassAvBarn';
-import { VedtakReiseOppstartAvslutningHjemreise } from './vedtakReiseOppstartAvslutningHjemreise';
+import { VedtakROAH } from './vedtakReiseOppstartAvslutningHjemreise';
 import { VedtakReiseTilSamling } from './vedtakReiseTilSamling';
 import { Stønadstype } from '../behandling/behandlingTema';
 
@@ -13,7 +13,7 @@ export type VedtakResponse =
     | VedtakBoutgifter
     | VedtakDagligReise
     | VedtakReiseTilSamling
-    | VedtakReiseOppstartAvslutningHjemreise
+    | VedtakROAH
     | VedtakFlytting;
 
 export enum TypeVedtak {

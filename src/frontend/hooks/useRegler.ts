@@ -92,7 +92,7 @@ export const useRegelstrukturReiseTilSamling = (): {
     };
 };
 
-export const useRegelstrukturReiseOppstartAvslutningHjemreise = (): {
+export const useRegelstrukturROAH = (): {
     regelStruktur: Ressurs<RegelstrukturROAH>;
 } => {
     const { request } = useApp();

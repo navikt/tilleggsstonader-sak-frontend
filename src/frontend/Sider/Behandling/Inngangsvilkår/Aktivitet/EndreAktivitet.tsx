@@ -5,8 +5,8 @@ import { EndreAktivitetDagligReiseTso } from './EndreAktivitetDagligReiseTso';
 import { EndreAktivitetDagligReiseTsr } from './EndreAktivitetDagligReiseTsr';
 import { EndreAktivitetLæremidler } from './EndreAktivitetLæremidler';
 import { EndreAktivitetPassAvBarn } from './EndreAktivitetPassAvBarn';
-import { EndreAktivitetReiseOppstartAvslutningHjemreiseTso } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
-import { EndreAktivitetReiseOppstartAvslutningHjemreiseTsr } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTsr';
+import { EndreAktivitetROAHTso } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
+import { EndreAktivitetROAHTsr } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTsr';
 import { EndreAktivitetReiseTilSamlingTso } from './EndreAktivitetReiseTilSamlingTso';
 import { EndreAktivitetReiseTilSamlingTsr } from './EndreAktivitetReiseTilSamlingTsr';
 import { useBehandling } from '../../../../context/BehandlingContext';
@@ -23,8 +23,8 @@ import {
     erAktivitetPassAvBarn,
     erAktivitetReiseTilSamlingTso,
     erAktivitetReiseTilSamlingTsr,
-    erAktivitetReiseOppstartAvslutningHjemreiseTso,
-    erAktivitetReiseOppstartAvslutningHjemreiseTsr,
+    erAktivitetROAHTso,
+    erAktivitetROAHTsr,
 } from '../typer/vilkårperiode/aktivitet';
 
 export const EndreAktivitet: React.FC<{
@@ -109,24 +109,16 @@ export const EndreAktivitet: React.FC<{
             return null;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
             return (
-                <EndreAktivitetReiseOppstartAvslutningHjemreiseTso
-                    aktivitet={
-                        erAktivitetReiseOppstartAvslutningHjemreiseTso(aktivitet)
-                            ? aktivitet
-                            : undefined
-                    }
+                <EndreAktivitetROAHTso
+                    aktivitet={erAktivitetROAHTso(aktivitet) ? aktivitet : undefined}
                     aktivitetFraRegister={aktivitetFraRegister}
                     avbrytRedigering={avbrytRedigering}
                 />
             );
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
             return (
-                <EndreAktivitetReiseOppstartAvslutningHjemreiseTsr
-                    aktivitet={
-                        erAktivitetReiseOppstartAvslutningHjemreiseTsr(aktivitet)
-                            ? aktivitet
-                            : undefined
-                    }
+                <EndreAktivitetROAHTsr
+                    aktivitet={erAktivitetROAHTsr(aktivitet) ? aktivitet : undefined}
                     aktivitetFraRegister={aktivitetFraRegister}
                     avbrytRedigering={avbrytRedigering}
                 />

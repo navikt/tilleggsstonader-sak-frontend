@@ -5,7 +5,7 @@ import { v7 } from 'uuid';
 import { Box, HStack, Select } from '@navikt/ds-react';
 
 import styles from './EndreVilkårReiseOppstartAvslutningHjemreise.module.css';
-import { SlettVilkårReiseOppstartAvslutningHjemreise } from './SlettVilkårReiseOppstartAvslutningHjemreise';
+import { SlettVilkårROAH } from './SlettVilkårReiseOppstartAvslutningHjemreise';
 import {
     finnRegelstrukturForReiseformål,
     initierGjeldendeFaktaType,
@@ -13,13 +13,9 @@ import {
     tomtSvar,
     tomtUbestemtFakta,
 } from './utils';
-import {
-    FeilmeldingerReiseOppstartAvslutningHjemreise,
-    harValideringsFeil,
-    validerVilkår,
-} from './validering';
+import { FeilmeldingerReisevilkårROAH, harValideringsFeil, validerVilkår } from './validering';
 import { useApp } from '../../../../../context/AppContext';
-import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
+import { useVilkårROAH } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
 import { Feilmelding } from '../../../../../komponenter/Feil/Feilmelding';
 import {
     Feil,
@@ -34,9 +30,9 @@ import { Periode } from '../../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
-import { EndreFaktaReiseOppstartAvslutningHjemreise } from '../EndreFakta/EndreFaktaReiseOppstartAvslutningHjemreise';
+import { EndreFaktaForReiseROAH } from '../EndreFakta/EndreFaktaReiseOppstartAvslutningHjemreise';
 import { EndreVurderinger } from '../EndreVilkårsVurderinger/EndreVurderinger';
-import { FaktaReiseOppstartAvslutningHjemreise } from '../typer/faktaReiseOppstartAvslutningHjemreise';
+import { FaktaReiseROAH } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 import {
     Regelstruktur,
     TypeVilkårFakta,
@@ -44,32 +40,30 @@ import {
 import {
     LagreVilkårFunksjon,
     SlettVilkårFunksjon,
-    SvarVilkårReiseOppstartAvslutningHjemreise,
+    SvarVilkårROAH,
     TypeReiseformål,
     typeReiseformålTilTekst,
-    VilkårReiseOppstartAvslutningHjemreise,
+    ReisevilkårROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 interface Props {
-    vilkår?: VilkårReiseOppstartAvslutningHjemreise;
+    vilkår?: ReisevilkårROAH;
     lagre: LagreVilkårFunksjon;
     slett?: SlettVilkårFunksjon;
     avsluttRedigering: () => void;
 }
 
-export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
+export const EndreReisevilkårROAH: React.FC<Props> = ({
     vilkår,
     lagre,
     slett,
     avsluttRedigering,
 }) => {
     const { settUlagretKomponent, nullstillUlagretKomponent } = useApp();
-    const { regelstruktur } = useVilkårReiseOppstartAvslutningHjemreise();
+    const { regelstruktur } = useVilkårROAH();
     const komponentId = useId();
 
-    const [svar, settSvar] = useState<SvarVilkårReiseOppstartAvslutningHjemreise>(
-        initierSvar(vilkår)
-    );
+    const [svar, settSvar] = useState<SvarVilkårROAH>(initierSvar(vilkår));
 
     const [periode, settPeriode] = useState<Periode>({
         fom: vilkår?.fom || '',
@@ -88,17 +82,14 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         initierGjeldendeFaktaType(vilkår)
     );
 
-    const [fakta, settFakta] = useState<FaktaReiseOppstartAvslutningHjemreise>(
-        vilkår?.fakta || tomtUbestemtFakta
-    );
+    const [fakta, settFakta] = useState<FaktaReiseROAH>(vilkår?.fakta || tomtUbestemtFakta);
 
     const [laster, settLaster] = useState(false);
     const [feilmeldingVedLagring, settFeilmeldingVedLagring] = useState<Feil | undefined>(
         undefined
     );
 
-    const [feilmeldinger, settFeilmeldinger] =
-        useState<FeilmeldingerReiseOppstartAvslutningHjemreise>(ingenFeil);
+    const [feilmeldinger, settFeilmeldinger] = useState<FeilmeldingerReisevilkårROAH>(ingenFeil);
 
     const { visBekreftModal, settVisBekreftModal, burdeViseModal } =
         useHarEndretDatoerFørTidligereVedtak({
@@ -175,7 +166,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         nullstillFeilmeldingFor(['typeReiseformål', 'begrunnelse', 'fakta']);
     };
 
-    const oppdaterVurderinger = (nyeSvar: SvarVilkårReiseOppstartAvslutningHjemreise) => {
+    const oppdaterVurderinger = (nyeSvar: SvarVilkårROAH) => {
         settSvar(nyeSvar);
         settUlagretKomponent(komponentId);
         nullstillFeilmeldingFor(['begrunnelse', 'fakta']);
@@ -189,9 +180,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
         nullstillFeilmeldingFor(['fakta']);
     };
 
-    const nullstillFeilmeldingFor = (
-        feltListe: Array<keyof FeilmeldingerReiseOppstartAvslutningHjemreise>
-    ) => {
+    const nullstillFeilmeldingFor = (feltListe: Array<keyof FeilmeldingerReisevilkårROAH>) => {
         settFeilmeldinger((prevState) => {
             feltListe.forEach((felt) => delete prevState[felt]);
             return { ...prevState };
@@ -268,7 +257,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
                         />
                     </>
                 )}
-                <EndreFaktaReiseOppstartAvslutningHjemreise
+                <EndreFaktaForReiseROAH
                     gjeldendeFaktaType={gjeldendeFaktaType}
                     fakta={fakta}
                     settFakta={settFakta}
@@ -288,7 +277,7 @@ export const EndreVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
                             Avbryt
                         </SmallButton>
                     </HStack>
-                    <SlettVilkårReiseOppstartAvslutningHjemreise
+                    <SlettVilkårROAH
                         lagretVilkår={vilkår}
                         avsluttRedigering={handleAvsluttRedigering}
                         slett={slett}

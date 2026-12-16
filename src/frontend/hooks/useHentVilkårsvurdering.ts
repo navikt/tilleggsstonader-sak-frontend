@@ -6,8 +6,8 @@ import { paraplyvilkårFraAktiviteter } from '../context/VilkårReiseOppstartAvs
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
 import {
-    AktivitetMedParaplyvilkår,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    AktivitetMedVilkårMidlertidigBosted,
+    VilkårMidlertidigBosted,
 } from '../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
 import { Vilkårsvurdering } from '../Sider/Behandling/vilkår';
@@ -110,17 +110,17 @@ export const useHentVilkårReiseTilSamling = (): {
     };
 };
 
-export const useHentVilkårReiseOppstartAvslutningHjemreise = (): {
-    eksisterendeVilkår: Ressurs<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>;
+export const useHentVilkårROAH = (): {
+    eksisterendeVilkår: Ressurs<VilkårMidlertidigBosted[]>;
 } => {
     const { request } = useApp();
     const { behandling } = useBehandling();
 
     const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>>(byggTomRessurs());
+        useState<Ressurs<VilkårMidlertidigBosted[]>>(byggTomRessurs());
 
     const hentEksisterendeVilkår = useCallback(() => {
-        request<AktivitetMedParaplyvilkår[], null>(
+        request<AktivitetMedVilkårMidlertidigBosted[], null>(
             `/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/${behandling.id}`,
             'GET'
         ).then((respons) => {

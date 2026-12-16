@@ -12,10 +12,10 @@ import {
     RegelIdROAH,
     regelIdTilSpørsmålROAH,
 } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
-import { ParaplyvilkårReiseOppstartAvslutningHjemreise } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
+import { VilkårMidlertidigBosted } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 export const LesevisningMidlertidigBostedPeriode: FC<{
-    vilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
+    vilkår: VilkårMidlertidigBosted;
 }> = ({ vilkår }) => {
     const vurderinger = vilkår.delvilkårsett.flatMap((delvilkår) => delvilkår.vurderinger);
 

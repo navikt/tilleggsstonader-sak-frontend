@@ -8,7 +8,7 @@ import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
 import { svarIdTilTekst } from '../../../Vilkårvurdering/tekster';
 import { lagBegrunnelsestekst } from '../../../Vilkårvurdering/utils';
 import { finnBegrunnelsestypeForSvar } from '../EndreVilkår/utils';
-import { FeilmeldingerReiseOppstartAvslutningHjemreise } from '../EndreVilkår/validering';
+import { FeilmeldingerReisevilkårROAH } from '../EndreVilkår/validering';
 import {
     RegelIdROAH,
     SvarAlternativ,
@@ -30,7 +30,7 @@ interface Props {
     beskrivelse?: string;
     hjelpetekstHeader?: React.ReactNode;
     hjelpetekst?: React.ReactNode;
-    feilmeldinger: FeilmeldingerReiseOppstartAvslutningHjemreise;
+    feilmeldinger: FeilmeldingerReisevilkårROAH;
     begrunnelseHjelpetekst?: string;
 }
 

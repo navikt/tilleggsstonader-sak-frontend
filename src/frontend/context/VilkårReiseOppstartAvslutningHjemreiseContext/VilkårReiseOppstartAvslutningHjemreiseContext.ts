@@ -6,73 +6,65 @@ import { byttUtParaplyvilkår, fjernParaplyvilkår } from './utils';
 import { Aktivitet } from '../../Sider/Behandling/Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { RegelstrukturROAH } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
-    LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise,
-    LagreNyttVilkårReiseOppstartAvslutningHjemreise,
+    LagreNyttVilkårMidlertidigBostedROAH,
+    LagreNyttReisevilkårROAH,
     LagreVilkårROAH,
-    SlettVilkårReiseOppstartAvslutningHjemreiseRequest,
-    SlettVilkårReiseOppstartAvslutningHjemreiseRespons,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    SlettVilkårROAHRequest,
+    SlettVilkårROAHRespons,
+    VilkårMidlertidigBosted,
 } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 import { RessursFeilet, RessursStatus, RessursSuksess } from '../../typer/ressurs';
 import { useApp } from '../AppContext';
 import { useBehandling } from '../BehandlingContext';
 
 interface Props {
-    eksisterendeVilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise[];
+    eksisterendeVilkår: VilkårMidlertidigBosted[];
     regelstruktur: RegelstrukturROAH;
     aktiviteter: Aktivitet[];
 }
 
 type LagreRespons<T> = Promise<RessursSuksess<T> | RessursFeilet>;
 
-interface UseVilkårReiseOppstartAvslutningHjemreiseResponse {
-    paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise[];
+interface UseVilkårROAHResponse {
+    paraplyvilkår: VilkårMidlertidigBosted[];
     regelstruktur: RegelstrukturROAH;
     aktiviteter: Aktivitet[];
     lagreNyttVilkår: (
-        nyttVilkår: LagreNyttVilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
+        nyttVilkår: LagreNyttReisevilkårROAH
+    ) => LagreRespons<VilkårMidlertidigBosted>;
     oppdaterVilkår: (
         vilkårId: string,
-        vilkårSomSkalOppdateres: LagreNyttVilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
+        vilkårSomSkalOppdateres: LagreNyttReisevilkårROAH
+    ) => LagreRespons<VilkårMidlertidigBosted>;
     lagreNyttParaplyvilkår: (
-        nyttVilkår: LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
+        nyttVilkår: LagreNyttVilkårMidlertidigBostedROAH
+    ) => LagreRespons<VilkårMidlertidigBosted>;
     oppdaterParaplyvilkår: (
         vilkårId: string,
-        vilkårSomSkalOppdateres: LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise
-    ) => LagreRespons<ParaplyvilkårReiseOppstartAvslutningHjemreise>;
+        vilkårSomSkalOppdateres: LagreNyttVilkårMidlertidigBostedROAH
+    ) => LagreRespons<VilkårMidlertidigBosted>;
     slettVilkår: (
         vilkårId: string,
         slettetKommentar: string | undefined
-    ) => Promise<
-        RessursSuksess<SlettVilkårReiseOppstartAvslutningHjemreiseRespons> | RessursFeilet
-    >;
+    ) => Promise<RessursSuksess<SlettVilkårROAHRespons> | RessursFeilet>;
 }
 
-export const [
-    VilkårReiseOppstartAvslutningHjemreiseProvider,
-    useVilkårReiseOppstartAvslutningHjemreise,
-] = constate(
-    ({
-        eksisterendeVilkår,
-        regelstruktur,
-        aktiviteter,
-    }: Props): UseVilkårReiseOppstartAvslutningHjemreiseResponse => {
+export const [VilkårROAHProvider, useVilkårROAH] = constate(
+    ({ eksisterendeVilkår, regelstruktur, aktiviteter }: Props): UseVilkårROAHResponse => {
         const { request } = useApp();
         const { behandling } = useBehandling();
 
         const [vilkårsett, settVilkårsett] =
-            useState<ParaplyvilkårReiseOppstartAvslutningHjemreise[]>(eksisterendeVilkår);
+            useState<VilkårMidlertidigBosted[]>(eksisterendeVilkår);
 
         const url = `/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/${behandling.id}`;
 
         const lagre = async (vilkår: LagreVilkårROAH, vilkårId?: string) => {
-            const respons = await request<
-                ParaplyvilkårReiseOppstartAvslutningHjemreise,
-                LagreVilkårROAH
-            >(vilkårId ? `${url}/${vilkårId}` : url, vilkårId ? 'PUT' : 'POST', vilkår);
+            const respons = await request<VilkårMidlertidigBosted, LagreVilkårROAH>(
+                vilkårId ? `${url}/${vilkårId}` : url,
+                vilkårId ? 'PUT' : 'POST',
+                vilkår
+            );
 
             if (respons.status === RessursStatus.SUKSESS) {
                 settVilkårsett((prev) => byttUtParaplyvilkår(prev, respons.data));
@@ -82,10 +74,11 @@ export const [
         };
 
         const slettVilkår = async (vilkårId: string, slettetKommentar: string | undefined) => {
-            const respons = await request<
-                SlettVilkårReiseOppstartAvslutningHjemreiseRespons,
-                SlettVilkårReiseOppstartAvslutningHjemreiseRequest
-            >(`${url}/${vilkårId}`, 'DELETE', { kommentar: slettetKommentar });
+            const respons = await request<SlettVilkårROAHRespons, SlettVilkårROAHRequest>(
+                `${url}/${vilkårId}`,
+                'DELETE',
+                { kommentar: slettetKommentar }
+            );
 
             if (respons.status === RessursStatus.SUKSESS) {
                 settVilkårsett((prev) =>

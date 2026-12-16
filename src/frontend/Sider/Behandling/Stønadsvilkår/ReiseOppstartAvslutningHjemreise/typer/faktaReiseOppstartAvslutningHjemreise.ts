@@ -1,27 +1,24 @@
 import { TypeVilkårFakta } from './regelstrukturReiseOppstartAvslutningHjemreise';
-import {
-    TypeReiseformål,
-    TypeReiseOppstartAvslutningHjemreise,
-} from './vilkårReiseOppstartAvslutningHjemreise';
+import { TypeReiseformål, TypeReiseROAH } from './vilkårReiseOppstartAvslutningHjemreise';
 import type { NødvendigUtgift } from '../../../../../typer/nødvendigUtgift';
 
-export interface FaktaReiseOppstartAvslutningHjemreise {
-    type: TypeReiseOppstartAvslutningHjemreise;
+export interface FaktaReiseROAH {
+    type: TypeReiseROAH;
     typeReiseformål?: TypeReiseformål;
 }
 
-export interface FaktaReiseOppstartAvslutningHjemreiseUbestemt extends FaktaReiseOppstartAvslutningHjemreise {
+export interface FaktaReiseROAHUbestemt extends FaktaReiseROAH {
     type: 'UBESTEMT';
 }
 
-export interface FaktaOffentligTransport extends FaktaReiseOppstartAvslutningHjemreise {
+export interface FaktaOffentligTransport extends FaktaReiseROAH {
     type: 'OFFENTLIG_TRANSPORT';
     utgifterOffentligTransport: number | undefined;
     begrunnelse?: string;
     nødvendigUtgift: NødvendigUtgift | undefined;
 }
 
-export interface FaktaPrivatBil extends FaktaReiseOppstartAvslutningHjemreise {
+export interface FaktaPrivatBil extends FaktaReiseROAH {
     type: 'PRIVAT_BIL';
     begrunnelse?: string;
     nødvendigUtgift: NødvendigUtgift | undefined;
@@ -42,15 +39,14 @@ export interface FaktaMidlertidigBosted {
 }
 
 export const erFaktaOffentligTransport = (
-    fakta: FaktaReiseOppstartAvslutningHjemreise
+    fakta: FaktaReiseROAH
 ): fakta is FaktaOffentligTransport => fakta.type === 'OFFENTLIG_TRANSPORT';
 
-export const erFaktaPrivatBil = (
-    fakta: FaktaReiseOppstartAvslutningHjemreise
-): fakta is FaktaPrivatBil => fakta.type === 'PRIVAT_BIL';
+export const erFaktaPrivatBil = (fakta: FaktaReiseROAH): fakta is FaktaPrivatBil =>
+    fakta.type === 'PRIVAT_BIL';
 
 export const typeReiseOppstartAvslutningHjemreiseTilTypeVilkårFakta: Record<
-    TypeReiseOppstartAvslutningHjemreise,
+    TypeReiseROAH,
     TypeVilkårFakta
 > = {
     OFFENTLIG_TRANSPORT: 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT',

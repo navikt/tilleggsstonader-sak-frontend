@@ -3,7 +3,7 @@ import { VilkårBase } from '../../../vilkår';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
-    FaktaReiseOppstartAvslutningHjemreiseUbestemt,
+    FaktaReiseROAHUbestemt,
     typeReiseOppstartAvslutningHjemreiseTilTypeVilkårFakta,
 } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 import {
@@ -14,14 +14,12 @@ import {
     TypeVilkårFakta,
 } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
-    SvarVilkårReiseOppstartAvslutningHjemreise,
+    SvarVilkårROAH,
     TypeReiseformål,
-    VilkårReiseOppstartAvslutningHjemreise,
+    ReisevilkårROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
-export const initierSvar = (
-    eksisterendeVilkår: VilkårBase | undefined
-): SvarVilkårReiseOppstartAvslutningHjemreise => {
+export const initierSvar = (eksisterendeVilkår: VilkårBase | undefined): SvarVilkårROAH => {
     if (!eksisterendeVilkår) {
         return tomtSvar;
     }
@@ -33,7 +31,7 @@ export const initierSvar = (
             ? { svar: vurdering.svar, begrunnelse: vurdering.begrunnelse || '' }
             : undefined;
         return acc;
-    }, {} as SvarVilkårReiseOppstartAvslutningHjemreise);
+    }, {} as SvarVilkårROAH);
 };
 
 /**
@@ -43,7 +41,7 @@ export const initierSvar = (
  * Allerede aktiverte regler overskrives ikke.
  */
 export const initierAktiveDelvilkår = (
-    svar: SvarVilkårReiseOppstartAvslutningHjemreise,
+    svar: SvarVilkårROAH,
     regelstruktur: Regelstruktur
 ): Map<RegelIdROAH, boolean> => {
     const harEksisterendeSvar = Object.values(svar).find((svar) => svar !== undefined);
@@ -86,9 +84,7 @@ export const initierAktiveDelvilkår = (
     );
 };
 
-export const initierGjeldendeFaktaType = (
-    vilkår: VilkårReiseOppstartAvslutningHjemreise | undefined
-): TypeVilkårFakta => {
+export const initierGjeldendeFaktaType = (vilkår: ReisevilkårROAH | undefined): TypeVilkårFakta => {
     if (!vilkår?.fakta) {
         return 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_UBESTEMT';
     }
@@ -130,7 +126,7 @@ export const finnRegelstrukturForReiseformål = (
     return undefined;
 };
 
-export const tomtSvar: SvarVilkårReiseOppstartAvslutningHjemreise = {
+export const tomtSvar: SvarVilkårROAH = {
     ROAH_HAR_UTGIFTER_TIL_REISEN: undefined,
     ROAH_KAN_REISE_MED_OFFENTLIG_TRANSPORT: undefined,
     ROAH_HAR_DOKUMENTERTE_UTGIFTER_TIL_REISEN: undefined,
@@ -143,7 +139,7 @@ export const tomtSvar: SvarVilkårReiseOppstartAvslutningHjemreise = {
     ROAH_HJEMREISE_SÆRLIG_BEHOV_DOKUMENTERT_INNENFOR_KVOTE: undefined,
 };
 
-export const tomtUbestemtFakta: FaktaReiseOppstartAvslutningHjemreiseUbestemt = {
+export const tomtUbestemtFakta: FaktaReiseROAHUbestemt = {
     type: 'UBESTEMT',
 };
 

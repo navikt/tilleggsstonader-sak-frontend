@@ -5,21 +5,21 @@ import { EndreFaktaPrivatBil } from './EndreFaktaPrivatBil';
 import {
     FeilmeldingerFaktaOffentligTransport,
     FeilmeldingerFaktaPrivatBil,
-    FeilmeldingerReiseOppstartAvslutningHjemreise,
+    FeilmeldingerReisevilkårROAH,
 } from '../EndreVilkår/validering';
 import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
-    FaktaReiseOppstartAvslutningHjemreise,
+    FaktaReiseROAH,
 } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 import { TypeVilkårFakta } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 
-export const EndreFaktaReiseOppstartAvslutningHjemreise: React.FC<{
+export const EndreFaktaForReiseROAH: React.FC<{
     gjeldendeFaktaType: TypeVilkårFakta;
-    fakta: FaktaReiseOppstartAvslutningHjemreise;
-    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseOppstartAvslutningHjemreise>>;
+    fakta: FaktaReiseROAH;
+    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseROAH>>;
     nullstillFeilOgUlagretkomponent: () => void;
-    feilmeldinger: FeilmeldingerReiseOppstartAvslutningHjemreise;
+    feilmeldinger: FeilmeldingerReisevilkårROAH;
 }> = ({ gjeldendeFaktaType, fakta, nullstillFeilOgUlagretkomponent, settFakta, feilmeldinger }) => {
     switch (gjeldendeFaktaType) {
         case 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT':

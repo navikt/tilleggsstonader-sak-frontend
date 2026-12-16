@@ -19,7 +19,7 @@ import { RegistrerKjørelisteFane } from './Kjøreliste/RegistrerKjørelisteManu
 import { Simulering } from './Simulering/Simulering';
 import { StønadsvilkårDagligReise } from './Stønadsvilkår/DagligReise/StønadsvilkårDagligReise';
 import { StønadsvilkårFlytting } from './Stønadsvilkår/Flytting/StønadsvilkårFlytting';
-import { StønadsvilkårReiseOppstartAvslutningHjemreise } from './Stønadsvilkår/ReiseOppstartAvslutningHjemreise/StønadsvilkårReiseOppstartAvslutningHjemreise';
+import { StønadsvilkårROAH } from './Stønadsvilkår/ReiseOppstartAvslutningHjemreise/StønadsvilkårReiseOppstartAvslutningHjemreise';
 import { StønadsvilkårReiseTilSamling } from './Stønadsvilkår/ReiseTilSamling/StønadsvilkårReiseTilSamling';
 import Stønadsvilkår from './Stønadsvilkår/Stønadsvilkår';
 import { VedtakOgBeregningBoutgifter } from './VedtakOgBeregning/Boutgifter/VedtakOgBeregningBoutgifter';
@@ -330,7 +330,7 @@ const stønadsvilkårFane = (behandling: Behandling): FanerMedRouter[] => {
                 {
                     navn: faneNavnStønadsvilkår[behandling.stønadstype],
                     path: FanePath.STØNADSVILKÅR,
-                    komponent: () => <StønadsvilkårReiseOppstartAvslutningHjemreise />,
+                    komponent: () => <StønadsvilkårROAH />,
                     ikon: <BriefcaseIcon />,
                 },
             ];

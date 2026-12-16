@@ -1,12 +1,12 @@
 import {
-    AktivitetMedParaplyvilkår,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    AktivitetMedVilkårMidlertidigBosted,
+    VilkårMidlertidigBosted,
 } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 
 export const byttUtParaplyvilkår = (
-    paraplyvilkårListe: ParaplyvilkårReiseOppstartAvslutningHjemreise[],
-    oppdatertParaplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise
-): ParaplyvilkårReiseOppstartAvslutningHjemreise[] => {
+    paraplyvilkårListe: VilkårMidlertidigBosted[],
+    oppdatertParaplyvilkår: VilkårMidlertidigBosted
+): VilkårMidlertidigBosted[] => {
     const finnesFraFør = paraplyvilkårListe.some(
         (paraplyvilkår) => paraplyvilkår.id === oppdatertParaplyvilkår.id
     );
@@ -21,12 +21,11 @@ export const byttUtParaplyvilkår = (
 };
 
 export const fjernParaplyvilkår = (
-    paraplyvilkårListe: ParaplyvilkårReiseOppstartAvslutningHjemreise[],
+    paraplyvilkårListe: VilkårMidlertidigBosted[],
     slettetParaplyvilkårId: string
-): ParaplyvilkårReiseOppstartAvslutningHjemreise[] =>
+): VilkårMidlertidigBosted[] =>
     paraplyvilkårListe.filter((paraplyvilkår) => paraplyvilkår.id !== slettetParaplyvilkårId);
 
 export const paraplyvilkårFraAktiviteter = (
-    aktiviteter: AktivitetMedParaplyvilkår[]
-): ParaplyvilkårReiseOppstartAvslutningHjemreise[] =>
-    aktiviteter.flatMap((aktivitet) => aktivitet.paraplyvilkår);
+    aktiviteter: AktivitetMedVilkårMidlertidigBosted[]
+): VilkårMidlertidigBosted[] => aktiviteter.flatMap((aktivitet) => aktivitet.paraplyvilkår);

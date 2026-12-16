@@ -6,8 +6,8 @@ import { PeriodeStatus } from '../../../Inngangsvilkår/typer/vilkårperiode/vil
 import { Vilkårsresultat } from '../../../vilkår';
 import { RegelIdROAH } from '../typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import {
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
-    VilkårReiseOppstartAvslutningHjemreise,
+    VilkårMidlertidigBosted,
+    ReisevilkårROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 const reglerForSærligBehov: string[] = [
@@ -15,7 +15,7 @@ const reglerForSærligBehov: string[] = [
     RegelIdROAH.ROAH_HJEMREISE_SÆRLIG_BEHOV_INNENFOR_KVOTE,
 ];
 
-const erPgaSærligBehov = (reise: VilkårReiseOppstartAvslutningHjemreise) =>
+const erPgaSærligBehov = (reise: ReisevilkårROAH) =>
     reise.delvilkårsett.some((delvilkår) =>
         delvilkår.vurderinger.some(
             (vurdering) =>
@@ -24,7 +24,7 @@ const erPgaSærligBehov = (reise: VilkårReiseOppstartAvslutningHjemreise) =>
     );
 
 export const AntallHjemreiser: React.FC<{
-    paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
+    paraplyvilkår: VilkårMidlertidigBosted;
 }> = ({ paraplyvilkår }) => {
     const hjemreiser = paraplyvilkår.reiser.filter(
         (reise) =>

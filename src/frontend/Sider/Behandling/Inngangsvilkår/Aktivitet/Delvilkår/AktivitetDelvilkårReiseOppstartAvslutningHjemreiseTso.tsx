@@ -4,11 +4,11 @@ import { VStack } from '@navikt/ds-react';
 
 import { JaNeiVurdering } from '../../../Vilkårvurdering/JaNeiVurdering';
 import { SvarJaNei } from '../../typer/vilkårperiode/vilkårperiode';
-import { EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso } from '../EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
+import { EndreAktivitetFormROAHTso } from '../EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
 import { erTiltak } from '../utilsReiseOppstartAvslutningHjemreiseTso';
 
-export const AktivitetDelvilkårReiseOppstartAvslutningHjemreiseTso: React.FC<{
-    aktivitetForm: EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso;
+export const AktivitetDelvilkårROAHTso: React.FC<{
+    aktivitetForm: EndreAktivitetFormROAHTso;
     oppdaterLønnet: (svar: SvarJaNei) => void;
 }> = ({ aktivitetForm, oppdaterLønnet }) => {
     if (aktivitetForm.type === '') return null;

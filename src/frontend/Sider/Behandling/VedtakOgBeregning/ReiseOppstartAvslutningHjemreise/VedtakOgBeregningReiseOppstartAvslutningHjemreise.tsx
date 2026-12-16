@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { HGrid } from '@navikt/ds-react';
 
+import { InnvilgelseROAHEllerVedtaksperioderFraForrigeBehandling } from './innvilgeVedtak/InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraForrigeBehandling';
 import styles from './VedtakOgBeregningReiseOppstartAvslutningHjemreise.module.css';
 import { useVedtak } from '../../../../hooks/useVedtak';
 import DataViewer from '../../../../komponenter/DataViewer';
@@ -10,13 +11,12 @@ import { RessursStatus } from '../../../../typer/ressurs';
 import { TypeVedtak } from '../../../../typer/vedtak/vedtak';
 import {
     vedtakErInnvilgelse,
-    VedtakReiseOppstartAvslutningHjemreise,
+    VedtakROAH,
 } from '../../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { VelgVedtakResultat } from '../Felles/VelgVedtakResultat';
-import { InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraForrigeBehandling } from './innvilgeVedtak/InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraForrigeBehandling';
 
 export const VedtakOgBeregningReiseOppstartAvslutningHjemreise: React.FC = () => {
-    const { vedtak } = useVedtak<VedtakReiseOppstartAvslutningHjemreise>();
+    const { vedtak } = useVedtak<VedtakROAH>();
     const [typeVedtak, settTypeVedtak] = useState<TypeVedtak | undefined>();
     useEffect(() => {
         if (vedtak.status === RessursStatus.SUKSESS) {
@@ -38,7 +38,7 @@ export const VedtakOgBeregningReiseOppstartAvslutningHjemreise: React.FC = () =>
                         </Panel>
 
                         {typeVedtak === TypeVedtak.INNVILGELSE && (
-                            <InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraForrigeBehandling
+                            <InnvilgelseROAHEllerVedtaksperioderFraForrigeBehandling
                                 lagretVedtak={vedtakErInnvilgelse(vedtak) ? vedtak : undefined}
                             />
                         )}

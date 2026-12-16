@@ -3,13 +3,12 @@ import { TypeVedtak } from './vedtak';
 import { Vedtaksperiode } from './vedtakperiode';
 import { TypeReiseformål } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 
-export type VedtakReiseOppstartAvslutningHjemreise = InnvilgelseReiseOppstartAvslutningHjemreise;
+export type VedtakROAH = InnvilgelseROAH;
 
-export const vedtakErInnvilgelse = (
-    vedtak: VedtakReiseOppstartAvslutningHjemreise
-): vedtak is InnvilgelseReiseOppstartAvslutningHjemreise => vedtak.type === TypeVedtak.INNVILGELSE;
+export const vedtakErInnvilgelse = (vedtak: VedtakROAH): vedtak is InnvilgelseROAH =>
+    vedtak.type === TypeVedtak.INNVILGELSE;
 
-export type BeregnReiseOppstartAvslutningHjemreiseRequest = {
+export type BeregnROAHRequest = {
     vedtaksperioder: Vedtaksperiode[];
 };
 
@@ -56,7 +55,7 @@ export interface BeregningsgrunnlagPrivatBilROAH extends BeregningsgrunnlagFelle
     };
 }
 
-export interface InnvilgelseReiseOppstartAvslutningHjemreise {
+export interface InnvilgelseROAH {
     type: TypeVedtak.INNVILGELSE;
     vedtaksperioder: Vedtaksperiode[];
     gjelderFraOgMed?: string;

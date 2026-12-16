@@ -2,22 +2,21 @@ import React, { useId } from 'react';
 
 import { Heading, Table, VStack } from '@navikt/ds-react';
 
-import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
-import { NyttVilkårReiseOppstartAvslutningHjemreise } from '../EndreVilkår/NyttVilkårReiseOppstartAvslutningHjemreise';
+import { useVilkårROAH } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
+import { NyttReisevilkårROAH } from '../EndreVilkår/NyttVilkårReiseOppstartAvslutningHjemreise';
 import {
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    VilkårMidlertidigBosted,
     RedigeringslåsROAH,
-    VilkårSomSkalLagresReiseOppstartAvslutningHjemreise,
+    VilkårSomSkalLagresROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
-import { VisEllerEndreVilkårReiseOppstartAvslutningHjemreise } from '../VisEllerEndreVilkårReiseOppstartAvslutningHjemreise';
+import { VisEllerEndreVilkårROAH } from '../VisEllerEndreVilkårReiseOppstartAvslutningHjemreise';
 
 export const ReiserIParaplyvilkår: React.FC<{
-    paraplyvilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
+    paraplyvilkår: VilkårMidlertidigBosted;
     kanLeggeTilReise: boolean;
     redigeringslås: RedigeringslåsROAH;
 }> = ({ paraplyvilkår, kanLeggeTilReise, redigeringslås }) => {
-    const { lagreNyttVilkår, oppdaterVilkår, slettVilkår } =
-        useVilkårReiseOppstartAvslutningHjemreise();
+    const { lagreNyttVilkår, oppdaterVilkår, slettVilkår } = useVilkårROAH();
     const overskriftId = useId();
 
     const { redigererId, startRedigering, avsluttRedigering } = redigeringslås;
@@ -26,7 +25,7 @@ export const ReiserIParaplyvilkår: React.FC<{
 
     if (!globalId) return null;
 
-    const lagreMedParentVilkår = (vilkår: VilkårSomSkalLagresReiseOppstartAvslutningHjemreise) => ({
+    const lagreMedParentVilkår = (vilkår: VilkårSomSkalLagresROAH) => ({
         ...vilkår,
         parentVilkår: globalId,
     });
@@ -56,7 +55,7 @@ export const ReiserIParaplyvilkår: React.FC<{
                         </Table.Header>
                         <Table.Body>
                             {reiser.map((reise) => (
-                                <VisEllerEndreVilkårReiseOppstartAvslutningHjemreise
+                                <VisEllerEndreVilkårROAH
                                     key={reise.id}
                                     vilkår={reise}
                                     redigerer={redigererId === reise.id}
@@ -73,7 +72,7 @@ export const ReiserIParaplyvilkår: React.FC<{
                 </VStack>
             )}
             {kanLeggeTilReise && (
-                <NyttVilkårReiseOppstartAvslutningHjemreise
+                <NyttReisevilkårROAH
                     leggerTilNyttVilkår={redigererId === nyReiseId}
                     startRedigering={() => startRedigering(nyReiseId)}
                     avsluttRedigering={avsluttRedigering}

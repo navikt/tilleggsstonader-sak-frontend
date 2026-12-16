@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { VStack } from '@navikt/ds-react';
 
-import { EndreVilkårReiseOppstartAvslutningHjemreise } from './EndreVilkårReiseOppstartAvslutningHjemreise';
+import { EndreReisevilkårROAH } from './EndreVilkårReiseOppstartAvslutningHjemreise';
 import { LeggTilNyPeriodeKnapp } from './LeggTilNyPeriodeKnapp';
 import { useSteg } from '../../../../../context/StegContext';
 import { LagreVilkårFunksjon } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
@@ -14,7 +14,7 @@ interface Props {
     lagre: LagreVilkårFunksjon;
 }
 
-export const NyttVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
+export const NyttReisevilkårROAH: React.FC<Props> = ({
     leggerTilNyttVilkår,
     startRedigering,
     avsluttRedigering,
@@ -44,10 +44,7 @@ export const NyttVilkårReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
     return (
         <VStack gap="space-8">
             {leggerTilNyttVilkår ? (
-                <EndreVilkårReiseOppstartAvslutningHjemreise
-                    lagre={lagre}
-                    avsluttRedigering={avsluttRedigering}
-                />
+                <EndreReisevilkårROAH lagre={lagre} avsluttRedigering={avsluttRedigering} />
             ) : (
                 <LeggTilNyPeriodeKnapp
                     tekst="Legg til ny reise"

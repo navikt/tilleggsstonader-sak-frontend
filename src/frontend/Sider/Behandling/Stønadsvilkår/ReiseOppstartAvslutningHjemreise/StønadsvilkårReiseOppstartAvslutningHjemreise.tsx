@@ -8,11 +8,11 @@ import { useApp } from '../../../../context/AppContext';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import { useSteg } from '../../../../context/StegContext';
 import {
-    useVilkårReiseOppstartAvslutningHjemreise,
-    VilkårReiseOppstartAvslutningHjemreiseProvider,
+    useVilkårROAH,
+    VilkårROAHProvider,
 } from '../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
-import { useHentVilkårReiseOppstartAvslutningHjemreise } from '../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturReiseOppstartAvslutningHjemreise } from '../../../../hooks/useRegler';
+import { useHentVilkårROAH } from '../../../../hooks/useHentVilkårsvurdering';
+import { useRegelstrukturROAH } from '../../../../hooks/useRegler';
 import { useVilkårperioder } from '../../../../hooks/useVilkårperioder';
 import DataViewer from '../../../../komponenter/DataViewer';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
@@ -25,10 +25,10 @@ import {
 } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { VilkårPeriodeResultat } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 
-export const StønadsvilkårReiseOppstartAvslutningHjemreise: React.FC = () => {
+export const StønadsvilkårROAH: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstrukturReiseOppstartAvslutningHjemreise();
-    const { eksisterendeVilkår } = useHentVilkårReiseOppstartAvslutningHjemreise();
+    const { regelStruktur } = useRegelstrukturROAH();
+    const { eksisterendeVilkår } = useHentVilkårROAH();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
     return (
@@ -38,13 +38,13 @@ export const StønadsvilkårReiseOppstartAvslutningHjemreise: React.FC = () => {
                 response={{ eksisterendeVilkår, regelStruktur, vilkårperioderResponse }}
             >
                 {({ eksisterendeVilkår, regelStruktur, vilkårperioderResponse }) => (
-                    <VilkårReiseOppstartAvslutningHjemreiseProvider
+                    <VilkårROAHProvider
                         eksisterendeVilkår={eksisterendeVilkår}
                         regelstruktur={regelStruktur}
                         aktiviteter={vilkårperioderResponse.vilkårperioder.aktiviteter}
                     >
                         <StønadsvilkårInnhold />
-                    </VilkårReiseOppstartAvslutningHjemreiseProvider>
+                    </VilkårROAHProvider>
                 )}
             </DataViewer>
             <StegKnapp steg={Steg.VILKÅR}>Fullfør vilkårsvurdering og gå videre</StegKnapp>
@@ -53,7 +53,7 @@ export const StønadsvilkårReiseOppstartAvslutningHjemreise: React.FC = () => {
 };
 
 const StønadsvilkårInnhold = () => {
-    const { aktiviteter } = useVilkårReiseOppstartAvslutningHjemreise();
+    const { aktiviteter } = useVilkårROAH();
     const { settUlagretKomponent, nullstillUlagretKomponent } = useApp();
     const { behandling } = useBehandling();
     const { erStegRedigerbart } = useSteg();

@@ -5,7 +5,7 @@ import { v7 } from 'uuid';
 import { VStack } from '@navikt/ds-react';
 
 import { MidlertidigBostedParaplyvilkår } from './MidlertidigBostedParaplyvilkår';
-import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
+import { useVilkårROAH } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
 import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { LeggTilNyPeriodeKnapp } from '../EndreVilkår/LeggTilNyPeriodeKnapp';
 import { RedigeringslåsROAH } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
@@ -15,7 +15,7 @@ export const ParaplyvilkårListe: React.FC<{
     kanLeggeTilNytt: boolean;
     redigeringslås: RedigeringslåsROAH;
 }> = ({ aktivitet, kanLeggeTilNytt, redigeringslås }) => {
-    const { paraplyvilkår } = useVilkårReiseOppstartAvslutningHjemreise();
+    const { paraplyvilkår } = useVilkårROAH();
     const [utkastIder, settUtkastIder] = useState<string[]>([]);
     const [feilmelding, settFeilmelding] = useState<string | undefined>(undefined);
 

@@ -5,15 +5,15 @@ import { useBehandling } from '../../../../../context/BehandlingContext';
 import { Stønadstype } from '../../../../../typer/behandling/behandlingTema';
 import { BeregningsplanOmfang } from '../../../../../typer/vedtak/beregningsplan';
 import { Vedtaksperiode } from '../../../../../typer/vedtak/vedtakperiode';
-import { InnvilgelseReiseOppstartAvslutningHjemreise } from '../../../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
+import { InnvilgelseROAH } from '../../../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { InnvilgeVedtak } from '../../Felles/InnvilgeVedtak';
 
 interface Props {
-    lagretVedtak?: InnvilgelseReiseOppstartAvslutningHjemreise;
+    lagretVedtak?: InnvilgelseROAH;
     vedtaksperioderForrigeBehandling?: Vedtaksperiode[];
 }
 
-export const InnvilgeReiseOppstartAvslutningHjemreise: React.FC<Props> = ({
+export const InnvilgeROAH: React.FC<Props> = ({
     lagretVedtak,
     vedtaksperioderForrigeBehandling,
 }) => {

@@ -4,20 +4,17 @@ import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilk�
 import {
     erReisevilkår,
     SlettVilkårFunksjon,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
-    VilkårReiseOppstartAvslutningHjemreise,
+    VilkårMidlertidigBosted,
+    ReisevilkårROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 type EndreVilkårProps = {
-    lagretVilkår:
-        | VilkårReiseOppstartAvslutningHjemreise
-        | ParaplyvilkårReiseOppstartAvslutningHjemreise
-        | undefined;
+    lagretVilkår: ReisevilkårROAH | VilkårMidlertidigBosted | undefined;
     avsluttRedigering: () => void;
     slett: SlettVilkårFunksjon | undefined;
 };
 
-export const SlettVilkårReiseOppstartAvslutningHjemreise: FC<EndreVilkårProps> = ({
+export const SlettVilkårROAH: FC<EndreVilkårProps> = ({
     lagretVilkår,
     avsluttRedigering,
     slett,

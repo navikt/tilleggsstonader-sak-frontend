@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { Button, HStack, VStack } from '@navikt/ds-react';
 
-import { AktivitetDelvilkårReiseOppstartAvslutningHjemreiseTso } from './Delvilkår/AktivitetDelvilkårReiseOppstartAvslutningHjemreiseTso';
+import { AktivitetDelvilkårROAHTso } from './Delvilkår/AktivitetDelvilkårReiseOppstartAvslutningHjemreiseTso';
 import { DetaljerRegisterAktivitet } from './DetaljerRegisterAktivitet';
 import styles from './EndreAktivitetReiseOppstartAvslutningHjemreiseTso.module.css';
 import { valgbareAktivitetTyper } from './utilsAktivitet';
@@ -31,13 +31,13 @@ import { Periode } from '../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
 import { Aktivitet, AktivitetType } from '../typer/vilkårperiode/aktivitet';
-import { AktivitetReiseOppstartAvslutningHjemreiseTso } from '../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
+import { AktivitetROAHTso } from '../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
 import { SvarJaNei } from '../typer/vilkårperiode/vilkårperiode';
 import Begrunnelse from '../Vilkårperioder/Begrunnelse/Begrunnelse';
 import { EndreTypeOgDatoer } from '../Vilkårperioder/EndreTypeOgDatoer';
 import SlettVilkårperiode from '../Vilkårperioder/SlettVilkårperiodeModal';
 
-export interface EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso extends Periode {
+export interface EndreAktivitetFormROAHTso extends Periode {
     type: AktivitetType | '';
     svarLønnet: SvarJaNei | undefined;
     begrunnelse?: string;
@@ -45,16 +45,16 @@ export interface EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso extends P
 }
 
 const initaliserForm = (
-    eksisterendeAktivitet?: AktivitetReiseOppstartAvslutningHjemreiseTso,
+    eksisterendeAktivitet?: AktivitetROAHTso,
     aktivitetFraRegister?: Registeraktivitet
-): EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso => {
+): EndreAktivitetFormROAHTso => {
     return eksisterendeAktivitet === undefined
         ? nyAktivitet(aktivitetFraRegister)
         : mapEksisterendeAktivitet(eksisterendeAktivitet);
 };
 
-export const EndreAktivitetReiseOppstartAvslutningHjemreiseTso: React.FC<{
-    aktivitet?: AktivitetReiseOppstartAvslutningHjemreiseTso;
+export const EndreAktivitetROAHTso: React.FC<{
+    aktivitet?: AktivitetROAHTso;
     aktivitetFraRegister?: Registeraktivitet;
     avbrytRedigering: () => void;
 }> = ({ aktivitet, avbrytRedigering, aktivitetFraRegister }) => {
@@ -62,7 +62,7 @@ export const EndreAktivitetReiseOppstartAvslutningHjemreiseTso: React.FC<{
     const { oppdaterAktivitet, leggTilAktivitet } = useInngangsvilkår();
     const { lagreVilkårperiode } = useLagreVilkårperiode();
 
-    const [form, settForm] = useState<EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso>(
+    const [form, settForm] = useState<EndreAktivitetFormROAHTso>(
         initaliserForm(aktivitet, aktivitetFraRegister)
     );
 
@@ -125,10 +125,7 @@ export const EndreAktivitetReiseOppstartAvslutningHjemreiseTso: React.FC<{
             .finally(() => settLaster(false));
     };
 
-    const oppdaterForm = (
-        key: keyof EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso,
-        nyVerdi: string
-    ) => {
+    const oppdaterForm = (key: keyof EndreAktivitetFormROAHTso, nyVerdi: string) => {
         settForm((prevState) => ({ ...prevState, [key]: nyVerdi }));
     };
 
@@ -162,7 +159,7 @@ export const EndreAktivitetReiseOppstartAvslutningHjemreiseTso: React.FC<{
                 </div>
                 <DetaljerRegisterAktivitet aktivitetFraRegister={aktivitetFraRegister} />
             </VStack>
-            <AktivitetDelvilkårReiseOppstartAvslutningHjemreiseTso
+            <AktivitetDelvilkårROAHTso
                 aktivitetForm={form}
                 oppdaterLønnet={(svar) =>
                     settForm((prevState) => ({ ...prevState, svarLønnet: svar }))

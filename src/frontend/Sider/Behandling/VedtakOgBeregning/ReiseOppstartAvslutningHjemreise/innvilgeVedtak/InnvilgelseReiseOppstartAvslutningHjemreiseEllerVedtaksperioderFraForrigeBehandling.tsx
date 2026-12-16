@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-import { InnvilgeReiseOppstartAvslutningHjemreise } from './InnvilgeReiseOppstartAvslutningHjemreise';
+import { InnvilgeROAH } from './InnvilgeReiseOppstartAvslutningHjemreise';
 import { useBehandling } from '../../../../../context/BehandlingContext';
 import { useSteg } from '../../../../../context/StegContext';
 import { useVedtakForrigeBehandling } from '../../../../../hooks/useVedtak';
@@ -9,26 +9,26 @@ import { Stønadstype } from '../../../../../typer/behandling/behandlingTema';
 import { TypeVedtak } from '../../../../../typer/vedtak/vedtak';
 import { Vedtaksperiode } from '../../../../../typer/vedtak/vedtakperiode';
 import {
-    InnvilgelseReiseOppstartAvslutningHjemreise,
-    VedtakReiseOppstartAvslutningHjemreise,
+    InnvilgelseROAH,
+    VedtakROAH,
 } from '../../../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 
-export const InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraForrigeBehandling: React.FC<{
-    lagretVedtak: InnvilgelseReiseOppstartAvslutningHjemreise | undefined;
+export const InnvilgelseROAHEllerVedtaksperioderFraForrigeBehandling: React.FC<{
+    lagretVedtak: InnvilgelseROAH | undefined;
 }> = ({ lagretVedtak }) => {
     const { erStegRedigerbart } = useSteg();
     const { behandling } = useBehandling();
 
     if (lagretVedtak || !erStegRedigerbart || !behandling.forrigeIverksatteBehandlingId) {
         return (
-            <InnvilgeReiseOppstartAvslutningHjemreise
+            <InnvilgeROAH
                 lagretVedtak={lagretVedtak}
                 vedtaksperioderForrigeBehandling={undefined}
             />
         );
     } else {
         return (
-            <InnvilgeReiseOppstartAvslutningHjemreiseMedPerioderFraForrigeBehandling
+            <InnvilgeROAHMedPerioderFraForrigeBehandling
                 stønadstype={behandling.stønadstype}
                 forrigeIverksatteBehandlingId={behandling.forrigeIverksatteBehandlingId}
             />
@@ -36,15 +36,14 @@ export const InnvilgelseReiseOppstartAvslutningHjemreiseEllerVedtaksperioderFraF
     }
 };
 
-const InnvilgeReiseOppstartAvslutningHjemreiseMedPerioderFraForrigeBehandling = ({
+const InnvilgeROAHMedPerioderFraForrigeBehandling = ({
     stønadstype,
     forrigeIverksatteBehandlingId,
 }: {
     stønadstype: Stønadstype;
     forrigeIverksatteBehandlingId: string;
 }) => {
-    const { forrigeVedtak, hentForrigeVedtak } =
-        useVedtakForrigeBehandling<VedtakReiseOppstartAvslutningHjemreise>();
+    const { forrigeVedtak, hentForrigeVedtak } = useVedtakForrigeBehandling<VedtakROAH>();
 
     useEffect(() => {
         hentForrigeVedtak(stønadstype, forrigeIverksatteBehandlingId);
@@ -53,7 +52,7 @@ const InnvilgeReiseOppstartAvslutningHjemreiseMedPerioderFraForrigeBehandling = 
     return (
         <DataViewer type={'forrige vedtak'} response={{ forrigeVedtak }}>
             {({ forrigeVedtak }) => (
-                <InnvilgeReiseOppstartAvslutningHjemreise
+                <InnvilgeROAH
                     lagretVedtak={undefined}
                     vedtaksperioderForrigeBehandling={vedtaksperioderFraForrigeVedtak(
                         forrigeVedtak
@@ -64,9 +63,7 @@ const InnvilgeReiseOppstartAvslutningHjemreiseMedPerioderFraForrigeBehandling = 
     );
 };
 
-function vedtaksperioderFraForrigeVedtak(
-    vedtak: VedtakReiseOppstartAvslutningHjemreise
-): Vedtaksperiode[] | undefined {
+function vedtaksperioderFraForrigeVedtak(vedtak: VedtakROAH): Vedtaksperiode[] | undefined {
     if (vedtak.type === TypeVedtak.INNVILGELSE) {
         return vedtak.vedtaksperioder;
     }

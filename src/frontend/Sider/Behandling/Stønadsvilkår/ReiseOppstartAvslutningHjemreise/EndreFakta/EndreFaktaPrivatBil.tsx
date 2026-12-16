@@ -12,10 +12,7 @@ import { NødvendigUtgiftFelt } from '../../Felles/EndreFakta/NødvendigUtgiftFe
 import { SpesifikasjonAvUtgift } from '../../ReiseTilSamling/EndreFakta/SpesifikasjonAvUtgift';
 import { tomtPrivatBil } from '../EndreVilkår/utils';
 import { FeilmeldingerFaktaPrivatBil } from '../EndreVilkår/validering';
-import {
-    FaktaPrivatBil,
-    FaktaReiseOppstartAvslutningHjemreise,
-} from '../typer/faktaReiseOppstartAvslutningHjemreise';
+import { FaktaPrivatBil, FaktaReiseROAH } from '../typer/faktaReiseOppstartAvslutningHjemreise';
 
 /**
  * Aktiviteten som vilkåret gjelder er fastsatt av hvilken aktivitetsgruppe brukeren la til reisen under
@@ -23,7 +20,7 @@ import {
  */
 export const EndreFaktaPrivatBil: React.FC<{
     fakta: FaktaPrivatBil;
-    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseOppstartAvslutningHjemreise>>;
+    settFakta: React.Dispatch<React.SetStateAction<FaktaReiseROAH>>;
     nullstillFeilOgUlagretkomponent: () => void;
     feilmeldinger: FeilmeldingerFaktaPrivatBil | undefined;
 }> = ({ fakta, nullstillFeilOgUlagretkomponent, settFakta, feilmeldinger }) => {

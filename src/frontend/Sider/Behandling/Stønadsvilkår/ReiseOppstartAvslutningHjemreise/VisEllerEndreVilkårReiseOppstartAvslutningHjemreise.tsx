@@ -3,14 +3,14 @@ import React, { FC, useRef, useState } from 'react';
 import { PencilIcon } from '@navikt/aksel-icons';
 import { Button, ErrorMessage, Popover, Table, VStack } from '@navikt/ds-react';
 
-import { EndreVilkårReiseOppstartAvslutningHjemreise } from './EndreVilkår/EndreVilkårReiseOppstartAvslutningHjemreise';
-import { LesevisningVilkårReiseOppstartAvslutningHjemreise } from './Lesevisning/LesevisningVilkårReiseOppstartAvslutningHjemreise';
+import { EndreReisevilkårROAH } from './EndreVilkår/EndreVilkårReiseOppstartAvslutningHjemreise';
+import { LesevisningVilkårROAH } from './Lesevisning/LesevisningVilkårReiseOppstartAvslutningHjemreise';
 import {
     LagreVilkårFunksjon,
     SlettVilkårFunksjon,
     typeReiseformålTilTekst,
-    typeReiseOppstartAvslutningHjemreiseTilTekst,
-    VilkårReiseOppstartAvslutningHjemreise,
+    typeReiseROAHTilTekst,
+    ReisevilkårROAH,
 } from './typer/vilkårReiseOppstartAvslutningHjemreise';
 import { useSteg } from '../../../../context/StegContext';
 import { FargetVilkårsresultatIkon } from '../../../../komponenter/Ikoner/Vurderingsresultat/VilkårsresultatIkon';
@@ -19,7 +19,7 @@ import { formaterNullableIsoDato, formaterNullablePeriode } from '../../../../ut
 import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 
 interface Props {
-    vilkår: VilkårReiseOppstartAvslutningHjemreise;
+    vilkår: ReisevilkårROAH;
     redigerer: boolean;
     startRedigering: () => boolean;
     avsluttRedigering: () => void;
@@ -27,7 +27,7 @@ interface Props {
     slett: SlettVilkårFunksjon;
 }
 
-export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = ({
+export const VisEllerEndreVilkårROAH: FC<Props> = ({
     vilkår,
     redigerer,
     startRedigering,
@@ -66,14 +66,14 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
             contentGutter="none"
             content={
                 redigererReisen ? (
-                    <EndreVilkårReiseOppstartAvslutningHjemreise
+                    <EndreReisevilkårROAH
                         vilkår={vilkår}
                         lagre={lagre}
                         slett={slett}
                         avsluttRedigering={avsluttRedigering}
                     />
                 ) : (
-                    <LesevisningVilkårReiseOppstartAvslutningHjemreise vilkår={vilkår} />
+                    <LesevisningVilkårROAH vilkår={vilkår} />
                 )
             }
         >
@@ -89,9 +89,7 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
                 {typeReiseformål ? typeReiseformålTilTekst[typeReiseformål] : '-'}
             </Table.DataCell>
             <Table.DataCell>
-                {fakta.type === 'UBESTEMT'
-                    ? '-'
-                    : typeReiseOppstartAvslutningHjemreiseTilTekst[fakta.type]}
+                {fakta.type === 'UBESTEMT' ? '-' : typeReiseROAHTilTekst[fakta.type]}
             </Table.DataCell>
             <Table.DataCell>
                 {status && <StatusTag status={status} lesevisning={true} />}

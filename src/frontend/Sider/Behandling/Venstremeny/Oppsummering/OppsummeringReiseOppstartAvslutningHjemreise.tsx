@@ -18,7 +18,7 @@ import {
     Søknadsdato,
 } from './Visningskomponenter';
 import { YtelseSituasjon } from './YtelseSituasjon';
-import { BehandlingFaktaReiseOppstartAvslutningHjemreise } from '../../../../typer/behandling/behandlingFakta/behandlingFakta';
+import { BehandlingFaktaROAH } from '../../../../typer/behandling/behandlingFakta/behandlingFakta';
 import {
     FaktaROAHAdresser,
     FaktaROAHBarnOgSærligeBehov,
@@ -148,8 +148,8 @@ const TransportDetaljer: React.FC<{ reisemåte?: FaktaReisemåte }> = ({ reisem�
     );
 };
 
-export const OppsummeringReiseOppstartAvslutningHjemreise: React.FC<{
-    behandlingFakta: BehandlingFaktaReiseOppstartAvslutningHjemreise;
+export const OppsummeringROAH: React.FC<{
+    behandlingFakta: BehandlingFaktaROAH;
 }> = ({ behandlingFakta }) => (
     <>
         <Søknadsdato dato={behandlingFakta.søknadMottattTidspunkt ?? undefined} />

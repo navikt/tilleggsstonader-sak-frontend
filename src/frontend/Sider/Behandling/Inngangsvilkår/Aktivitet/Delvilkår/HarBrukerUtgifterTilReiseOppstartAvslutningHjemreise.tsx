@@ -6,7 +6,7 @@ import { JaNeiVurdering } from '../../../Vilkårvurdering/JaNeiVurdering';
 import { SvarJaNei } from '../../typer/vilkårperiode/vilkårperiode';
 
 // TODO: avklar hjelpetekst med fag
-export const HarBrukerUtgifterTilReiseOppstartAvslutningHjemreise: React.FC<{
+export const HarBrukerUtgifterTilReiseROAH: React.FC<{
     svarHarUtgifter: SvarJaNei | undefined;
     oppdaterSvar: (nyttSvar: SvarJaNei) => void;
 }> = ({ svarHarUtgifter, oppdaterSvar }) => {

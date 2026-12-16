@@ -1,4 +1,4 @@
-import { EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
+import { EndreAktivitetFormROAHTso } from './EndreAktivitetReiseOppstartAvslutningHjemreiseTso';
 import { finnBegrunnelseGrunnerAktivitet } from './utilsReiseOppstartAvslutningHjemreiseTso';
 import { FormErrors } from '../../../../hooks/felles/useFormState';
 import { Periode, validerPeriode } from '../../../../utils/periode';
@@ -11,7 +11,7 @@ export interface AktivitetValidering extends Periode {
 }
 
 export const validerAktivitet = (
-    endretAktivitet: EndreAktivitetFormReiseOppstartAvslutningHjemreiseTso
+    endretAktivitet: EndreAktivitetFormROAHTso
 ): FormErrors<AktivitetValidering> => {
     const feil: FormErrors<AktivitetValidering> = {
         fom: undefined,

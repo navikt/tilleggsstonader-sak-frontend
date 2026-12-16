@@ -14,7 +14,7 @@ import {
 } from './typer';
 import { useApp } from '../../../../../context/AppContext';
 import { useSteg } from '../../../../../context/StegContext';
-import { useVilkårReiseOppstartAvslutningHjemreise } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
+import { useVilkårROAH } from '../../../../../context/VilkårReiseOppstartAvslutningHjemreiseContext/VilkårReiseOppstartAvslutningHjemreiseContext';
 import {
     Feil,
     feiletRessursTilFeilmelding,
@@ -30,14 +30,14 @@ import {
     validerMidlertidigBostedPeriode,
 } from '../EndreVilkår/validering';
 import {
-    LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise,
-    ParaplyvilkårReiseOppstartAvslutningHjemreise,
+    LagreNyttVilkårMidlertidigBostedROAH,
+    VilkårMidlertidigBosted,
     RedigeringslåsROAH,
 } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
 interface Props {
     aktivitet: Aktivitet;
-    vilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise | undefined;
+    vilkår: VilkårMidlertidigBosted | undefined;
     fjernUtkast?: () => void;
     redigeringsId: string;
     redigeringslås: RedigeringslåsROAH;
@@ -51,7 +51,7 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
     redigeringslås,
 }) => {
     const { regelstruktur, lagreNyttParaplyvilkår, oppdaterParaplyvilkår, slettVilkår } =
-        useVilkårReiseOppstartAvslutningHjemreise();
+        useVilkårROAH();
     const { settUlagretKomponent, nullstillUlagretKomponent } = useApp();
     const { erStegRedigerbart } = useSteg();
     const komponentId = useId();
@@ -119,7 +119,7 @@ export const MidlertidigBostedParaplyvilkår: React.FC<Props> = ({
     const lagre = async () => {
         const fom = utkast.fom ?? '';
         const tom = utkast.tom ?? '';
-        const nyttVilkår: LagreNyttParaplyvilkårReiseOppstartAvslutningHjemreise = {
+        const nyttVilkår: LagreNyttVilkårMidlertidigBostedROAH = {
             type: 'PARAPLYVILKÅR',
             fom,
             tom,

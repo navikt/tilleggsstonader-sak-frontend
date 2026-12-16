@@ -10,10 +10,10 @@ import {
     erFaktaOffentligTransport,
     erFaktaPrivatBil,
 } from '../typer/faktaReiseOppstartAvslutningHjemreise';
-import { VilkårReiseOppstartAvslutningHjemreise } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
+import { ReisevilkårROAH } from '../typer/vilkårReiseOppstartAvslutningHjemreise';
 
-export const LesevisningVilkårReiseOppstartAvslutningHjemreise: FC<{
-    vilkår: VilkårReiseOppstartAvslutningHjemreise;
+export const LesevisningVilkårROAH: FC<{
+    vilkår: ReisevilkårROAH;
 }> = ({ vilkår }) => {
     const { fakta, delvilkårsett } = vilkår;
 
