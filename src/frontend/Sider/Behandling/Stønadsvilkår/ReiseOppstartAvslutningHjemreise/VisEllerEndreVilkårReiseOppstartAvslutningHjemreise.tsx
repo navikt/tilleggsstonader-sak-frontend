@@ -40,7 +40,7 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
         vilkår.status === PeriodeStatus.NY || vilkår.status === PeriodeStatus.ENDRET
     );
     const [visRedigeringsfeil, settVisRedigeringsfeil] = useState(false);
-    const knappRef = useRef<HTMLButtonElement>(null);
+    const redigerKnappRef = useRef<HTMLButtonElement>(null);
 
     const handleStartRedigering = () => {
         settVisRedigeringsfeil(!startRedigering());
@@ -100,7 +100,7 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
                 {visHandlinger && (
                     <>
                         <Button
-                            ref={knappRef}
+                            ref={redigerKnappRef}
                             type="button"
                             variant="tertiary"
                             size="small"
@@ -108,7 +108,7 @@ export const VisEllerEndreVilkårReiseOppstartAvslutningHjemreise: FC<Props> = (
                             onClick={handleStartRedigering}
                         />
                         <Popover
-                            anchorEl={knappRef.current}
+                            anchorEl={redigerKnappRef.current}
                             open={visRedigeringsfeil}
                             onClose={() => settVisRedigeringsfeil(false)}
                             placement="top"
