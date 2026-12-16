@@ -17,9 +17,7 @@ import { ParaplyvilkårReiseOppstartAvslutningHjemreise } from '../typer/vilkår
 export const LesevisningMidlertidigBostedPeriode: FC<{
     vilkår: ParaplyvilkårReiseOppstartAvslutningHjemreise;
 }> = ({ vilkår }) => {
-    const besvarteVurderinger = vilkår.delvilkårsett
-        .flatMap((delvilkår) => delvilkår.vurderinger)
-        .filter((vurdering) => vurdering.svar != null);
+    const vurderinger = vilkår.delvilkårsett.flatMap((delvilkår) => delvilkår.vurderinger);
 
     return (
         <VStack gap="space-16">
@@ -47,19 +45,21 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
             <Bleed marginInline="space-16 space-64">
                 <Skillelinje utenMargin />
             </Bleed>
-            {(besvarteVurderinger.length > 0 ||
-                vilkår.fakta.antallHjemreiserOrdinærKvote != null) && (
-                <div>
-                    <Heading level="5" size="xsmall" spacing>
-                        Vurderinger
-                    </Heading>
-                    <Box background="neutral-soft" padding="space-16">
-                        <HGrid
-                            gap="space-20 space-24"
-                            columns="minmax(100px, max-content) 1fr"
-                            height="fit-content"
-                        >
-                            {besvarteVurderinger.map((vurdering) => (
+
+            <div>
+                <Heading level="5" size="xsmall" spacing>
+                    Vurderinger
+                </Heading>
+                <Box background="neutral-soft" padding="space-16">
+                    <HGrid
+                        gap="space-16 space-24"
+                        columns="minmax(100px, max-content) 1fr"
+                        height="fit-content"
+                    >
+                        {/* Besvarte spørsmål med svar og begrunnelse */}
+                        {vurderinger.map((vurdering) => {
+                            if (!vurdering.svar) return null;
+                            return (
                                 <Fragment key={vurdering.regelId}>
                                     <VStack gap="space-2">
                                         <BodyShort size="small" weight="semibold">
@@ -80,31 +80,31 @@ export const LesevisningMidlertidigBostedPeriode: FC<{
                                         {vurdering.begrunnelse}
                                     </BodyShort>
                                 </Fragment>
-                            ))}
-                            {vilkår.fakta.antallHjemreiserOrdinærKvote != null && (
-                                <Fragment>
-                                    <VStack gap="space-2">
-                                        <BodyShort size="small" weight="semibold">
-                                            Antall hjemreiser innenfor ordinær kvote
-                                        </BodyShort>
-                                        <BodyShort size="small">
-                                            {vilkår.fakta.antallHjemreiserOrdinærKvote}
-                                        </BodyShort>
-                                    </VStack>
-                                    {vilkår.fakta.begrunnelseAntallHjemreiser && (
-                                        <BodyShort
-                                            size="small"
-                                            className={begrunnelseStyles.bevarLinjeskift}
-                                        >
-                                            {vilkår.fakta.begrunnelseAntallHjemreiser}
-                                        </BodyShort>
-                                    )}
-                                </Fragment>
-                            )}
-                        </HGrid>
-                    </Box>
-                </div>
-            )}
+                            );
+                        })}
+                        {vilkår.fakta.antallHjemreiserOrdinærKvote != null && (
+                            <Fragment>
+                                <VStack gap="space-2">
+                                    <BodyShort size="small" weight="semibold">
+                                        Antall hjemreiser innenfor ordinær kvote
+                                    </BodyShort>
+                                    <BodyShort size="small">
+                                        {vilkår.fakta.antallHjemreiserOrdinærKvote}
+                                    </BodyShort>
+                                </VStack>
+                                {vilkår.fakta.begrunnelseAntallHjemreiser && (
+                                    <BodyShort
+                                        size="small"
+                                        className={begrunnelseStyles.bevarLinjeskift}
+                                    >
+                                        {vilkår.fakta.begrunnelseAntallHjemreiser}
+                                    </BodyShort>
+                                )}
+                            </Fragment>
+                        )}
+                    </HGrid>
+                </Box>
+            </div>
             <TypeTagForResultat resultat={vilkår.resultat} style={{ alignSelf: 'start' }} />
         </VStack>
     );
