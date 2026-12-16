@@ -33,6 +33,7 @@ const tabellHeaders: PartialRecord<keyof Oppgave, { tittel: string; orderBy?: Op
     bruker: { tittel: 'Ident' },
     navn: { tittel: 'Navn' },
     tilordnetRessurs: { tittel: 'Tildelt' },
+    venterPå: { tittel: 'Venter på' },
 };
 
 const orderByTilHeader: Record<OppgaveOrderBy, keyof Oppgave> = Object.entries(
@@ -57,7 +58,7 @@ const utledTabellSort = (oppgaveRequest: OppgaveRequest): SortState => ({
 });
 
 const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
-    const { oppgaveRequest, settOppgaveRequest, hentOppgaver } = useOppgave();
+    const { oppgaveRequest, settOppgaveRequest, hentOppgaver, viserOppgaverPåVent } = useOppgave();
     const side = utledSide(oppgaveRequest);
     const antallSider = utledAntallSider(oppgaverResponse);
 
@@ -81,6 +82,10 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
         hentOppgaver(oppdatertOppgaveRequest);
     };
 
+    function skalViseKolonne([key]: [string, unknown]): boolean {
+        return viserOppgaverPåVent || key !== 'venterPå';
+    }
+
     return (
         <>
             <Table
@@ -92,15 +97,17 @@ const Oppgavetabell: React.FC<Props> = ({ oppgaverResponse }) => {
             >
                 <Table.Header>
                     <Table.Row>
-                        {Object.entries(tabellHeaders).map(([key, value], indeks) => (
-                            <Table.ColumnHeader
-                                key={`${indeks}${key}`}
-                                sortKey={key}
-                                sortable={!!value.orderBy}
-                            >
-                                {value.tittel}
-                            </Table.ColumnHeader>
-                        ))}
+                        {Object.entries(tabellHeaders)
+                            .filter(skalViseKolonne)
+                            .map(([key, value], indeks) => (
+                                <Table.ColumnHeader
+                                    key={`${indeks}${key}`}
+                                    sortKey={key}
+                                    sortable={!!value.orderBy}
+                                >
+                                    {value.tittel}
+                                </Table.ColumnHeader>
+                            ))}
                         <Table.ColumnHeader /* Knapp */ />
                     </Table.Row>
                 </Table.Header>

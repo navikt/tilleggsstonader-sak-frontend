@@ -2,8 +2,15 @@ import { RegelId, SvarId } from '../../../typer/regel';
 import { StønadsvilkårType } from '../vilkår';
 
 export const svarIdTilTekst: Record<SvarId, string> = {
+    // Felles
     JA: 'Ja',
     NEI: 'Nei',
+
+    // FLYTTING FELLES
+    FLYTTEBYRÅ: 'Flyttebyrå',
+    FLYTTER_SELV: 'Flytter selv',
+
+    // FLYTTING TSO
     FLYTTING_VED_OPPSTART_ELLER_AVSLUTNING_AV_TILTAK_ELLER_UTDANNING:
         'Flytting ved oppstart eller avslutning av tiltak eller utdanning',
     FLYTTER_TIL_AKTIVITETSSTED: 'Ja, flytter til aktivitetssted',
@@ -12,8 +19,13 @@ export const svarIdTilTekst: Record<SvarId, string> = {
         'Flytting i forbindelse med arbeid etter gjennomført tiltak eller utdanning',
     ENSLIG_FORSØRGER_ELLER_GJENLEVENDE_STARTER_I_ARBEID:
         'Enslig mor eller far eller gjenlevende som flytter fra hjemstedet for å starte i arbeid',
-    FLYTTEBYRÅ: 'Flyttebyrå',
-    FLYTTER_SELV: 'Flytter selv',
+
+    // FLYTTING TSR
+    JA_IKKE_TILSTREKKELIG_ORIENTERING:
+        'Ja, bruker har ikke fått tilstrekkelig orientering fra Nav om muligheten til å søke om flyttestønad og fristen for å fremsette krav',
+    JA_FRA_ANNET_LAND_ARBEID_I_NORGE:
+        'Ja, bruker er formidlet av Nav fra et annet land til arbeid i Norge, og har flyttet for å begynne i arbeidet',
+    NEI_INGEN_UNNTAK: 'Nei, foreligger ingen unntak',
 
     // PASS_BARN
     TRENGER_MER_TILSYN_ENN_JEVNALDRENDE:
@@ -23,8 +35,15 @@ export const svarIdTilTekst: Record<SvarId, string> = {
 };
 
 export const svarIdTilTekstKorversjon: Record<string, string> = {
+    // Felles
     JA: 'Ja',
     NEI: 'Nei',
+
+    // FLYTTING FELLES
+    FLYTTEBYRÅ: 'Flyttebyrå',
+    FLYTTER_SELV: 'Flytter selv',
+
+    // FLYTTING TSO
     FLYTTING_VED_OPPSTART_ELLER_AVSLUTNING_AV_TILTAK_ELLER_UTDANNING:
         'Flytting ved oppstart eller avslutning av tiltak eller utdanning',
     FLYTTER_TIL_AKTIVITETSSTED: 'Ja, flytter til aktivitetssted',
@@ -33,8 +52,13 @@ export const svarIdTilTekstKorversjon: Record<string, string> = {
         'Flytting i forbindelse med arbeid etter gjennomført tiltak eller utdanning',
     ENSLIG_FORSØRGER_ELLER_GJENLEVENDE_STARTER_I_ARBEID:
         'Enslig mor eller far eller gjenlevende som flytter fra hjemstedet for å starte i arbeid',
-    FLYTTEBYRÅ: 'Flyttebyrå',
-    FLYTTER_SELV: 'Flytter selv',
+
+    // FLYTTING TSR
+    JA_IKKE_TILSTREKKELIG_ORIENTERING:
+        'Ja, bruker har ikke fått tilstrekkelig orientering fra Nav om muligheten til å søke om flyttestønad og fristen for å fremsette krav',
+    JA_FRA_ANNET_LAND_ARBEID_I_NORGE:
+        'Ja, bruker er formidlet av Nav fra et annet land til arbeid i Norge, og har flyttet for å begynne i arbeidet',
+    NEI_INGEN_UNNTAK: 'Nei, foreligger ingen unntak',
 
     // PASS_BARN
     TRENGER_MER_TILSYN_ENN_JEVNALDRENDE:
@@ -44,82 +68,114 @@ export const svarIdTilTekstKorversjon: Record<string, string> = {
 };
 
 export const regelIdTilSpørsmål: Record<RegelId, string> = {
-    UTGIFTER_DOKUMENTERT: 'Har bruker dokumenterte utgifter til pass?',
+    // PASS_BARN
     ANNEN_FORELDER_MOTTAR_STØTTE: 'Mottar den andre forelderen støtte til pass av barnet?',
+    UTGIFTER_DOKUMENTERT: 'Har bruker dokumenterte utgifter til pass?',
     HAR_FULLFØRT_FJERDEKLASSE: 'Er barnet ferdig med 4. skoleår?',
     UNNTAK_ALDER:
         'Har barnet behov for pass utover 4. skoleår, og er behovet tilfredsstillende dokumentert?',
+
+    // BOUTGIFTER
     NØDVENDIGE_MERUTGIFTER: 'Har søker nødvendige merutgifter til overnatting?',
+    DOKUMENTERT_UTGIFTER_OVERNATTING: `Har søker dokumentert utgifter til overnatting tilfredsstillende?`,
     HØYERE_BOUTGIFTER_SAMMENLIGNET_MED_TIDLIGERE:
         'Har søker dokumentert høyere boutgifter på aktivitetssted sammenlignet med tidligere bolig?',
     NØDVENDIG_Å_BO_NÆRMERE_AKTIVITET: 'Er det nødvendig for søker å bo nærmere aktivitetsstedet?',
     RETT_TIL_BOSTØTTE: 'Har søker rett til bostøtte for boligen de søker om støtte til?',
     HØYERE_UTGIFTER_HELSEMESSIG_ÅRSAKER: 'Har søker høyere utgifter grunnet helsemessige årsaker?',
     DOKUMENTERT_UTGIFTER_BOLIG: 'Har søker dokumentert utgifter til bolig tilfredsstillende?',
-    DOKUMENTERT_UTGIFTER_OVERNATTING: `Har søker dokumentert utgifter til overnatting tilfredsstillende?`,
     DOKUMENTERT_DELTAKELSE: `Har søker dokumentert at de har samling/eksamen/opptaksprøve/kurs på datoene for overnatting?`,
+
+    // DAGLIG_REISE
     AVSTAND_OVER_SEKS_KM: 'Er reiseavstanden 6 km eller mer?',
     KAN_REISE_MED_OFFENTLIG_TRANSPORT: 'Kan bruker benytte offentlig transport?',
     KAN_KJØRE_MED_EGEN_BIL: 'Kan bruker kjøre selv?',
     KAN_REISE_MED_TAXI: 'Kan bruker reise med taxi?',
-    AVSTAND_OVER_TRETTI_KM: 'Er reiseavstanden 30 km eller mer hver vei?',
-    DOKUMENTERTE_UTGIFTER: 'Har bruker dokumenterte utgifter til reisen?',
-    DEKKET_AV_ANNET_STIPEND: 'Er reisen dekket av et annet stipend?',
-    KAN_REISE_MED_EGEN_BIL: 'Kan bruker benytte seg av privat bil?',
+
+    // REISE_TIL_SAMLING
     HAR_UTGIFTER_TIL_REISEN: 'Har bruker utgifter til reisen?',
+    AVSTAND_OVER_TRETTI_KM: 'Er reiseavstanden 30 km eller mer hver vei?',
     ER_SAMLING_OBLIGATORISK: 'Er samlingen obligatorisk?',
+    KAN_REISE_MED_EGEN_BIL: 'Kan bruker benytte seg av privat bil?',
+    DOKUMENTERTE_UTGIFTER: 'Har bruker dokumenterte utgifter til reisen?',
+
+    // FLYTTING FELLES
     HAR_UTGIFTER_TIL_FLYTTING: 'Har bruker utgifter til flyttingen?',
+    HVORDAN_SKAL_BRUKER_FLYTTE: 'Skal bruker benytte seg av flyttebyrå, eller flytter bruker selv?',
+
+    // FLYTTING TSO
     HVILKEN_FORBINDELSE_FLYTTER_BRUKER: 'I hvilken forbindelse flytter bruker?',
     MÅ_FLYTTE_FOR_Å_GJENNOMFØRE_AKTIVITET: 'Må bruker flytte fra/til hjemsted?',
     FLYTTER_IFBM_ARBEID_ETTER_AKTIVITET:
         'Må bruker flytte i forbindelse med arbeid etter gjennomført tiltak eller utdanning?',
     MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID:
         'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
-    HVORDAN_SKAL_BRUKER_FLYTTE: 'Skal bruker benytte seg av flyttebyrå, eller flytter bruker selv?',
-    SØKER_FØR_FLYTTING_ER_GJENNOMFØRT: 'Søker bruker om støtte før flyttingen er gjennomført?',
-    HAR_FÅTT_ORIENTERING_OM_FLYTTESTØNAD:
-        'Har bruker fått tilstrekkelig orientering fra Nav om muligheten til å søke om flyttestønad og fristen for å fremsette krav?',
-    ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE:
-        'Er bruker fra et annet land og formidlet av Nav til arbeid i Norge?',
+
+    // FLYTTING TSR
+    SØKER_FØR_FLYTTING_ER_GJENNOMFØRT: 'Er søknaden fremmet før flyttingen finner sted?',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_OPPFYLT:
+        'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT:
+        'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
+    FORELIGGER_DET_UNNTAK:
+        'Foreligger det unntak fra kravet om at søknaden må ha blitt fremmet før flyttingen fant sted?',
 };
 
 export const regelIdTilSpørsmålKortversjon: Record<RegelId, string> = {
-    UTGIFTER_DOKUMENTERT: 'Dokumentert utgifter?',
+    // PASS_BARN
     ANNEN_FORELDER_MOTTAR_STØTTE: 'Mottar annen forelder støtte?',
+    UTGIFTER_DOKUMENTERT: 'Dokumentert utgifter?',
     HAR_FULLFØRT_FJERDEKLASSE: 'Ferdig med 4. skoleår?',
+    UNNTAK_ALDER: 'Unntak fra aldersregelen?',
+
+    // BOUTGIFTER
     NØDVENDIGE_MERUTGIFTER: 'Har nødvendige merutgifter?',
     DOKUMENTERT_UTGIFTER_OVERNATTING: `Dokumentert utgift tilfredsstillende?`,
-    UNNTAK_ALDER: 'Unntak fra aldersregelen?',
     HØYERE_BOUTGIFTER_SAMMENLIGNET_MED_TIDLIGERE: 'Høyere utgift på aktivitetssted?',
     NØDVENDIG_Å_BO_NÆRMERE_AKTIVITET: 'Nødvendig å bo nærmere aktivitetssted?',
     RETT_TIL_BOSTØTTE: 'Rett til bostøtte?',
     HØYERE_UTGIFTER_HELSEMESSIG_ÅRSAKER: 'Høyere utgift av helsemessige årsak?',
     DOKUMENTERT_UTGIFTER_BOLIG: 'Dokumentert utgift tilfredsstillende?',
     DOKUMENTERT_DELTAKELSE: `Dokumentert samling e.l.?`,
+
+    // DAGLIG_REISE
     AVSTAND_OVER_SEKS_KM: 'Reiseavstand 6 km eller mer?',
     UNNTAK_SEKS_KM: 'Unntak fra seks kilometers regelen?',
     KAN_REISE_MED_OFFENTLIG_TRANSPORT: 'Kan benytte offentlig transport?',
     KAN_KJØRE_MED_EGEN_BIL: 'Kan bruker kjøre selv?',
     KAN_REISE_MED_TAXI: 'Kan bruker reise med taxi?',
-    AVSTAND_OVER_TRETTI_KM: 'Reiseavstand 30 km eller mer?',
-    DOKUMENTERTE_UTGIFTER: 'Dokumenterte utgifter til reisen?',
-    DEKKET_AV_ANNET_STIPEND: 'Dekket av annet stipend?',
-    KAN_REISE_MED_EGEN_BIL: 'Kan benytte privat bil?',
+
+    // REISE_TIL_SAMLING
     HAR_UTGIFTER_TIL_REISEN: 'Har utgifter til reisen?',
+    AVSTAND_OVER_TRETTI_KM: 'Reiseavstand 30 km eller mer?',
     ER_SAMLING_OBLIGATORISK: 'Er samlingen obligatorisk?',
+    KAN_REISE_MED_EGEN_BIL: 'Kan benytte privat bil?',
+    DOKUMENTERTE_UTGIFTER: 'Dokumenterte utgifter til reisen?',
     KAN_REISE_MED_DROSJE: 'Kan reise med drosje?',
     HAR_DOKUMENTERTE_UTGIFTER_TIL_DROSJE: 'Dokumenterte utgifter til drosje?',
+
+    // FLYTTING FELLES
     HAR_UTGIFTER_TIL_FLYTTING: 'Har bruker utgifter til flyttingen?',
+    HVORDAN_SKAL_BRUKER_FLYTTE: 'Skal bruker benytte seg av flyttebyrå, eller flytter bruker selv?',
+
+    // FLYTTING TSO
     HVILKEN_FORBINDELSE_FLYTTER_BRUKER: 'I hvilken forbindelse flytter bruker?',
     MÅ_FLYTTE_FOR_Å_GJENNOMFØRE_AKTIVITET: 'Må bruker flytte fra/til hjemsted?',
     FLYTTER_IFBM_ARBEID_ETTER_AKTIVITET:
         'Må bruker flytte i forbindelse med arbeid etter gjennomført tiltak eller utdanning?',
     MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID:
         'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
-    HVORDAN_SKAL_BRUKER_FLYTTE: 'Skal bruker benytte seg av flyttebyrå, eller flytter bruker selv?',
-    SØKER_FØR_FLYTTING_ER_GJENNOMFØRT: 'Søker bruker om støtte før flyttingen er gjennomført?',
-    HAR_FÅTT_ORIENTERING_OM_FLYTTESTØNAD: 'Fått orientering om flyttestønad og frist?',
-    ER_FRA_ANNET_LAND_OG_FORMIDLET_TIL_ARBEID_I_NORGE: 'Fra annet land og formidlet til arbeid?',
+
+    // FLYTTING TSR
+    SØKER_FØR_FLYTTING_ER_GJENNOMFØRT: 'Er søknaden fremmet før flyttingen finner sted?',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_OPPFYLT:
+        'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
+    MÅ_FLYTTE_FOR_Å_STARTE_I_ARBEID_IKKE_OPPFYLT:
+        'Må bruker flytte fra hjemstedet for å starte i arbeid på et annet sted?',
+    FORELIGGER_DET_UNNTAK:
+        'Foreligger det unntak fra kravet om at søknaden må ha blitt fremmet før flyttingen fant sted?',
+
+    // REISE_OPPSTART_AVSLUTNING_HJEMREISE
     ROAH_HAR_UTGIFTER_TIL_REISEN: 'Har utgifter til reisen?',
     ROAH_KAN_REISE_MED_OFFENTLIG_TRANSPORT: 'Kan benytte offentlig transport?',
     ROAH_HAR_DOKUMENTERTE_UTGIFTER_TIL_REISEN: 'Dokumenterte utgifter til reisen?',

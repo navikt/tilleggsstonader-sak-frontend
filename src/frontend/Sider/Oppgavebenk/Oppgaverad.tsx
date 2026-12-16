@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { CopyButton, HStack, Popover, Table, Tag } from '@navikt/ds-react';
+import { ChatElipsisIcon } from '@navikt/aksel-icons';
+import { Button, CopyButton, HGrid, HStack, Popover, Table, Tag, VStack } from '@navikt/ds-react';
 
 import Oppgaveknapp from './Oppgaveknapp';
 import { utledetFolkeregisterIdent } from './Oppgavetabell';
@@ -9,6 +10,7 @@ import { Oppgave } from './typer/oppgave';
 import { oppgaveTypeTilTekst } from './typer/oppgavetema';
 import { useApp } from '../../context/AppContext';
 import { useOppgave } from '../../context/OppgaveContext';
+import { årsakTilTekst } from '../../komponenter/SettPåVent/typer';
 import { formaterNullableIsoDato, formaterNullableIsoDatoTid } from '../../utils/dato';
 import { Saksbehandler } from '../../utils/saksbehandler';
 
@@ -24,16 +26,26 @@ const utledTildeltRessurs = (oppgave: Oppgave, saksbehandler: Saksbehandler) => 
 
 const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
     const { saksbehandler } = useApp();
-    const { settFeilmeldingHåndterOppgave, oppdaterOppgaveEtterOppdatering, laster, settLaster } =
-        useOppgave();
+    const {
+        settFeilmeldingHåndterOppgave,
+        oppdaterOppgaveEtterOppdatering,
+        laster,
+        settLaster,
+        viserOppgaverPåVent,
+    } = useOppgave();
 
-    const [anker, settAnker] = useState<Element | null>(null);
+    const [registreringstidspunktAnker, settRegistreringstidspunktAnker] = useState<Element | null>(
+        null
+    );
 
-    const togglePopover = (element: React.MouseEvent<HTMLElement>) => {
-        settAnker(anker ? null : element.currentTarget);
+    const toggleRegistreringstidspunktPopover = (element: React.MouseEvent<HTMLElement>) => {
+        settRegistreringstidspunktAnker(registreringstidspunktAnker ? null : element.currentTarget);
     };
 
     const folkeregistrertIdent = utledetFolkeregisterIdent(oppgave);
+    const [kommentarAnker, settKommentarAnker] = useState<HTMLElement | null>(null);
+
+    const popoverId = `venter-pa-kommentar-${oppgave.id}`;
 
     return (
         <Table.Row key={oppgave.id}>
@@ -57,13 +69,16 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             <Table.DataCell>
                 {utledTypeBehandling(oppgave.behandlingstype, oppgave.behandlingstema)}
             </Table.DataCell>
-            <Table.DataCell onMouseEnter={togglePopover} onMouseLeave={togglePopover}>
+            <Table.DataCell
+                onMouseEnter={toggleRegistreringstidspunktPopover}
+                onMouseLeave={toggleRegistreringstidspunktPopover}
+            >
                 {formaterNullableIsoDato(oppgave.opprettetTidspunkt)}
                 <Popover
                     id={`registreringstidspunkt-for-oppgave-${oppgave.id}`}
-                    anchorEl={anker}
-                    open={!!anker}
-                    onClose={() => settAnker(null)}
+                    anchorEl={registreringstidspunktAnker}
+                    open={!!registreringstidspunktAnker}
+                    onClose={() => settRegistreringstidspunktAnker(null)}
                     placement={'right'}
                     tabIndex={-1}
                 >
@@ -82,6 +97,44 @@ const Oppgaverad: React.FC<{ oppgave: Oppgave }> = ({ oppgave }) => {
             </Table.DataCell>
             <Table.DataCell>{oppgave.navn}</Table.DataCell>
             <Table.DataCell>{utledTildeltRessurs(oppgave, saksbehandler)}</Table.DataCell>
+            {viserOppgaverPåVent && (
+                <Table.DataCell>
+                    <HGrid columns="minmax(0, 1fr) auto" align="center" gap="space-8">
+                        <VStack gap="space-4">
+                            {oppgave.venterPå?.map((årsak) => (
+                                <span key={årsak}>{årsakTilTekst[årsak]}</span>
+                            ))}
+                        </VStack>
+                        {oppgave.sattPåventKommentar && (
+                            <>
+                                <Button
+                                    onClick={(event) =>
+                                        settKommentarAnker(
+                                            kommentarAnker ? null : event.currentTarget
+                                        )
+                                    }
+                                    aria-expanded={!!kommentarAnker}
+                                    aria-controls={kommentarAnker ? popoverId : undefined}
+                                    variant="tertiary"
+                                    icon={
+                                        <ChatElipsisIcon title="Vis kommentar" fontSize="1.5rem" />
+                                    }
+                                    size="xsmall"
+                                />
+
+                                <Popover
+                                    open={!!kommentarAnker}
+                                    onClose={() => settKommentarAnker(null)}
+                                    anchorEl={kommentarAnker}
+                                    id={popoverId}
+                                >
+                                    <Popover.Content>{oppgave.sattPåventKommentar}</Popover.Content>
+                                </Popover>
+                            </>
+                        )}
+                    </HGrid>
+                </Table.DataCell>
+            )}
             <Table.DataCell>
                 <Oppgaveknapp
                     oppgave={oppgave}

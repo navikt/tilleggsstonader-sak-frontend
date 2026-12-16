@@ -32,7 +32,7 @@ export const VilkårOppsummeringRad: React.FC<VilkårOppsummeringRadProps> = ({
     studienivå,
     studieprosent,
 }) => {
-    const skalHaKolon = gjelder !== '' || aktivitetsdager !== null;
+    const skalHaKolon = gjelder !== '' || aktivitetsdager != null;
 
     return (
         <HStack gap={'space-8'} align={'center'} className={'info'} wrap={false}>
