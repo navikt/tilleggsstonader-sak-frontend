@@ -17,20 +17,18 @@ export const LesevisningVilkårReiseOppstartAvslutningHjemreise: FC<{
 }> = ({ vilkår }) => {
     const { fakta, delvilkårsett } = vilkår;
 
-    const reiseFakta = erFaktaOffentligTransport(fakta) ? (
-        <LesevisningFaktaOffentligTransport fakta={fakta} />
-    ) : erFaktaPrivatBil(fakta) ? (
-        <LesevisningFaktaPrivatBil fakta={fakta} />
-    ) : null;
+    const erOffentligTransport = erFaktaOffentligTransport(fakta);
+    const erPrivatBil = erFaktaPrivatBil(fakta);
 
     return (
         <Box background="neutral-soft" paddingBlock="space-8 space-24" paddingInline="space-24">
-            {reiseFakta ? (
+            {erOffentligTransport || erPrivatBil ? (
                 <HGrid
                     gap={{ md: 'space-16', lg: 'space-32' }}
                     columns="minmax(auto, 234px) 1px auto"
                 >
-                    {reiseFakta}
+                    {erOffentligTransport && <LesevisningFaktaOffentligTransport fakta={fakta} />}
+                    {erPrivatBil && <LesevisningFaktaPrivatBil fakta={fakta} />}
                     <VertikalSkillelinje />
                     <LesevisningDelvilkår
                         delvilkårsett={delvilkårsett}
