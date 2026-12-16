@@ -1,0 +1,230 @@
+import React, { FC, useState } from 'react';
+
+import {
+    Box,
+    HStack,
+    Radio,
+    RadioGroup,
+    Select,
+    Textarea,
+    TextField,
+    VStack,
+} from '@navikt/ds-react';
+
+import styles from './Piggdekkavgift.module.css';
+import {
+    mapTilSkjemaVilkår,
+    oblatTypeTilTekst,
+    OblatType,
+    PiggdekkavgiftVilkårSkjema,
+    VilkårDagligReisePiggdekk,
+} from './typer';
+import { harFeil, FeilmeldingerPiggdekkavgift, validerPiggdekkavgift } from './validering';
+import { Feilmelding } from '../../../../../komponenter/Feil/Feilmelding';
+import {
+    Feil,
+    feiletRessursTilFeilmelding,
+} from '../../../../../komponenter/Feil/feilmeldingUtils';
+import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
+import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatusKort/ResultatOgStatusKort';
+import { Skillelinje } from '../../../../../komponenter/Skillelinje';
+import DateInputMedLeservisning from '../../../../../komponenter/Skjema/DateInputMedLeservisning';
+import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
+import { RessursFeilet, RessursStatus, RessursSuksess } from '../../../../../typer/ressurs';
+import { harTallverdi, tilHeltall } from '../../../../../utils/tall';
+import { fjernSpaces } from '../../../../../utils/utils';
+import { ingenFeil } from '../../../Vilkårvurdering/validering';
+
+interface Props {
+    vilkår?: VilkårDagligReisePiggdekk;
+    lagre: (
+        vilkår: PiggdekkavgiftVilkårSkjema
+    ) => Promise<RessursSuksess<VilkårDagligReisePiggdekk> | RessursFeilet>;
+    avsluttRedigering: () => void;
+}
+
+export const EndrePiggdekkavgift: FC<Props> = ({ vilkår, lagre, avsluttRedigering }) => {
+    const [skjemaVilkår, settSkjemaVilkår] = useState<PiggdekkavgiftVilkårSkjema>(() =>
+        mapTilSkjemaVilkår(vilkår)
+    );
+    const [feilmeldinger, settFeilmeldinger] = useState<FeilmeldingerPiggdekkavgift>(ingenFeil);
+    const [laster, settLaster] = useState<boolean>(false);
+    const [feilmeldingVedLagring, settFeilmeldingVedLagring] = useState<Feil | undefined>(
+        undefined
+    );
+
+    const nullstillFeilmeldingerFor = (feltListe: Array<keyof FeilmeldingerPiggdekkavgift>) => {
+        settFeilmeldinger((forrige) => {
+            const oppdatert = { ...forrige };
+            feltListe.forEach((felt) => delete oppdatert[felt]);
+            return oppdatert;
+        });
+    };
+
+    const oppdaterVilkår = <Felt extends keyof PiggdekkavgiftVilkårSkjema>(
+        felt: Felt,
+        verdi: PiggdekkavgiftVilkårSkjema[Felt]
+    ) => {
+        settSkjemaVilkår((forrige) => ({ ...forrige, [felt]: verdi }));
+        nullstillFeilmeldingerFor([felt as keyof FeilmeldingerPiggdekkavgift]);
+    };
+
+    const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (laster) {
+            return;
+        }
+
+        const valideringsfeil = validerPiggdekkavgift(skjemaVilkår);
+        settFeilmeldinger(valideringsfeil);
+
+        if (harFeil(valideringsfeil)) {
+            return;
+        }
+
+        settLaster(true);
+        const respons = await lagre(skjemaVilkår);
+
+        if (respons.status === RessursStatus.SUKSESS) {
+            settFeilmeldingVedLagring(undefined);
+        } else {
+            settFeilmeldingVedLagring(feiletRessursTilFeilmelding(respons));
+        }
+        settLaster(false);
+    };
+
+    return (
+        <form autoComplete="off" onSubmit={onSubmit}>
+            <ResultatOgStatusKort periode={vilkår} redigeres>
+                <VStack gap="space-8">
+                    <HStack gap="space-16" align="start">
+                        <FeilmeldingMaksBredde $maxWidth={152}>
+                            <DateInputMedLeservisning
+                                label="Fra"
+                                value={skjemaVilkår.periode.fom}
+                                onChange={(dato) => {
+                                    oppdaterVilkår('periode', {
+                                        ...skjemaVilkår.periode,
+                                        fom: dato || '',
+                                    });
+                                    nullstillFeilmeldingerFor(['fom', 'tom']);
+                                }}
+                                size="small"
+                                feil={feilmeldinger.fom}
+                            />
+                        </FeilmeldingMaksBredde>
+                        <FeilmeldingMaksBredde $maxWidth={152}>
+                            <DateInputMedLeservisning
+                                label="Til"
+                                value={skjemaVilkår.periode.tom}
+                                onChange={(dato) => {
+                                    oppdaterVilkår('periode', {
+                                        ...skjemaVilkår.periode,
+                                        tom: dato || '',
+                                    });
+                                    nullstillFeilmeldingerFor(['fom', 'tom']);
+                                }}
+                                size="small"
+                                feil={feilmeldinger.tom}
+                            />
+                        </FeilmeldingMaksBredde>
+                    </HStack>
+
+                    <Skillelinje />
+
+                    <div className={styles.sporsmalOgBegrunnelse}>
+                        <RadioGroup
+                            legend="Har bruker nødvendige utgifter til piggdekkavgift?"
+                            description="Behov må være dokumentert og aktivitet fører til kjøring i områder som krever piggdekkavgift."
+                            value={skjemaVilkår.harNødvendigeUtgifter}
+                            error={feilmeldinger.harNødvendigeUtgifter}
+                            onChange={(svar) =>
+                                oppdaterVilkår('harNødvendigeUtgifter', svar as 'JA' | 'NEI')
+                            }
+                            size="small"
+                        >
+                            <Radio value="JA">Ja</Radio>
+                            <Radio value="NEI">Nei</Radio>
+                        </RadioGroup>
+
+                        <Textarea
+                            autoComplete="off"
+                            label="Begrunnelse"
+                            description="Obligatorisk begrunnelse."
+                            value={skjemaVilkår.begrunnelseNødvendigeUtgifter}
+                            onChange={(event) =>
+                                oppdaterVilkår('begrunnelseNødvendigeUtgifter', event.target.value)
+                            }
+                            error={feilmeldinger.begrunnelseNødvendigeUtgifter}
+                            minRows={3}
+                            size="small"
+                        />
+                    </div>
+
+                    <Skillelinje />
+
+                    <Textarea
+                        autoComplete="off"
+                        label="Vurder det billigste oblatalternativet som dekker brukerens behov"
+                        description="Beskriv hvordan du kom frem til summen som dekkes. Begrunn også hvorfor bruker eventuelt ikke får dekt det hen har lagt ut for."
+                        value={skjemaVilkår.vurderingBilligsteOblat}
+                        onChange={(event) =>
+                            oppdaterVilkår('vurderingBilligsteOblat', event.target.value)
+                        }
+                        error={feilmeldinger.vurderingBilligsteOblat}
+                        minRows={4}
+                        size="small"
+                    />
+
+                    <Box maxWidth="240px">
+                        <VStack gap="space-8">
+                            <Select
+                                label="Type oblat"
+                                size="small"
+                                value={skjemaVilkår.typeOblat || ''}
+                                error={feilmeldinger.typeOblat}
+                                onChange={(event) => {
+                                    const typeOblat = event.target.value as OblatType | '';
+                                    oppdaterVilkår(
+                                        'typeOblat',
+                                        typeOblat === '' ? undefined : (typeOblat as OblatType)
+                                    );
+                                }}
+                            >
+                                <option value="">Velg type oblat</option>
+                                {Object.entries(oblatTypeTilTekst).map(([type, tekst]) => (
+                                    <option key={type} value={type}>
+                                        {tekst}
+                                    </option>
+                                ))}
+                            </Select>
+
+                            <TextField
+                                autoComplete="off"
+                                label="Beløp bruker skal få utbetalt"
+                                size="small"
+                                inputMode="numeric"
+                                error={feilmeldinger.beløp}
+                                value={harTallverdi(skjemaVilkår.beløp) ? skjemaVilkår.beløp : ''}
+                                onChange={(event) =>
+                                    oppdaterVilkår(
+                                        'beløp',
+                                        tilHeltall(fjernSpaces(event.target.value))
+                                    )
+                                }
+                            />
+                        </VStack>
+                    </Box>
+
+                    <HStack gap="space-16">
+                        <SmallButton disabled={laster}>Lagre</SmallButton>
+                        <SmallButton variant="secondary" type="button" onClick={avsluttRedigering}>
+                            Avbryt
+                        </SmallButton>
+                    </HStack>
+                    {feilmeldingVedLagring && <Feilmelding feil={feilmeldingVedLagring} />}
+                </VStack>
+            </ResultatOgStatusKort>
+        </form>
+    );
+};

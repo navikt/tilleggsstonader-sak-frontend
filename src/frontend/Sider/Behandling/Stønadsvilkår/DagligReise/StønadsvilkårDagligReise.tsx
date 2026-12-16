@@ -5,6 +5,7 @@ import { Alert, BodyShort, VStack } from '@navikt/ds-react';
 
 import { KopierVilkårDagligReise } from './EndreVilkår/KopierVilkårDagligReise';
 import { NyttVilkårDagligReise } from './EndreVilkår/NyttVilkårDagligReise';
+import { PiggdekkPanel } from './Piggdekkavgift/PiggdekkPanel';
 import { erFaktaPrivatBil } from './typer/faktaDagligReise';
 import { VilkårDagligReise } from './typer/vilkårDagligReise';
 import { VisEllerEndreVilkårDagligReise } from './VisEllerEndreVilkårDagligReise';
@@ -34,6 +35,7 @@ import {
     AktivitetDagligReiseTsr,
     erAktivitetDagligReiseTsr,
 } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitetDagligReiseTsr';
+import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 
 type AktivitetDagligReise = AktivitetDagligReiseTso | AktivitetDagligReiseTsr;
 
@@ -127,6 +129,7 @@ export const StønadsvilkårDagligReise = () => {
                         aktiviteter={vilkårperioderResponse.vilkårperioder.aktiviteter}
                     >
                         <StønadsvilkårInnhold />
+                        <PiggdekkPanelForPrivatBil />
                     </VilkårDagligReiseProvider>
                 )}
             </DataViewer>
@@ -243,4 +246,13 @@ const StønadsvilkårInnhold = () => {
             />
         </VilkårPanel>
     );
+};
+
+const PiggdekkPanelForPrivatBil = () => {
+    const { vilkårsett } = useVilkårDagligReise();
+    const skalVisePiggdekkpanel = vilkårsett.some(
+        (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
+    );
+
+    return skalVisePiggdekkpanel ? <PiggdekkPanel /> : null;
 };

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useBehandling } from '../context/BehandlingContext';
 import { paraplyvilkårFraAktiviteter } from '../context/VilkårReiseOppstartAvslutningHjemreiseContext/utils';
+import { VilkårDagligReisePiggdekk } from '../Sider/Behandling/Stønadsvilkår/DagligReise/Piggdekkavgift/typer';
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
 import {
@@ -132,6 +133,31 @@ export const useHentVilkårReiseOppstartAvslutningHjemreise = (): {
                 settEksisterendeVilkår(respons);
             }
         });
+    }, [request, behandling.id]);
+
+    useEffect(() => {
+        hentEksisterendeVilkår();
+    }, [hentEksisterendeVilkår]);
+
+    return {
+        eksisterendeVilkår,
+    };
+};
+
+export const useHentVilkårDagligReisePiggdekk = (): {
+    eksisterendeVilkår: Ressurs<VilkårDagligReisePiggdekk[]>;
+} => {
+    const { request } = useApp();
+    const { behandling } = useBehandling();
+
+    const [eksisterendeVilkår, settEksisterendeVilkår] =
+        useState<Ressurs<VilkårDagligReisePiggdekk[]>>(byggTomRessurs());
+
+    const hentEksisterendeVilkår = useCallback(() => {
+        request<VilkårDagligReisePiggdekk[], null>(
+            `/api/sak/vilkar/daglig-reise/piggdekk/${behandling.id}`,
+            'GET'
+        ).then(settEksisterendeVilkår);
     }, [request, behandling.id]);
 
     useEffect(() => {

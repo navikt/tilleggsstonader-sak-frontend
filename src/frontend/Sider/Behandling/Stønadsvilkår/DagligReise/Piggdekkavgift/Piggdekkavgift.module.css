@@ -1,0 +1,30 @@
+.bevarLinjeskift {
+    white-space: pre-line;
+}
+
+.feilmelding {
+    color: var(--ax-text-danger);
+}
+
+.sporsmalOgBegrunnelse {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(260px, 480px);
+    gap: 12px;
+}
+
+.lesevisningInnhold {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(260px, 1fr);
+    gap: 12px 24px;
+}
+
+.lesevisningNodvendige {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(260px, 1fr);
+    gap: 12px 24px;
+    padding-block: 12px;
+}
+
+.feltTittel {
+    display: block;
+}
