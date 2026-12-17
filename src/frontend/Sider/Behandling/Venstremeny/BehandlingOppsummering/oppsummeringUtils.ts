@@ -69,6 +69,7 @@ export const finnGjelderForOppsummertVilkår = (
             return finnTekstForTypeVilkårFakta(vilkår.typeFakta);
 
         case Stønadstype.LÆREMIDLER:
+        case Stønadstype.REISE_ARBEID:
             return '';
     }
 };

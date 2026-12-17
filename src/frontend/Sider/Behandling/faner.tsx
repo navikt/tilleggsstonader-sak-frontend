@@ -70,7 +70,7 @@ export enum StønadsvilkårFaneNavn {
 }
 
 export const faneNavnStønadsvilkår: Record<
-    Exclude<Stønadstype, 'LÆREMIDLER'>,
+    Exclude<Stønadstype, Stønadstype.LÆREMIDLER | Stønadstype.REISE_ARBEID>,
     StønadsvilkårFaneNavn
 > = {
     BARNETILSYN: StønadsvilkårFaneNavn.PASS_BARN,
@@ -266,6 +266,8 @@ export const vedtakForBehandling = (behandling: Behandling): React.ReactNode => 
 
 const stønadsvilkårFane = (behandling: Behandling): FanerMedRouter[] => {
     switch (behandling.stønadstype) {
+        case Stønadstype.REISE_ARBEID:
+            return [];
         case Stønadstype.BARNETILSYN:
             return [
                 {

@@ -146,6 +146,7 @@ export const stønadstypeTilSettPåVentContext: Record<Stønadstype, SettPåVent
     REISE_TIL_SAMLING_TSR: SettPåVentContext.SAK_TSR,
     FLYTTING_TSO: SettPåVentContext.SAK_TSO,
     FLYTTING_TSR: SettPåVentContext.SAK_TSR,
+    REISE_ARBEID: SettPåVentContext.SAK_TSR,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO: SettPåVentContext.SAK_TSO,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: SettPåVentContext.SAK_TSR,
 };

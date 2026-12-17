@@ -106,6 +106,7 @@ export const EndreAktivitet: React.FC<{
             );
         case Stønadstype.FLYTTING_TSO:
         case Stønadstype.FLYTTING_TSR:
+        case Stønadstype.REISE_ARBEID:
             return null;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
             return (

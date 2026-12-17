@@ -69,6 +69,7 @@ export const OpprettDummyBehandling: React.FC = () => {
                         Stønadstype.REISE_TIL_SAMLING_TSR,
                         Stønadstype.FLYTTING_TSO,
                         Stønadstype.FLYTTING_TSR,
+                        Stønadstype.REISE_ARBEID,
                         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO,
                         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR,
                     ].map((type) => (

@@ -12,6 +12,7 @@ export interface FagsakPerson {
     reiseTilSamlingTsr?: string;
     flyttingTso?: string;
     flyttingTsr?: string;
+    reiseArbeid?: string;
     støtteTilReiseOppstartAvslutningHjemreiseTso?: string;
     støtteTilReiseOppstartAvslutningHjemreiseTsr?: string;
 }
@@ -39,6 +40,8 @@ export function utledFagsakId(
             return fagsakPerson.flyttingTso;
         case Stønadstype.FLYTTING_TSR:
             return fagsakPerson.flyttingTsr;
+        case Stønadstype.REISE_ARBEID:
+            return fagsakPerson.reiseArbeid;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
             return fagsakPerson.støtteTilReiseOppstartAvslutningHjemreiseTso;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
