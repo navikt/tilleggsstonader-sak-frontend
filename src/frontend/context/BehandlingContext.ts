@@ -61,6 +61,7 @@ const useKanSaksbehandle = (stønadstype: Stønadstype) => {
     );
     const kanSaksbehandleFlyttingTso = useFlag(Toggle.KAN_SAKSBEHANDLE_FLYTTING_TSO);
     const kanSaksbehandleFlyttingTsr = useFlag(Toggle.KAN_SAKSBEHANDLE_FLYTTING_TSR);
+    const kanBehandleReiseArbeid = useFlag(Toggle.KAN_BEHANDLE_REISE_ARBEID);
     const kanSaksbehandleReiseOppstartAvslutningHjemreiseTso = useFlag(
         Toggle.KAN_SAKSBEHANDLE_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO
     );
@@ -86,6 +87,8 @@ const useKanSaksbehandle = (stønadstype: Stønadstype) => {
             return kanSaksbehandleFlyttingTso;
         case Stønadstype.FLYTTING_TSR:
             return kanSaksbehandleFlyttingTsr;
+        case Stønadstype.REISE_ARBEID:
+            return kanBehandleReiseArbeid;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
             return kanSaksbehandleReiseOppstartAvslutningHjemreiseTso;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
@@ -99,6 +102,8 @@ const useKanRevurdere = (stønadstype: Stønadstype) => {
     const kanRevurdereReiseTilSamlingTso = useFlag(Toggle.KAN_REVURDERE_REISE_TIL_SAMLING_TSO);
     const kanRevurdereReiseTilSamlingTsr = useFlag(Toggle.KAN_REVURDERE_REISE_TIL_SAMLING_TSR);
     switch (stønadstype) {
+        case Stønadstype.REISE_ARBEID:
+            return false;
         case Stønadstype.REISE_TIL_SAMLING_TSO:
             return kanRevurdereReiseTilSamlingTso;
         case Stønadstype.REISE_TIL_SAMLING_TSR:

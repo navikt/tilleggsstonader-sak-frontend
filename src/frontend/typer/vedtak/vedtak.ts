@@ -202,6 +202,20 @@ const årsaker: Record<Stønadstype, Record<ÅrsakAvslag, boolean>> = {
         LØNN_I_TILTAK: false,
         ANNET: true,
     },
+    [Stønadstype.REISE_ARBEID]: {
+        INGEN_AKTIVITET: false,
+        IKKE_I_MÅLGRUPPE: true,
+        INGEN_OVERLAPP_AKTIVITET_MÅLGRUPPE: false,
+        MANGELFULL_DOKUMENTASJON: true,
+        HAR_IKKE_UTGIFTER: false,
+        RETT_TIL_UTSTYRSSTIPEND: false,
+        HAR_IKKE_MERUTGIFTER: false,
+        RETT_TIL_BOSTØTTE: false,
+        REISEAVSTAND_UNDER_6_KM: false,
+        REISEAVSTAND_UNDER_30_KM: false,
+        LØNN_I_TILTAK: false,
+        ANNET: true,
+    },
     // TODO: avklar gyldige årsaker for REISE_OPPSTART_AVSLUTNING_HJEMREISE
     [Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO]: {
         INGEN_AKTIVITET: true,
