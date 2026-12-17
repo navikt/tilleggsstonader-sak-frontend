@@ -55,8 +55,6 @@ const Bildetaljer: React.FC<{ grunnlag: BeregningsgrunnlagPrivatBilROAH }> = ({ 
         { navn: 'Parkering', beløp: ekstrakostnader?.parkering },
         { navn: 'Piggdekk', beløp: ekstrakostnader?.piggdekkavgift },
     ].filter(({ beløp }) => (beløp ?? 0) > 0);
-    const sum = kostnader.reduce((total, { beløp }) => total + (beløp ?? 0), 0);
-    const kjøreutgift = Number((sats * totalReiseavstand).toFixed(2));
 
     return (
         <table
@@ -83,7 +81,11 @@ const Bildetaljer: React.FC<{ grunnlag: BeregningsgrunnlagPrivatBilROAH }> = ({ 
                 />
                 <Bildetaljrad
                     navn="Kjøreutgift"
-                    verdi={sats == null || totalReiseavstand == null ? '-' : kroner(kjøreutgift)}
+                    verdi={
+                        sats == null || totalReiseavstand == null
+                            ? '-'
+                            : kroner(grunnlag.kjøreutgift)
+                    }
                     medSkillelinje
                 />
                 <tr aria-hidden="true">
@@ -94,7 +96,7 @@ const Bildetaljer: React.FC<{ grunnlag: BeregningsgrunnlagPrivatBilROAH }> = ({ 
                 ))}
                 <Bildetaljrad
                     navn="Sum ekstrakostnader"
-                    verdi={kostnader.length ? kroner(sum) : '-'}
+                    verdi={kostnader.length ? kroner(grunnlag.ekstrakostnader.totalsum) : '-'}
                     medSkillelinje
                 />
             </tbody>
