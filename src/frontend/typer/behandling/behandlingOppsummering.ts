@@ -5,9 +5,9 @@ import { VilkårPeriodeResultat } from '../../Sider/Behandling/Inngangsvilkår/t
 import { TypeVilkårFakta as TypeVilkårFaktaBoutgifter } from '../../Sider/Behandling/Stønadsvilkår/Boutgifter/typer/typeVilkårFaktaBoutgifter';
 import { TypeVilkårFakta as TypeVilkårFaktaDagligReise } from '../../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
 import { TypeVilkårFaktaFlytting } from '../../Sider/Behandling/Stønadsvilkår/Flytting/typer/faktaFlytting';
-import { TypeVilkårFakta as TypeVilkårFaktaReiseOppstartAvslutningHjemreise } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/regelstrukturReiseOppstartAvslutningHjemreise';
-import { TypeReiseformål } from '../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
 import { TypeVilkårFakta as TypeVilkårFaktaReiseTilSamling } from '../../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
+import { TypeVilkårFakta as TypeVilkårFaktaROAH } from '../../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
+import { TypeReiseformål } from '../../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
 import { StønadsvilkårType, Vilkårsresultat } from '../../Sider/Behandling/vilkår';
 import { TypeVedtak, ÅrsakAvslag, ÅrsakOpphør } from '../vedtak/vedtak';
 import { Vedtaksperiode } from '../vedtak/vedtakperiode';
@@ -17,7 +17,7 @@ export type TypeVilkårFakta =
     | TypeVilkårFaktaDagligReise
     | TypeVilkårFaktaReiseTilSamling
     | TypeVilkårFaktaFlytting
-    | TypeVilkårFaktaReiseOppstartAvslutningHjemreise;
+    | TypeVilkårFaktaROAH;
 
 export interface BehandlingOppsummering {
     aktiviteter: OppsummertVilkårperiode<AktivitetType>[];

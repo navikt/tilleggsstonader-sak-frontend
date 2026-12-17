@@ -68,7 +68,7 @@ export interface BehandlingFaktaFlytting extends BehandlingFaktaInterface {
     erRegistrertSomArbeidssøker?: JaNei;
 }
 
-export interface BehandlingFaktaReiseOppstartAvslutningHjemreise extends BehandlingFaktaInterface {
+export interface BehandlingFaktaROAH extends BehandlingFaktaInterface {
     '@type':
         | Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO
         | Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR;
@@ -93,5 +93,5 @@ export type BehandlingFakta =
     | BehandlingFaktaDagligReise
     | BehandlingFaktaReiseTilSamling
     | BehandlingFaktaFlytting
-    | BehandlingFaktaReiseOppstartAvslutningHjemreise
+    | BehandlingFaktaROAH
     | BehandlingFaktaReiseArbeid;

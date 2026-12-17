@@ -10,8 +10,8 @@ import { InnvilgelseDagligReise } from '../../../typer/vedtak/vedtakDagligReise'
 import { InnvilgelseFlytting } from '../../../typer/vedtak/vedtakFlytting';
 import { InnvilgelseLæremidler } from '../../../typer/vedtak/vedtakLæremidler';
 import { InnvilgelsePassAvBarn } from '../../../typer/vedtak/vedtakPassAvBarn';
-import { InnvilgelseReiseOppstartAvslutningHjemreise } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
 import { InnvilgelseReiseTilSamling } from '../../../typer/vedtak/vedtakReiseTilSamling';
+import { InnvilgelseROAH } from '../../../typer/vedtak/vedtakROAH';
 
 const TOMME_VERDIER: Brevverdier = { variabelStore: {} };
 
@@ -23,7 +23,7 @@ function behandleInnvilgelse(
         | InnvilgelseBoutgifter
         | InnvilgelseDagligReise
         | InnvilgelseReiseTilSamling
-        | InnvilgelseReiseOppstartAvslutningHjemreise
+        | InnvilgelseROAH
         | InnvilgelseFlytting
 ) {
     switch (behandling.stønadstype) {
@@ -97,7 +97,7 @@ function behandleInnvilgelse(
         }
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: {
-            const innvilgelse = vedtak as InnvilgelseReiseOppstartAvslutningHjemreise;
+            const innvilgelse = vedtak as InnvilgelseROAH;
             return mapVedtaksDatoerForPreutfyllingIBrevfanen(
                 innvilgelse.gjelderFraOgMed,
                 innvilgelse.gjelderTilOgMed

@@ -61,11 +61,11 @@ const useKanSaksbehandle = (stønadstype: Stønadstype) => {
     );
     const kanSaksbehandleFlyttingTso = useFlag(Toggle.KAN_SAKSBEHANDLE_FLYTTING_TSO);
     const kanSaksbehandleFlyttingTsr = useFlag(Toggle.KAN_SAKSBEHANDLE_FLYTTING_TSR);
-    const kanBehandleReiseArbeid = useFlag(Toggle.KAN_BEHANDLE_REISE_ARBEID);
-    const kanSaksbehandleReiseOppstartAvslutningHjemreiseTso = useFlag(
+    const kanSaksbehandleROAHTso = useFlag(
         Toggle.KAN_SAKSBEHANDLE_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO
     );
-    const kanSaksbehandleReiseOppstartAvslutningHjemreiseTsr = useFlag(
+    const kanBehandleReiseArbeid = useFlag(Toggle.KAN_BEHANDLE_REISE_ARBEID);
+    const kanSaksbehandleROAHTsr = useFlag(
         Toggle.KAN_SAKSBEHANDLE_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR
     );
     switch (stønadstype) {
@@ -90,9 +90,9 @@ const useKanSaksbehandle = (stønadstype: Stønadstype) => {
         case Stønadstype.REISE_ARBEID:
             return kanBehandleReiseArbeid;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
-            return kanSaksbehandleReiseOppstartAvslutningHjemreiseTso;
+            return kanSaksbehandleROAHTso;
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
-            return kanSaksbehandleReiseOppstartAvslutningHjemreiseTsr;
+            return kanSaksbehandleROAHTsr;
         default:
             return false;
     }
