@@ -3,7 +3,7 @@ import React, { useRef, useState } from 'react';
 import { PencilIcon } from '@navikt/aksel-icons';
 import { ErrorMessage, Popover } from '@navikt/ds-react';
 
-import styles from './RedigerParaplyvilkårKnapp.css';
+import styles from './RedigerParaplyvilkårKnapp.module.css';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 
 interface Props {
