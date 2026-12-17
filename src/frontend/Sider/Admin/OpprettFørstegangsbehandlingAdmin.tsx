@@ -90,7 +90,8 @@ function OpprettFørstegangsbehandlingAdmin() {
             (type !== Stønadstype.FLYTTING_TSO || kanSaksbehandleFlyttingTso) &&
             (type !== Stønadstype.FLYTTING_TSR || kanSaksbehandleFlyttingTsr) &&
             type !== Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO &&
-            type !== Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR
+            type !== Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR &&
+            type !== Stønadstype.REISE_ARBEID
     );
     const [stønadstype, settStønadstype] = useState<Stønadstype>();
 

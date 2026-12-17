@@ -85,6 +85,9 @@ export function DetaljerteVedtaksperioderBehandling({
                 vedtaksperioder={vedtaksperioder as DetaljertVedtaksperiodeFlytting[]}
             />
         ),
+        [Stønadstype.REISE_ARBEID]: () => (
+            <div>Detaljerte vedtaksperioder er ikke tilgjengelige for denne stønadstypen.</div>
+        ),
         // TODO: Implementer VedtaksperioderOversiktReiseOppstartAvslutningHjemreise
         [Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO]: () => (
             <div>Detaljerte vedtaksperioder er ikke implementert for denne stønadstypen ennå.</div>

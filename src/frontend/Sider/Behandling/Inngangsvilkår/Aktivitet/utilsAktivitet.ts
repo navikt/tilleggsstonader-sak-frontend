@@ -49,6 +49,7 @@ export const finnRelevanteAktivitetTyperForStønad = (stønadstype: Stønadstype
 
         case Stønadstype.FLYTTING_TSO:
         case Stønadstype.FLYTTING_TSR:
+        case Stønadstype.REISE_ARBEID:
             return [];
     }
 };

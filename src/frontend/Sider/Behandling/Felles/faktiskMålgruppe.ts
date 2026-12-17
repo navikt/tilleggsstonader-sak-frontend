@@ -84,6 +84,14 @@ const faktiskeMålgrupper: Record<Stønadstype, Record<FaktiskMålgruppe, boolea
         UNGDOMSPROGRAMMET: false,
         AKTIVITETSPENGER: false,
     },
+    [Stønadstype.REISE_ARBEID]: {
+        NEDSATT_ARBEIDSEVNE: false,
+        ENSLIG_FORSØRGER: false,
+        GJENLEVENDE: false,
+        ARBEIDSSØKER: true,
+        UNGDOMSPROGRAMMET: false,
+        AKTIVITETSPENGER: false,
+    },
     // TODO: avklar faktiske målgrupper for REISE_OPPSTART_AVSLUTNING_HJEMREISE
     [Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO]: {
         NEDSATT_ARBEIDSEVNE: true,
