@@ -108,6 +108,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
             harNødvendigeUtgifter: svar,
             ...(svar === 'NEI'
                 ? {
+                      aktivitetId: undefined,
                       vurderingBilligsteOblat: '',
                       typeOblat: undefined,
                       beløp: undefined,
@@ -118,6 +119,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         nullstillFeilmeldingerFor([
             'harNødvendigeUtgifter',
             'begrunnelseNødvendigeUtgifter',
+            'aktivitet',
             'vurderingBilligsteOblat',
             'typeOblat',
             'beløp',
@@ -171,12 +173,6 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                 feil={feilmeldinger.tom}
                             />
                         </FeilmeldingMaksBredde>
-                        <Aktivitetsvalg
-                            aktiviteter={oppfylteAktiviteter}
-                            aktivitetId={valgtAktivitet?.globalId}
-                            velgAktivitet={(id) => oppdaterVilkår('aktivitetId', id || undefined)}
-                            feil={feilmeldinger.aktivitet}
-                        />
                     </HStack>
 
                     <Skillelinje />
@@ -231,32 +227,32 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                 </Box>
 
                                 <Box maxWidth="240px">
-                                    <VStack gap="space-16">
-                                        <Select
-                                            label="Type oblat"
-                                            size="small"
-                                            value={skjemaVilkår.typeOblat || ''}
-                                            error={feilmeldinger.typeOblat}
-                                            onChange={(event) => {
-                                                const typeOblat = event.target.value;
-                                                oppdaterVilkår(
-                                                    'typeOblat',
-                                                    typeOblat === ''
-                                                        ? undefined
-                                                        : (typeOblat as OblatType)
-                                                );
-                                            }}
-                                        >
-                                            <option value="">Velg type oblat</option>
-                                            {Object.entries(oblatTypeTilTekst).map(
-                                                ([type, tekst]) => (
-                                                    <option key={type} value={type}>
-                                                        {tekst}
-                                                    </option>
-                                                )
-                                            )}
-                                        </Select>
+                                    <Select
+                                        label="Type oblat"
+                                        size="small"
+                                        value={skjemaVilkår.typeOblat || ''}
+                                        error={feilmeldinger.typeOblat}
+                                        onChange={(event) => {
+                                            const typeOblat = event.target.value;
+                                            oppdaterVilkår(
+                                                'typeOblat',
+                                                typeOblat === ''
+                                                    ? undefined
+                                                    : (typeOblat as OblatType)
+                                            );
+                                        }}
+                                    >
+                                        <option value="">Velg type oblat</option>
+                                        {Object.entries(oblatTypeTilTekst).map(([type, tekst]) => (
+                                            <option key={type} value={type}>
+                                                {tekst}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                </Box>
 
+                                <HStack gap="space-16" align="start">
+                                    <Box width="240px">
                                         <TextField
                                             autoComplete="off"
                                             label="Beløp bruker skal få utbetalt per måned"
@@ -275,8 +271,16 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                                 )
                                             }
                                         />
-                                    </VStack>
-                                </Box>
+                                    </Box>
+                                    <Aktivitetsvalg
+                                        aktiviteter={oppfylteAktiviteter}
+                                        aktivitetId={valgtAktivitet?.globalId}
+                                        velgAktivitet={(id) =>
+                                            oppdaterVilkår('aktivitetId', id || undefined)
+                                        }
+                                        feil={feilmeldinger.aktivitet}
+                                    />
+                                </HStack>
                             </VStack>
                         </>
                     )}
@@ -300,9 +304,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                 slettVilkår={slettVilkår}
                                 metadataLabel="Type oblat"
                                 metadata={
-                                    vilkår.fakta.typeOblat
-                                        ? oblatTypeTilTekst[vilkår.fakta.typeOblat]
-                                        : '-'
+                                    vilkår.fakta ? oblatTypeTilTekst[vilkår.fakta.typeOblat] : '-'
                                 }
                             />
                         )}

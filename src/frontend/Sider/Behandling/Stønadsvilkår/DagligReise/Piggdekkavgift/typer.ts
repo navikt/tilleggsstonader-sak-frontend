@@ -9,9 +9,8 @@ export type OblatType = 'SESONGOBLAT' | 'MÅNEDSOBLAT' | 'DAGSOBLAT';
 export interface PiggdekkavgiftFakta {
     aktivitetId: string;
     vurderingBilligsteOblat: string;
-    typeOblat?: OblatType;
-    beløp?: number;
-    begrunnelse?: string;
+    typeOblat: OblatType;
+    beløp: number;
 }
 
 export enum RegelIdDagligReisePiggdekk {
@@ -31,14 +30,14 @@ export type SvarVilkårDagligReisePiggdekk = Record<
 export interface VilkårDagligReisePiggdekk extends VilkårBase {
     fom: string;
     tom: string;
-    fakta: PiggdekkavgiftFakta & { aktivitetType?: string | null };
+    fakta: (PiggdekkavgiftFakta & { aktivitetType?: string | null }) | null;
 }
 
 export interface LagreNyttVilkårDagligReisePiggdekk {
     fom: string;
     tom: string;
     svar: SvarVilkårDagligReisePiggdekk;
-    fakta: PiggdekkavgiftFakta;
+    fakta: PiggdekkavgiftFakta | null;
 }
 
 export interface SlettVilkårDagligReisePiggdekkRequest {
@@ -87,6 +86,18 @@ export function tomtPiggdekkavgiftVilkår(): PiggdekkavgiftVilkårSkjema {
     };
 }
 
+export function finnBegrunnelseNødvendigeUtgifter(
+    vilkår: VilkårDagligReisePiggdekk
+): string | undefined {
+    return vilkår.delvilkårsett
+        .flatMap((delvilkår) => delvilkår.vurderinger)
+        .find(
+            (vurdering) =>
+                vurdering.regelId ===
+                RegelIdDagligReisePiggdekk.HAR_NØDVENDIGE_UTGIFTER_TIL_PIGGDEKKAVGIFT
+        )?.begrunnelse;
+}
+
 export function mapTilSkjemaVilkår(
     vilkår: VilkårDagligReisePiggdekk | undefined
 ): PiggdekkavgiftVilkårSkjema {
@@ -100,11 +111,11 @@ export function mapTilSkjemaVilkår(
             tom: vilkår.tom,
         },
         harNødvendigeUtgifter: vilkår.resultat === Vilkårsresultat.OPPFYLT ? 'JA' : 'NEI',
-        aktivitetId: vilkår.fakta.aktivitetId,
-        begrunnelseNødvendigeUtgifter: vilkår.fakta.begrunnelse || '',
-        vurderingBilligsteOblat: vilkår.fakta.vurderingBilligsteOblat,
-        typeOblat: vilkår.fakta.typeOblat,
-        beløp: vilkår.fakta.beløp,
+        aktivitetId: vilkår.fakta?.aktivitetId,
+        begrunnelseNødvendigeUtgifter: finnBegrunnelseNødvendigeUtgifter(vilkår) || '',
+        vurderingBilligsteOblat: vilkår.fakta?.vurderingBilligsteOblat ?? '',
+        typeOblat: vilkår.fakta?.typeOblat,
+        beløp: vilkår.fakta?.beløp,
     };
 }
 
@@ -125,24 +136,11 @@ export function mapSkjemaTilLagrePayload(
     vilkår: PiggdekkavgiftVilkårSkjema,
     regelId: RegelIdDagligReisePiggdekk
 ): LagreNyttVilkårDagligReisePiggdekk {
-    if (!vilkår.aktivitetId) {
-        throw new Error('Mangler aktivitet for piggdekk');
-    }
-
     if (!vilkår.harNødvendigeUtgifter) {
         throw new Error('Mangler svar på nødvendige utgifter for piggdekk');
     }
-    const svar = vilkår.harNødvendigeUtgifter === 'JA' ? 'JA' : 'NEI';
+    const svar = vilkår.harNødvendigeUtgifter;
     const begrunnelse = vilkår.begrunnelseNødvendigeUtgifter.trim() || undefined;
-    const erOppfylt = svar === 'JA';
-
-    if (erOppfylt && !vilkår.typeOblat) {
-        throw new Error('Mangler type oblat for piggdekk');
-    }
-
-    if (erOppfylt && vilkår.beløp === undefined) {
-        throw new Error('Mangler beløp for piggdekk');
-    }
 
     return {
         fom: vilkår.periode.fom,
@@ -153,12 +151,24 @@ export function mapSkjemaTilLagrePayload(
                 begrunnelse,
             },
         },
-        fakta: {
-            aktivitetId: vilkår.aktivitetId,
-            vurderingBilligsteOblat: erOppfylt ? vilkår.vurderingBilligsteOblat : '',
-            typeOblat: erOppfylt ? vilkår.typeOblat : undefined,
-            beløp: erOppfylt ? vilkår.beløp : undefined,
-            begrunnelse,
-        },
+        fakta: svar === 'JA' ? mapFakta(vilkår) : null,
+    };
+}
+
+function mapFakta(vilkår: PiggdekkavgiftVilkårSkjema): PiggdekkavgiftFakta {
+    if (!vilkår.aktivitetId) {
+        throw new Error('Mangler aktivitet for piggdekk');
+    }
+    if (!vilkår.typeOblat) {
+        throw new Error('Mangler type oblat for piggdekk');
+    }
+    if (vilkår.beløp === undefined) {
+        throw new Error('Mangler beløp for piggdekk');
+    }
+    return {
+        aktivitetId: vilkår.aktivitetId,
+        vurderingBilligsteOblat: vilkår.vurderingBilligsteOblat,
+        typeOblat: vilkår.typeOblat,
+        beløp: vilkår.beløp,
     };
 }

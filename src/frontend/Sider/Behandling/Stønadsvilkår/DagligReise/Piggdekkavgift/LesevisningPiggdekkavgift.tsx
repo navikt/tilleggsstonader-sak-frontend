@@ -4,7 +4,11 @@ import { PencilIcon } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Label, Tag, VStack } from '@navikt/ds-react';
 
 import styles from './Piggdekkavgift.module.css';
-import { oblatTypeTilTekst, VilkårDagligReisePiggdekk } from './typer';
+import {
+    finnBegrunnelseNødvendigeUtgifter,
+    oblatTypeTilTekst,
+    VilkårDagligReisePiggdekk,
+} from './typer';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatusKort/ResultatOgStatusKort';
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
@@ -30,7 +34,8 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
     feilmeldingRedigering,
     nullstillFeilmeldingRedigering,
 }) => {
-    const aktivitetType = vilkår.fakta.aktivitetType;
+    const { fakta } = vilkår;
+    const aktivitetType = fakta?.aktivitetType;
     return (
         <ResultatOgStatusKort
             periode={vilkår}
@@ -65,25 +70,25 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                     <VStack gap="space-2">
                         <BodyShort size="small">Aktivitet</BodyShort>
                         <Label size="small">
-                            {aktivitetType
-                                ? (AktivitetTypeTilTekst[aktivitetType as AktivitetType] ??
-                                  aktivitetType)
-                                : 'Aktiviteten er ikke tilgjengelig'}
+                            {!fakta
+                                ? '-'
+                                : aktivitetType
+                                  ? (AktivitetTypeTilTekst[aktivitetType as AktivitetType] ??
+                                    aktivitetType)
+                                  : 'Aktiviteten er ikke tilgjengelig'}
                         </Label>
                     </VStack>
                     <VStack gap="space-2">
                         <BodyShort size="small">Type</BodyShort>
                         <Label size="small">
-                            {vilkår.resultat === 'OPPFYLT' && vilkår.fakta.typeOblat
-                                ? oblatTypeTilTekst[vilkår.fakta.typeOblat]
-                                : '-'}
+                            {fakta ? oblatTypeTilTekst[fakta.typeOblat] : '-'}
                         </Label>
                     </VStack>
                     <VStack gap="space-2">
                         <BodyShort size="small">Beløp som dekkes</BodyShort>
                         <Label size="small">
-                            {vilkår.resultat === 'OPPFYLT' && vilkår.fakta.beløp
-                                ? `${formaterTallMedTusenSkilleEllerStrek(vilkår.fakta.beløp)} kr`
+                            {fakta
+                                ? `${formaterTallMedTusenSkilleEllerStrek(fakta.beløp)} kr`
                                 : '-'}
                         </Label>
                     </VStack>
@@ -99,7 +104,7 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                     <div>
                         <BodyShort size="small">Begrunnelse</BodyShort>
                         <BodyShort size="small" className={styles.bevarLinjeskift}>
-                            {vilkår.fakta.begrunnelse || '-'}
+                            {finnBegrunnelseNødvendigeUtgifter(vilkår) || '-'}
                         </BodyShort>
                     </div>
                 </div>
@@ -109,7 +114,7 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                         Vurdering av oblatalternativer
                     </Label>
                     <BodyShort size="small" className={styles.bevarLinjeskift}>
-                        {vilkår.fakta.vurderingBilligsteOblat || '-'}
+                        {fakta?.vurderingBilligsteOblat || '-'}
                     </BodyShort>
                 </div>
             </VStack>

@@ -27,10 +27,6 @@ export function validerPiggdekkavgift(
         feil.tom = periodefeil.tom;
     }
 
-    if (!harGyldigAktivitet) {
-        feil.aktivitet = 'Du må velge en aktivitet';
-    }
-
     if (!vilkår.harNødvendigeUtgifter) {
         feil.harNødvendigeUtgifter = 'Du må velge om bruker har nødvendige utgifter';
     }
@@ -41,6 +37,10 @@ export function validerPiggdekkavgift(
 
     if (vilkår.harNødvendigeUtgifter !== 'JA') {
         return feil;
+    }
+
+    if (!harGyldigAktivitet) {
+        feil.aktivitet = 'Du må velge en aktivitet';
     }
 
     if (!vilkår.vurderingBilligsteOblat.trim()) {
