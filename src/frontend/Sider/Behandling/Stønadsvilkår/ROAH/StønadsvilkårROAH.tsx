@@ -4,6 +4,7 @@ import { BriefcaseIcon } from '@navikt/aksel-icons';
 import { BodyShort, Box, Heading, VStack } from '@navikt/ds-react';
 
 import { ParaplyvilkårListe } from './Paraplyvilkår/ParaplyvilkårListe';
+import { RegelstrukturROAH } from './typer/regelstrukturROAH';
 import { useApp } from '../../../../context/AppContext';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import { useSteg } from '../../../../context/StegContext';
@@ -12,7 +13,7 @@ import {
     VilkårROAHProvider,
 } from '../../../../context/VilkårROAHContext/VilkårROAHContext';
 import { useHentVilkårROAH } from '../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturROAH } from '../../../../hooks/useRegler';
+import { useRegelstruktur } from '../../../../hooks/useRegler';
 import { useVilkårperioder } from '../../../../hooks/useVilkårperioder';
 import DataViewer from '../../../../komponenter/DataViewer';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
@@ -27,7 +28,7 @@ import { VilkårPeriodeResultat } from '../../Inngangsvilkår/typer/vilkårperio
 
 export const StønadsvilkårROAH: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstrukturROAH();
+    const { regelStruktur } = useRegelstruktur<RegelstrukturROAH>('ROAH');
     const { eksisterendeVilkår } = useHentVilkårROAH();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 

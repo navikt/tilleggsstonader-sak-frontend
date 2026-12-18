@@ -1,32 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
-import { Regelstruktur } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
-import { RegelstrukturFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/regelstrukturFlytting';
-import { RegelstrukturReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
-import { RegelstrukturROAH } from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
 import { Stønadstype } from '../typer/behandling/behandlingTema';
 import { ReglerResponse } from '../typer/regel';
 import { Ressurs, byggTomRessurs } from '../typer/ressurs';
-
-export const useRegelstrukturFlytting = (
-    stønadstype: Stønadstype
-): {
-    regelStruktur: Ressurs<RegelstrukturFlytting>;
-} => {
-    const { request } = useApp();
-    const [regelStruktur, settRegelstruktur] =
-        useState<Ressurs<RegelstrukturFlytting>>(byggTomRessurs());
-
-    useEffect(() => {
-        request<RegelstrukturFlytting, null>(
-            `/api/sak/vilkar/flytting/regler?stonadstype=${stønadstype}`,
-            'GET'
-        ).then(settRegelstruktur);
-    }, [request, stønadstype]);
-
-    return { regelStruktur };
-};
 
 interface Response {
     hentRegler: () => void;
@@ -46,72 +23,32 @@ export const useRegler = (): Response => {
     };
 };
 
-export const useRegelstruktur = (): {
-    regelStruktur: Ressurs<Regelstruktur>;
-} => {
-    const { request } = useApp();
+type VilkårMedRegelstruktur = 'DAGLIG_REISE' | 'REISE_TIL_SAMLING' | 'ROAH' | 'FLYTTING';
 
-    const [regelStruktur, settRegelstruktur] = useState<Ressurs<Regelstruktur>>(byggTomRessurs());
-
-    const hentRegelstruktur = useCallback(() => {
-        request<Regelstruktur, null>('/api/sak/vilkar/daglig-reise/regler', 'GET').then(
-            settRegelstruktur
-        );
-    }, [request]);
-
-    useEffect(() => {
-        hentRegelstruktur();
-    }, [hentRegelstruktur]);
-
-    return {
-        regelStruktur,
-    };
+const regelstrukturUrl: Record<VilkårMedRegelstruktur, (stønadstype?: Stønadstype) => string> = {
+    DAGLIG_REISE: () => '/api/sak/vilkar/daglig-reise/regler',
+    REISE_TIL_SAMLING: () => '/api/sak/vilkar/reise-til-samling/regler',
+    ROAH: () => '/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/regler',
+    FLYTTING: (stønadstype) => {
+        if (!stønadstype) {
+            throw new Error('Stønadstype må være satt for å hente regelstruktur for flytting');
+        }
+        return `/api/sak/vilkar/flytting/regler?stonadstype=${stønadstype}`;
+    },
 };
 
-export const useRegelstrukturReiseTilSamling = (): {
-    regelStruktur: Ressurs<RegelstrukturReiseTilSamling>;
-} => {
+export const useRegelstruktur = <T>(
+    vilkår: VilkårMedRegelstruktur,
+    stønadstype?: Stønadstype
+): { regelStruktur: Ressurs<T> } => {
     const { request } = useApp();
+    const [regelStruktur, settRegelstruktur] = useState<Ressurs<T>>(byggTomRessurs());
 
-    const [regelStruktur, settRegelstruktur] =
-        useState<Ressurs<RegelstrukturReiseTilSamling>>(byggTomRessurs());
-
-    const hentRegelstruktur = useCallback(() => {
-        request<RegelstrukturReiseTilSamling, null>(
-            '/api/sak/vilkar/reise-til-samling/regler',
-            'GET'
-        ).then(settRegelstruktur);
-    }, [request]);
+    const url = regelstrukturUrl[vilkår](stønadstype);
 
     useEffect(() => {
-        hentRegelstruktur();
-    }, [hentRegelstruktur]);
+        request<T, null>(url, 'GET').then(settRegelstruktur);
+    }, [request, url]);
 
-    return {
-        regelStruktur,
-    };
-};
-
-export const useRegelstrukturROAH = (): {
-    regelStruktur: Ressurs<RegelstrukturROAH>;
-} => {
-    const { request } = useApp();
-
-    const [regelStruktur, settRegelstruktur] =
-        useState<Ressurs<RegelstrukturROAH>>(byggTomRessurs());
-
-    const hentRegelstruktur = useCallback(() => {
-        request<RegelstrukturROAH, null>(
-            '/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/regler',
-            'GET'
-        ).then(settRegelstruktur);
-    }, [request]);
-
-    useEffect(() => {
-        hentRegelstruktur();
-    }, [hentRegelstruktur]);
-
-    return {
-        regelStruktur,
-    };
+    return { regelStruktur };
 };
