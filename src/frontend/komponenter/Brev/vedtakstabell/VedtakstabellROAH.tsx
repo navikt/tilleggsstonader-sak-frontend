@@ -84,7 +84,7 @@ const Bildetaljer: React.FC<{ grunnlag: BeregningsgrunnlagPrivatBilROAH }> = ({ 
                     verdi={
                         sats == null || totalReiseavstand == null
                             ? '-'
-                            : kroner(grunnlag.kjøreutgift)
+                            : kroner(Number(grunnlag.kjøreutgift.toFixed(2)))
                     }
                     medSkillelinje
                 />
