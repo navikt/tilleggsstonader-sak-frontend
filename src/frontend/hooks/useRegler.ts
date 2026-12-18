@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
+import { RegelstrukturDagligReisePiggdekk } from '../Sider/Behandling/Stønadsvilkår/DagligReise/Piggdekkavgift/typer';
 import { Regelstruktur } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
 import { RegelstrukturFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/regelstrukturFlytting';
 import { RegelstrukturReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
@@ -57,6 +58,30 @@ export const useRegelstruktur = (): {
         request<Regelstruktur, null>('/api/sak/vilkar/daglig-reise/regler', 'GET').then(
             settRegelstruktur
         );
+    }, [request]);
+
+    useEffect(() => {
+        hentRegelstruktur();
+    }, [hentRegelstruktur]);
+
+    return {
+        regelStruktur,
+    };
+};
+
+export const useRegelstrukturDagligReisePiggdekk = (): {
+    regelStruktur: Ressurs<RegelstrukturDagligReisePiggdekk>;
+} => {
+    const { request } = useApp();
+
+    const [regelStruktur, settRegelstruktur] =
+        useState<Ressurs<RegelstrukturDagligReisePiggdekk>>(byggTomRessurs());
+
+    const hentRegelstruktur = useCallback(() => {
+        request<RegelstrukturDagligReisePiggdekk, null>(
+            '/api/sak/vilkar/daglig-reise/piggdekk/regler',
+            'GET'
+        ).then(settRegelstruktur);
     }, [request]);
 
     useEffect(() => {
