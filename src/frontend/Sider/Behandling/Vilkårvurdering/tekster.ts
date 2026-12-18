@@ -1,7 +1,19 @@
 import { RegelId, SvarId } from '../../../typer/regel';
 import { StønadsvilkårType } from '../vilkår';
 
+const svarteksterReiseArbeid = {
+    JA_MANGLENDE_ORIENTERING_OM_REISESTØNAD:
+        'Ja, bruker har ikke fått tilstrekkelig orientering fra Nav om muligheten til å få stønad til reisen',
+    JA_FORMIDLET_FRA_UTLANDET_TIL_ARBEID_I_NORGE:
+        'Ja, bruker er formidlet av Nav fra et annet land til arbeid i Norge og skal tiltre på et nytt arbeidssted',
+    INNKALLING_TIL_NAV_FOR_OPPFØLGING: 'Innkalling til Nav for oppfølging for å komme i arbeid',
+    JOBBINTERVJU_ANNET_STED_ENN_BOSTEDET: 'Jobbintervju et annet sted enn bostedet',
+    TILTREDELSE_PÅ_NYTT_ARBEIDSSTED: 'Tiltredelse på nytt arbeidssted',
+    ANNET_REISEFORMÅL: 'Annet',
+};
+
 export const svarIdTilTekst: Record<SvarId, string> = {
+    ...svarteksterReiseArbeid,
     // Felles
     JA: 'Ja',
     NEI: 'Nei',
@@ -35,6 +47,7 @@ export const svarIdTilTekst: Record<SvarId, string> = {
 };
 
 export const svarIdTilTekstKorversjon: Record<string, string> = {
+    ...svarteksterReiseArbeid,
     // Felles
     JA: 'Ja',
     NEI: 'Nei',
@@ -67,7 +80,23 @@ export const svarIdTilTekstKorversjon: Record<string, string> = {
         'Tiltak/utdanningssted har dokumentert at søker er borte fra hjemmet utover vanlig arbeidstid',
 };
 
+const spørsmålReiseArbeid = {
+    SØKER_FØR_REISEN: 'Er søknaden fremmet før reisen finner sted?',
+    FORELIGGER_DET_UNNTAK_FOR_REISEN:
+        'Foreligger det unntak fra kravet om at søknaden må ha blitt fremmet før reisen fant sted?',
+    FORMÅL_MED_REISE_ARBEID: 'Hvorfor må bruker reise?',
+    FORMÅL_MED_REISE_VED_FORMIDLING_FRA_UTLANDET: 'Hvorfor må bruker reise?',
+    REISEAVSTAND_MINST_50_KM_HVER_VEI: 'Er reiseavstanden 50 kilometer eller mer hver vei?',
+};
+
 export const regelIdTilSpørsmål: Record<RegelId, string> = {
+    ...spørsmålReiseArbeid,
+
+    ROAH_KAN_REISE_MED_OFFENTLIG_TRANSPORT:
+        'Har bruker mulighet til å reise med offentlig transport?',
+    ROAH_HAR_DOKUMENTERTE_UTGIFTER_TIL_REISEN: 'Har bruker dokumenterte utgifter til reisen?',
+    ROAH_KAN_BENYTTE_PRIVAT_BIL: 'Kan bruker benytte seg av privat bil?',
+    ROAH_BENYTTET_TAXI: 'Benyttet bruker taxi?',
     // PASS_BARN
     ANNEN_FORELDER_MOTTAR_STØTTE: 'Mottar den andre forelderen støtte til pass av barnet?',
     UTGIFTER_DOKUMENTERT: 'Har bruker dokumenterte utgifter til pass?',
@@ -122,6 +151,7 @@ export const regelIdTilSpørsmål: Record<RegelId, string> = {
 };
 
 export const regelIdTilSpørsmålKortversjon: Record<RegelId, string> = {
+    ...spørsmålReiseArbeid,
     // PASS_BARN
     ANNEN_FORELDER_MOTTAR_STØTTE: 'Mottar annen forelder støtte?',
     UTGIFTER_DOKUMENTERT: 'Dokumentert utgifter?',
@@ -213,6 +243,7 @@ export const vilkårTypeTilUtgiftTekst: Record<StønadsvilkårType, string> = {
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: '',
     FLYTTING_TSO: '',
     FLYTTING_TSR: '',
+    REISE_ARBEID: '',
 };
 
 export const vilkårTypeTilUtgiftHjelpeTekst: Record<StønadsvilkårType, string | undefined> = {
@@ -227,6 +258,7 @@ export const vilkårTypeTilUtgiftHjelpeTekst: Record<StønadsvilkårType, string
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: undefined,
     FLYTTING_TSO: undefined,
     FLYTTING_TSR: undefined,
+    REISE_ARBEID: undefined,
 };
 
 export const vilkårTypeTilTekst: Record<StønadsvilkårType, string> = {
@@ -239,4 +271,5 @@ export const vilkårTypeTilTekst: Record<StønadsvilkårType, string> = {
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: 'Oppstart, avslutning og hjemreiser',
     FLYTTING_TSO: 'Flytting',
     FLYTTING_TSR: 'Flytting',
+    REISE_ARBEID: 'Reise til arbeid',
 };

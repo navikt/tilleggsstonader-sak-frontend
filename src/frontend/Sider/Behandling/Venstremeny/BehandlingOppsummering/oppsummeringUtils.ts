@@ -66,10 +66,10 @@ export const finnGjelderForOppsummertVilkår = (
         case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
         case Stønadstype.FLYTTING_TSO:
         case Stønadstype.FLYTTING_TSR:
+        case Stønadstype.REISE_ARBEID:
             return finnTekstForTypeVilkårFakta(vilkår.typeFakta);
 
         case Stønadstype.LÆREMIDLER:
-        case Stønadstype.REISE_ARBEID:
             return '';
     }
 };
