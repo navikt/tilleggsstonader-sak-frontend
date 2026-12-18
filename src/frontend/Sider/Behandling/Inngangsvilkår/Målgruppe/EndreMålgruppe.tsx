@@ -123,7 +123,8 @@ const EndreMålgruppe: React.FC<{
             form,
             målgruppe,
             lagredeMålgrupper,
-            behandling.stønadstype
+            behandling.stønadstype,
+            registerYtelsePeriode
         );
         settVilkårsperiodeFeil(vilkårsperiodeFeil);
 
