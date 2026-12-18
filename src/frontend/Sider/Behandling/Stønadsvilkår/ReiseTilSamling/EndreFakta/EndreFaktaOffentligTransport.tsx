@@ -1,19 +1,16 @@
 import React from 'react';
 
-import { Select, VStack, HStack } from '@navikt/ds-react';
+import { VStack, HStack } from '@navikt/ds-react';
 
 import { SpesifikasjonAvUtgift } from './SpesifikasjonAvUtgift';
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import TextField from '../../../../../komponenter/Skjema/TextField';
 import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
 import { NødvendigUtgift } from '../../../../../typer/nødvendigUtgift';
-import { formaterIsoPeriode } from '../../../../../utils/dato';
 import { harTallverdi, tilHeltall } from '../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../utils/utils';
-import {
-    Aktivitet,
-    AktivitetTypeTilTekst,
-} from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
+import { Aktivitet } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
+import { Aktivitetsvalg } from '../../Felles/Aktivitetsvalg';
 import { NødvendigUtgiftFelt } from '../../Felles/EndreFakta/NødvendigUtgiftFelt';
 import { tomtOffentligTransport } from '../EndreVilkår/utils';
 import { FeilmeldingerFaktaOffentligTransport } from '../EndreVilkår/validering';
@@ -92,25 +89,12 @@ export const EndreFaktaOffentligTransport: React.FC<{
             </FeilmeldingMaksBredde>
             <HStack gap="space-16" align="start">
                 {gjelderTsr && (
-                    <FeilmeldingMaksBredde $maxWidth={300}>
-                        <Select
-                            label={'Aktivitet'}
-                            size="small"
-                            error={feilmeldinger?.aktivitet}
-                            value={fakta.aktivitet?.aktivitetId || ''}
-                            onChange={(e) => {
-                                oppdaterAktivitet(e.target.value);
-                            }}
-                        >
-                            <option value="">Velg aktivitet</option>
-                            {oppfylteAktiviteter.map((aktivitet) => (
-                                <option key={aktivitet.globalId} value={aktivitet.globalId}>
-                                    {AktivitetTypeTilTekst[aktivitet.type]} (
-                                    {formaterIsoPeriode(aktivitet.fom, aktivitet.tom)})
-                                </option>
-                            ))}
-                        </Select>
-                    </FeilmeldingMaksBredde>
+                    <Aktivitetsvalg
+                        aktiviteter={oppfylteAktiviteter}
+                        aktivitetId={fakta.aktivitet?.aktivitetId}
+                        velgAktivitet={oppdaterAktivitet}
+                        feil={feilmeldinger?.aktivitet}
+                    />
                 )}
                 <FeilmeldingMaksBredde $maxWidth={220}>
                     <TextField
