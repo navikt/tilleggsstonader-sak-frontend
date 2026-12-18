@@ -16,10 +16,6 @@ export const OppsummeringVilkår: React.FC<{
 }> = ({ vilkår, stønadstype }) => {
     const { behandlingFakta } = useBehandling();
 
-    if (stønadstype === Stønadstype.REISE_ARBEID) {
-        return null;
-    }
-
     if (!vilkår.length && stønadstype !== Stønadstype.LÆREMIDLER) {
         return (
             <VStack gap="space-8">

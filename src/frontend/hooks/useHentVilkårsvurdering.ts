@@ -5,6 +5,7 @@ import { useBehandling } from '../context/BehandlingContext';
 import { paraplyvilkårFraAktiviteter } from '../context/VilkårROAHContext/utils';
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
+import { Reise } from '../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/vilkårReiseArbeid';
 import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
 import {
     AktivitetMedVilkårMidlertidigBosted,
@@ -35,6 +36,27 @@ export const useHentVilkårFlytting = (): {
 
     return { eksisterendeVilkår };
 };
+
+export function useHentVilkårReiseArbeid(): { eksisterendeVilkår: Ressurs<Reise[]> } {
+    const { request } = useApp();
+    const { behandling } = useBehandling();
+    const [eksisterendeVilkår, settEksisterendeVilkår] =
+        useState<Ressurs<Reise[]>>(byggHenterRessurs());
+
+    useEffect(() => {
+        let aktiv = true;
+        request<Reise[], null>(`/api/sak/vilkar/reise-arbeid/${behandling.id}`, 'GET').then(
+            (respons) => {
+                if (aktiv) settEksisterendeVilkår(respons);
+            }
+        );
+        return () => {
+            aktiv = false;
+        };
+    }, [request, behandling.id]);
+
+    return { eksisterendeVilkår };
+}
 
 export const useHentVilkårsvurdering = (): {
     hentVilkårsvurdering: (behandlingsId: string) => void;

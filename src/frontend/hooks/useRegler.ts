@@ -3,11 +3,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { Regelstruktur } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
 import { RegelstrukturFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/regelstrukturFlytting';
+import { Regler } from '../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/regelstrukturReiseArbeid';
 import { RegelstrukturReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
 import { RegelstrukturROAH } from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
 import { Stønadstype } from '../typer/behandling/behandlingTema';
 import { ReglerResponse } from '../typer/regel';
-import { Ressurs, byggTomRessurs } from '../typer/ressurs';
+import { Ressurs, byggHenterRessurs, byggTomRessurs } from '../typer/ressurs';
 
 export const useRegelstrukturFlytting = (
     stønadstype: Stønadstype
@@ -27,6 +28,23 @@ export const useRegelstrukturFlytting = (
 
     return { regelStruktur };
 };
+
+export function useRegelstrukturReiseArbeid(): { regelStruktur: Ressurs<Regler> } {
+    const { request } = useApp();
+    const [regelStruktur, settRegelstruktur] = useState<Ressurs<Regler>>(byggHenterRessurs());
+
+    useEffect(() => {
+        let aktiv = true;
+        request<Regler, null>('/api/sak/vilkar/reise-arbeid/regler', 'GET').then((respons) => {
+            if (aktiv) settRegelstruktur(respons);
+        });
+        return () => {
+            aktiv = false;
+        };
+    }, [request]);
+
+    return { regelStruktur };
+}
 
 interface Response {
     hentRegler: () => void;

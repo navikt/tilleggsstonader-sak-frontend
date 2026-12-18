@@ -9,6 +9,7 @@ import {
     HouseHeartIcon,
     PersonRectangleIcon,
 } from '@navikt/aksel-icons';
+import { BodyShort } from '@navikt/ds-react';
 
 import { Brev } from './Brev/Brev';
 import { UtenBrev } from './Fanemeny/UtenBrev';
@@ -19,6 +20,7 @@ import { RegistrerKjørelisteFane } from './Kjøreliste/RegistrerKjørelisteManu
 import { Simulering } from './Simulering/Simulering';
 import { StønadsvilkårDagligReise } from './Stønadsvilkår/DagligReise/StønadsvilkårDagligReise';
 import { StønadsvilkårFlytting } from './Stønadsvilkår/Flytting/StønadsvilkårFlytting';
+import { StønadsvilkårReiseArbeid } from './Stønadsvilkår/ReiseArbeid/StønadsvilkårReiseArbeid';
 import { StønadsvilkårReiseTilSamling } from './Stønadsvilkår/ReiseTilSamling/StønadsvilkårReiseTilSamling';
 import { StønadsvilkårROAH } from './Stønadsvilkår/ROAH/StønadsvilkårROAH';
 import Stønadsvilkår from './Stønadsvilkår/Stønadsvilkår';
@@ -66,11 +68,12 @@ export enum StønadsvilkårFaneNavn {
     DAGLIG_REISE = 'Daglige reiser',
     REISE_TIL_SAMLING = 'Samling',
     FLYTTING = 'Flytting',
+    REISE_ARBEID = 'Reiser',
     OPPSTART_AVSLUTNING_HJEMREISE = 'Oppstart, avslutning og hjemreiser',
 }
 
 export const faneNavnStønadsvilkår: Record<
-    Exclude<Stønadstype, Stønadstype.LÆREMIDLER | Stønadstype.REISE_ARBEID>,
+    Exclude<Stønadstype, Stønadstype.LÆREMIDLER>,
     StønadsvilkårFaneNavn
 > = {
     BARNETILSYN: StønadsvilkårFaneNavn.PASS_BARN,
@@ -81,6 +84,7 @@ export const faneNavnStønadsvilkår: Record<
     REISE_TIL_SAMLING_TSR: StønadsvilkårFaneNavn.REISE_TIL_SAMLING,
     FLYTTING_TSO: StønadsvilkårFaneNavn.FLYTTING,
     FLYTTING_TSR: StønadsvilkårFaneNavn.FLYTTING,
+    REISE_ARBEID: StønadsvilkårFaneNavn.REISE_ARBEID,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO: StønadsvilkårFaneNavn.OPPSTART_AVSLUTNING_HJEMREISE,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR: StønadsvilkårFaneNavn.OPPSTART_AVSLUTNING_HJEMREISE,
 };
@@ -242,6 +246,8 @@ const sendTilBeslutterUtenBrev = (behandling: Behandling): FanerMedRouter[] => {
 
 export const vedtakForBehandling = (behandling: Behandling): React.ReactNode => {
     switch (behandling.stønadstype) {
+        case Stønadstype.REISE_ARBEID:
+            return <BodyShort>Beregning for reise til arbeid er ikke tilgjengelig ennå.</BodyShort>;
         case Stønadstype.BARNETILSYN:
             return <VedtakOgBeregningPassAvBarn />;
         case Stønadstype.LÆREMIDLER:
@@ -267,7 +273,14 @@ export const vedtakForBehandling = (behandling: Behandling): React.ReactNode => 
 const stønadsvilkårFane = (behandling: Behandling): FanerMedRouter[] => {
     switch (behandling.stønadstype) {
         case Stønadstype.REISE_ARBEID:
-            return [];
+            return [
+                {
+                    navn: faneNavnStønadsvilkår[behandling.stønadstype],
+                    path: FanePath.STØNADSVILKÅR,
+                    komponent: () => <StønadsvilkårReiseArbeid />,
+                    ikon: <BriefcaseIcon />,
+                },
+            ];
         case Stønadstype.BARNETILSYN:
             return [
                 {

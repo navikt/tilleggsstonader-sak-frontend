@@ -5,6 +5,7 @@ import { VilkårPeriodeResultat } from '../../Sider/Behandling/Inngangsvilkår/t
 import { TypeVilkårFakta as TypeVilkårFaktaBoutgifter } from '../../Sider/Behandling/Stønadsvilkår/Boutgifter/typer/typeVilkårFaktaBoutgifter';
 import { TypeVilkårFakta as TypeVilkårFaktaDagligReise } from '../../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
 import { TypeVilkårFaktaFlytting } from '../../Sider/Behandling/Stønadsvilkår/Flytting/typer/faktaFlytting';
+import { TypeVilkårFaktaReiseArbeid } from '../../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/faktaReiseArbeid';
 import { TypeVilkårFakta as TypeVilkårFaktaReiseTilSamling } from '../../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
 import { TypeVilkårFakta as TypeVilkårFaktaROAH } from '../../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
 import { TypeReiseformål } from '../../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
@@ -17,6 +18,7 @@ export type TypeVilkårFakta =
     | TypeVilkårFaktaDagligReise
     | TypeVilkårFaktaReiseTilSamling
     | TypeVilkårFaktaFlytting
+    | TypeVilkårFaktaReiseArbeid
     | TypeVilkårFaktaROAH;
 
 export interface BehandlingOppsummering {

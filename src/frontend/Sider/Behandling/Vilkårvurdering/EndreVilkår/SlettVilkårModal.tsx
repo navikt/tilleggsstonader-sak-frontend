@@ -22,7 +22,16 @@ const SlettVilkårModal: React.FC<{
     slettVilkår: (slettetBegrunnelse: string | undefined) => Promise<SlettVilkårResultat>;
     metadataLabel: string;
     metadata: string | number;
-}> = ({ vilkår, avsluttRedigering, kanSlettesPermanent, slettVilkår, metadataLabel, metadata }) => {
+    disabled?: boolean;
+}> = ({
+    vilkår,
+    avsluttRedigering,
+    kanSlettesPermanent,
+    slettVilkår,
+    metadataLabel,
+    metadata,
+    disabled,
+}) => {
     const [visModal, settVisModal] = useState(false);
     const [feil, settFeil] = useState('');
     const [feilFraBackend, settFeilFraBackend] = useState('');
@@ -43,7 +52,7 @@ const SlettVilkårModal: React.FC<{
     };
 
     const slettVilkårsperiode = () => {
-        if (laster) return;
+        if (laster || disabled) return;
 
         if (!kanSlettesPermanent && !slettBegrunnelse) {
             settFeil('Begrunnelse for sletting er påkrevd');
@@ -78,6 +87,7 @@ const SlettVilkårModal: React.FC<{
                 variant={'tertiary'}
                 icon={<TrashIcon />}
                 iconPosition={'right'}
+                disabled={disabled}
                 onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -107,6 +117,7 @@ const SlettVilkårModal: React.FC<{
                 aksjonsknapper={{
                     hovedKnapp: {
                         onClick: slettVilkårsperiode,
+                        disabled,
                         tekst: kanSlettesPermanent ? 'Slett' : 'Slett og lagre begrunnelse',
                     },
                     lukkKnapp: {
