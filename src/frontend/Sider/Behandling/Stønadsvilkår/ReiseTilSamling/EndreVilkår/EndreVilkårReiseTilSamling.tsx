@@ -29,12 +29,11 @@ import DateInputMedLeservisning from '../../../../../komponenter/Skjema/DateInpu
 import { FeilmeldingMaksBredde } from '../../../../../komponenter/Visningskomponenter/FeilmeldingFastBredde';
 import { Stønadstype } from '../../../../../typer/behandling/behandlingTema';
 import { RessursFeilet, RessursStatus, RessursSuksess } from '../../../../../typer/ressurs';
-import { perioderOverlapper } from '../../../../../utils/dato';
 import { Periode } from '../../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
-import { VilkårPeriodeResultat } from '../../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
+import { finnOppfylteAktiviteter } from '../../Felles/Aktivitetsvalg';
 import { EndreFaktaReiseTilSamling } from '../EndreFakta/EndreFaktaReiseTilSamling';
 import { EndreVurderinger } from '../EndreVilkårsVurderinger/EndreVurderinger';
 import { FaktaReiseTilSamling } from '../typer/faktaReiseTilSamling';
@@ -74,11 +73,7 @@ export const EndreVilkårReiseTilSamling: React.FC<Props> = ({
         initierPeriode(vilkår, periodeFraVilkårSomKopieres)
     );
 
-    const oppfylteAktiviteter = aktiviteter
-        .filter((aktivitet) => aktivitet.resultat === VilkårPeriodeResultat.OPPFYLT)
-        .filter(
-            (aktivitet) => !periode.fom || !periode.tom || perioderOverlapper(aktivitet, periode)
-        );
+    const oppfylteAktiviteter = finnOppfylteAktiviteter(aktiviteter, periode);
 
     const [adresse, settAdresse] = useState<string>(
         initierAdresse(vilkår, adresseFraVilkårSomKopieres)

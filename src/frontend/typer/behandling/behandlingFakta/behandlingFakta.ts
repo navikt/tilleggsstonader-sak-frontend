@@ -68,7 +68,7 @@ export interface BehandlingFaktaFlytting extends BehandlingFaktaInterface {
     erRegistrertSomArbeidssøker?: JaNei;
 }
 
-export interface BehandlingFaktaReiseOppstartAvslutningHjemreise extends BehandlingFaktaInterface {
+export interface BehandlingFaktaROAH extends BehandlingFaktaInterface {
     '@type':
         | Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO
         | Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR;
@@ -78,6 +78,14 @@ export interface BehandlingFaktaReiseOppstartAvslutningHjemreise extends Behandl
     reiser: FaktaROAHReise[];
 }
 
+export interface BehandlingFaktaReiseArbeid {
+    '@type': Stønadstype.REISE_ARBEID;
+    søknadMottattTidspunkt?: string;
+    hovedytelse?: FaktaHovedytelse;
+    dokumentasjon?: FaktaDokumentasjon;
+    arena: FaktaArena | null;
+}
+
 export type BehandlingFakta =
     | BehandlingFaktaPassAvBarn
     | BehandlingFaktaLæremidler
@@ -85,4 +93,5 @@ export type BehandlingFakta =
     | BehandlingFaktaDagligReise
     | BehandlingFaktaReiseTilSamling
     | BehandlingFaktaFlytting
-    | BehandlingFaktaReiseOppstartAvslutningHjemreise;
+    | BehandlingFaktaROAH
+    | BehandlingFaktaReiseArbeid;

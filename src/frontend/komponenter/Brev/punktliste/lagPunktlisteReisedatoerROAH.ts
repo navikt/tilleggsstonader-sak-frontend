@@ -1,5 +1,5 @@
-import { typeReiseformålTilTekst } from '../../../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
-import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakReiseOppstartAvslutningHjemreise';
+import { typeReiseformålTilTekst } from '../../../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
+import { BeregningsresultatROAH } from '../../../typer/vedtak/vedtakROAH';
 import { formaterTilTekstligDato } from '../../../utils/dato';
 
 export function lagPunktlisteReisedatoerROAH(

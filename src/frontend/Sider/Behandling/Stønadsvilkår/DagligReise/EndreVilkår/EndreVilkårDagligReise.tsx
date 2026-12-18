@@ -29,7 +29,7 @@ import { Periode } from '../../../../../utils/periode';
 import { BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/BekreftEndringPåPeriodeSomPåvirkerTidligereVedtakModal';
 import { useHarEndretDatoerFørTidligereVedtak } from '../../../Felles/BekreftEndretDatoetFørTidligereVedtak/useHarEndretDatoerFørTidligereVedtak';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
-import { finnOppfylteAktiviteter } from '../Aktivitetsvalg';
+import { finnOppfylteAktiviteter } from '../../Felles/Aktivitetsvalg';
 import { FaktaDagligReise } from '../typer/faktaDagligReise';
 import { TypeVilkårFakta } from '../typer/regelstrukturDagligReise';
 import { SvarVilkårDagligReise, VilkårDagligReise } from '../typer/vilkårDagligReise';

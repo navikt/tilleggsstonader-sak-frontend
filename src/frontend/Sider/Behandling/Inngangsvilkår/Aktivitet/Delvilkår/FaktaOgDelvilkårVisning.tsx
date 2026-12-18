@@ -9,8 +9,8 @@ import {
     erAktivitetDagligReiseTsr,
     erAktivitetLæremidler,
     erAktivitetPassAvBarn,
-    erAktivitetReiseOppstartAvslutningHjemreiseTso,
-    erAktivitetReiseOppstartAvslutningHjemreiseTsr,
+    erAktivitetROAHTso,
+    erAktivitetROAHTsr,
     erAktivitetReiseTilSamlingTso,
     erAktivitetReiseTilSamlingTsr,
 } from '../../typer/vilkårperiode/aktivitet';
@@ -22,8 +22,8 @@ import {
     studienivåTilTekst,
 } from '../../typer/vilkårperiode/aktivitetLæremidler';
 import { AktivitetPassAvBarn } from '../../typer/vilkårperiode/aktivitetPassAvBarn';
-import { AktivitetReiseOppstartAvslutningHjemreiseTso } from '../../typer/vilkårperiode/aktivitetReiseOppstartAvslutningHjemreise';
 import { AktivitetReiseTilSamlingTso } from '../../typer/vilkårperiode/aktivitetReiseTilSamlingTso';
+import { AktivitetROAHTso } from '../../typer/vilkårperiode/aktivitetROAH';
 import {
     harRettTilUtstyrsstipendSvarTilTekst,
     harUtgifterSvarTilTekst,
@@ -54,10 +54,10 @@ export const FaktaOgDelvilkårVisning: React.FC<{
     if (erAktivitetReiseTilSamlingTsr(aktivitet)) {
         return null;
     }
-    if (erAktivitetReiseOppstartAvslutningHjemreiseTso(aktivitet)) {
-        return <FaktaOgDelvilkårReiseOppstartAvslutningHjemreiseTso aktivitet={aktivitet} />;
+    if (erAktivitetROAHTso(aktivitet)) {
+        return <FaktaOgDelvilkårROAHTso aktivitet={aktivitet} />;
     }
-    if (erAktivitetReiseOppstartAvslutningHjemreiseTsr(aktivitet)) {
+    if (erAktivitetROAHTsr(aktivitet)) {
         return null;
     }
     return null;
@@ -148,8 +148,8 @@ const FaktaOgDelvilkårReiseTilSamlingTso: React.FC<{
     return <>{svarLønnet && <Detail>{lønnetSvarTilTekst[svarLønnet]}</Detail>}</>;
 };
 
-const FaktaOgDelvilkårReiseOppstartAvslutningHjemreiseTso: React.FC<{
-    aktivitet: AktivitetReiseOppstartAvslutningHjemreiseTso;
+const FaktaOgDelvilkårROAHTso: React.FC<{
+    aktivitet: AktivitetROAHTso;
 }> = ({ aktivitet }) => {
     const svarLønnet = aktivitet.faktaOgVurderinger.lønnet?.svar;
 

@@ -6,7 +6,7 @@ import styles from './BehandlingOppsummering.module.css';
 import { VilkårOppsummeringRad } from './OppsummeringRad';
 import { finnTekstForTypeVilkårFakta } from './oppsummeringUtils';
 import { OppsummertVilkår } from '../../../../typer/behandling/behandlingOppsummering';
-import { typeReiseformålTilTekst } from '../../Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/vilkårReiseOppstartAvslutningHjemreise';
+import { typeReiseformålTilTekst } from '../../Stønadsvilkår/ROAH/typer/vilkårROAH';
 
 export const OppsummeringROAH: React.FC<{ vilkår: OppsummertVilkår[] }> = ({ vilkår }) => {
     return (

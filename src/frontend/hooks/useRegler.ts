@@ -4,8 +4,8 @@ import { useApp } from '../context/AppContext';
 import { RegelstrukturDagligReisePiggdekk } from '../Sider/Behandling/Stønadsvilkår/DagligReise/Piggdekkavgift/typer';
 import { Regelstruktur } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
 import { RegelstrukturFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/regelstrukturFlytting';
-import { RegelstrukturROAH } from '../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import { RegelstrukturReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
+import { RegelstrukturROAH } from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
 import { Stønadstype } from '../typer/behandling/behandlingTema';
 import { ReglerResponse } from '../typer/regel';
 import { Ressurs, byggTomRessurs } from '../typer/ressurs';
@@ -117,7 +117,7 @@ export const useRegelstrukturReiseTilSamling = (): {
     };
 };
 
-export const useRegelstrukturReiseOppstartAvslutningHjemreise = (): {
+export const useRegelstrukturROAH = (): {
     regelStruktur: Ressurs<RegelstrukturROAH>;
 } => {
     const { request } = useApp();

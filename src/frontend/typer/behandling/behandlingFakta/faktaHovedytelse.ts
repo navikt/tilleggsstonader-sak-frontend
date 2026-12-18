@@ -24,6 +24,7 @@ enum Hovedytelse {
     KVALIFISERINGSSTØNAD = 'KVALIFISERINGSSTØNAD',
     INGEN_PENGESTØTTE = 'INGEN_PENGESTØTTE',
     INGEN_PASSENDE_ALTERNATIVER = 'INGEN_PASSENDE_ALTERNATIVER',
+    AKTIVITETSPENGER = 'AKTIVITETSPENGER',
 }
 
 export interface FaktaArbeidOgOpphold {
@@ -71,6 +72,7 @@ export const hovedytelseTilTekst: Record<Hovedytelse, string> = {
     KVALIFISERINGSSTØNAD: 'Kvalifiseringsstønad',
     INGEN_PENGESTØTTE: 'Mottar ingen pengestøtte, men har nedsatt arbeidsevne',
     INGEN_PASSENDE_ALTERNATIVER: 'Ingen av alternativene passer for meg',
+    AKTIVITETSPENGER: 'Aktivitets­penger',
 };
 
 export const typePengestøtteTilTekst: Record<TypePengestøtte, string> = {

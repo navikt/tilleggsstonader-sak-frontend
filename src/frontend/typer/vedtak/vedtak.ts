@@ -3,8 +3,8 @@ import { VedtakDagligReise } from './vedtakDagligReise';
 import { VedtakFlytting } from './vedtakFlytting';
 import { VedtakLæremidler } from './vedtakLæremidler';
 import { VedtakPassAvBarn } from './vedtakPassAvBarn';
-import { VedtakReiseOppstartAvslutningHjemreise } from './vedtakReiseOppstartAvslutningHjemreise';
 import { VedtakReiseTilSamling } from './vedtakReiseTilSamling';
+import { VedtakROAH } from './vedtakROAH';
 import { Stønadstype } from '../behandling/behandlingTema';
 
 export type VedtakResponse =
@@ -13,7 +13,7 @@ export type VedtakResponse =
     | VedtakBoutgifter
     | VedtakDagligReise
     | VedtakReiseTilSamling
-    | VedtakReiseOppstartAvslutningHjemreise
+    | VedtakROAH
     | VedtakFlytting;
 
 export enum TypeVedtak {
@@ -189,6 +189,20 @@ const årsaker: Record<Stønadstype, Record<ÅrsakAvslag, boolean>> = {
         ANNET: true,
     },
     [Stønadstype.FLYTTING_TSR]: {
+        INGEN_AKTIVITET: false,
+        IKKE_I_MÅLGRUPPE: true,
+        INGEN_OVERLAPP_AKTIVITET_MÅLGRUPPE: false,
+        MANGELFULL_DOKUMENTASJON: true,
+        HAR_IKKE_UTGIFTER: false,
+        RETT_TIL_UTSTYRSSTIPEND: false,
+        HAR_IKKE_MERUTGIFTER: false,
+        RETT_TIL_BOSTØTTE: false,
+        REISEAVSTAND_UNDER_6_KM: false,
+        REISEAVSTAND_UNDER_30_KM: false,
+        LØNN_I_TILTAK: false,
+        ANNET: true,
+    },
+    [Stønadstype.REISE_ARBEID]: {
         INGEN_AKTIVITET: false,
         IKKE_I_MÅLGRUPPE: true,
         INGEN_OVERLAPP_AKTIVITET_MÅLGRUPPE: false,

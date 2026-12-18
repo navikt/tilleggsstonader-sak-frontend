@@ -123,7 +123,8 @@ const EndreMålgruppe: React.FC<{
             form,
             målgruppe,
             lagredeMålgrupper,
-            behandling.stønadstype
+            behandling.stønadstype,
+            registerYtelsePeriode
         );
         settVilkårsperiodeFeil(vilkårsperiodeFeil);
 
@@ -196,6 +197,7 @@ const EndreMålgruppe: React.FC<{
             Stønadstype.REISE_TIL_SAMLING_TSR,
             Stønadstype.FLYTTING_TSO,
             Stønadstype.FLYTTING_TSR,
+            Stønadstype.REISE_ARBEID,
             Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO,
             Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR,
         ].includes(stønadstype)

@@ -1,6 +1,6 @@
 import { RegelIdDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/regelstrukturDagligReise';
-import { RegelIdROAH } from '../Sider/Behandling/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/typer/regelstrukturReiseOppstartAvslutningHjemreise';
 import { RegelIdReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/regelstrukturReiseTilSamling';
+import { RegelIdROAH } from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/regelstrukturROAH';
 import { Vilkårtype } from '../Sider/Behandling/vilkår';
 
 /*

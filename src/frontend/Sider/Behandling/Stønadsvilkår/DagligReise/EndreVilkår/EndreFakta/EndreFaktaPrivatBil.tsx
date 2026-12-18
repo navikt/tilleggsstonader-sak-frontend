@@ -11,7 +11,7 @@ import { BegrunnelseRegel } from '../../../../../../typer/regel';
 import { harTallverdi, tilHeltall, tilTallverdi } from '../../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../../utils/utils';
 import { Aktivitet } from '../../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
-import { Aktivitetsvalg } from '../../Aktivitetsvalg';
+import { Aktivitetsvalg } from '../../../Felles/Aktivitetsvalg';
 import {
     FaktaDagligReise,
     FaktaDelperiodePrivatBil,

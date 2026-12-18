@@ -16,28 +16,46 @@ import {
 
 import { VilkårPeriodeResultat } from '../../../Sider/Behandling/Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
 import { Vilkårsresultat } from '../../../Sider/Behandling/vilkår';
+import { formaterEnumVerdi } from '../../../utils/tekstformatering';
 
 export const FargetVilkårsresultatIkon: FC<{
     vilkårsresultat: Vilkårsresultat | VilkårPeriodeResultat;
 }> = ({ vilkårsresultat }) => {
+    const resultatTekst = formaterEnumVerdi(vilkårsresultat);
+
     switch (vilkårsresultat) {
         case 'OPPFYLT':
         case 'AUTOMATISK_OPPFYLT':
-            return <CheckmarkCircleFillIcon color={BgSuccessStrong} fontSize="1.5rem" />;
+            return (
+                <CheckmarkCircleFillIcon
+                    title={resultatTekst}
+                    color={BgSuccessStrong}
+                    fontSize="1.5rem"
+                />
+            );
 
         case 'IKKE_OPPFYLT':
-            return <XMarkOctagonFillIcon color={BgDangerStrong} fontSize="1.5rem" />;
+            return (
+                <XMarkOctagonFillIcon
+                    title={resultatTekst}
+                    color={BgDangerStrong}
+                    fontSize="1.5rem"
+                />
+            );
         case 'IKKE_VURDERT':
         case 'IKKE_TATT_STILLING_TIL':
             return (
                 <ExclamationmarkTriangleFillIcon
+                    title={resultatTekst}
                     color={BgWarningModeratePressed}
                     fontSize="1.5rem"
                 />
             );
 
         case 'SLETTET':
-            return <TrashIcon color={BgNeutralStrongPressed} fontSize="1.5rem" />;
+            return (
+                <TrashIcon title={resultatTekst} color={BgNeutralStrongPressed} fontSize="1.5rem" />
+            );
 
         default:
             return null;
