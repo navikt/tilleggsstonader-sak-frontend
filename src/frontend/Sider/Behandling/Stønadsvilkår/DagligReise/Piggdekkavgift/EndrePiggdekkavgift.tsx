@@ -196,7 +196,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                         <Textarea
                             autoComplete="off"
                             label="Begrunnelse (obligatorisk)"
-                            description="Behov må være dokumentert.Aktivitet må føre til kjøring i områder som krever piggdekkavgift."
+                            description="Behov må være dokumentert. Aktivitet må føre til kjøring i områder som krever piggdekkavgift."
                             value={skjemaVilkår.begrunnelseNødvendigeUtgifter}
                             onChange={(event) =>
                                 oppdaterVilkår('begrunnelseNødvendigeUtgifter', event.target.value)
@@ -283,7 +283,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
 
                     <HStack justify="space-between">
                         <HStack gap="space-16">
-                            <SmallButton disabled={laster}>Lagre</SmallButton>
+                            <SmallButton>Lagre</SmallButton>
                             <SmallButton
                                 variant="secondary"
                                 type="button"

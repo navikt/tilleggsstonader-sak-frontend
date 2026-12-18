@@ -1,8 +1,6 @@
 import { PiggdekkavgiftVilkårSkjema } from './typer';
 import { validerPeriode } from '../../../../../utils/periode';
 
-const MAKS_PIGGDEKKAVGIFT = 1400;
-
 export interface FeilmeldingerPiggdekkavgift {
     fom?: string;
     tom?: string;
@@ -65,10 +63,6 @@ export function validerPiggdekkavgift(
 
     if (vilkår.beløp <= 0) {
         feil.beløp = 'Beløpet må være større enn 0';
-    }
-
-    if (vilkår.beløp > MAKS_PIGGDEKKAVGIFT) {
-        feil.beløp = `Beløpet kan ikke være høyere enn ${MAKS_PIGGDEKKAVGIFT} kr`;
     }
 
     return feil;

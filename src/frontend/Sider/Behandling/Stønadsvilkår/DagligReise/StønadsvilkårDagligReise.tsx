@@ -129,7 +129,6 @@ export const StønadsvilkårDagligReise = () => {
                         aktiviteter={vilkårperioderResponse.vilkårperioder.aktiviteter}
                     >
                         <StønadsvilkårInnhold />
-                        <PiggdekkPanelForPrivatBil />
                     </VilkårDagligReiseProvider>
                 )}
             </DataViewer>
@@ -192,67 +191,65 @@ const StønadsvilkårInnhold = () => {
         avsluttRedigering();
     };
 
+    const skalVisePiggdekkpanel = vilkårsett.some(
+        (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
+    );
+
     const perioderMedForMangeReisedager = finnPerioderMedForMangeReisedager(
         vilkårsett,
         aktiviteter
     );
 
     return (
-        <VilkårPanel tittel={'Daglige reiser'} ikon={<BriefcaseIcon />}>
-            {vilkårsett.map((vilkår) => (
-                <React.Fragment key={vilkår.id}>
-                    <VisEllerEndreVilkårDagligReise
-                        vilkår={vilkår}
-                        redigerer={redigererVilkårId === vilkår.id}
-                        redigererAnnetVilkår={
-                            redigererVilkårId !== undefined && redigererVilkårId !== vilkår.id
-                        }
-                        startRedigering={() => startRedigering(vilkår.id)}
-                        avsluttRedigering={avsluttRedigering}
-                        startKopiering={startKopiering}
-                    />
-                    {vilkårSomKopieres && vilkårSomKopieres.id === vilkår.id && (
-                        <KopierVilkårDagligReise
-                            kopierFra={vilkårSomKopieres}
-                            avsluttKopiering={avsluttKopiering}
-                            tomFraVilkårSomKopieres={originalTomForKopiering}
+        <>
+            <VilkårPanel tittel={'Daglige reiser'} ikon={<BriefcaseIcon />}>
+                {vilkårsett.map((vilkår) => (
+                    <React.Fragment key={vilkår.id}>
+                        <VisEllerEndreVilkårDagligReise
+                            vilkår={vilkår}
+                            redigerer={redigererVilkårId === vilkår.id}
+                            redigererAnnetVilkår={
+                                redigererVilkårId !== undefined && redigererVilkårId !== vilkår.id
+                            }
+                            startRedigering={() => startRedigering(vilkår.id)}
+                            avsluttRedigering={avsluttRedigering}
+                            startKopiering={startKopiering}
                         />
-                    )}
-                </React.Fragment>
-            ))}
+                        {vilkårSomKopieres && vilkårSomKopieres.id === vilkår.id && (
+                            <KopierVilkårDagligReise
+                                kopierFra={vilkårSomKopieres}
+                                avsluttKopiering={avsluttKopiering}
+                                tomFraVilkårSomKopieres={originalTomForKopiering}
+                            />
+                        )}
+                    </React.Fragment>
+                ))}
 
-            {perioderMedForMangeReisedager.length > 0 && (
-                <Alert variant="warning" size="small">
-                    <VStack gap="space-4">
-                        <BodyShort size="small">
-                            Antall reisedager er høyere enn antall aktivitetsdager i følgende
-                            periode(r):
-                        </BodyShort>
-
-                        {perioderMedForMangeReisedager.map((periode) => (
-                            <BodyShort size="small" key={`${periode.fom}-${periode.tom}`}>
-                                {formaterIsoPeriode(periode.fom, periode.tom)}:{' '}
-                                {periode.antallReisedager} reisedager.{' '}
-                                {`${AktivitetTypeTilTekst[periode.relevantAktivitet.type]} med periode ${formaterIsoPeriode(periode.relevantAktivitet.fom, periode.relevantAktivitet.tom)} har kun ${periode.relevantAktivitet.faktaOgVurderinger.aktivitetsdager ?? 0} aktivitetsdager`}
+                {perioderMedForMangeReisedager.length > 0 && (
+                    <Alert variant="warning" size="small">
+                        <VStack gap="space-4">
+                            <BodyShort size="small">
+                                Antall reisedager er høyere enn antall aktivitetsdager i følgende
+                                periode(r):
                             </BodyShort>
-                        ))}
-                    </VStack>
-                </Alert>
-            )}
-            <NyttVilkårDagligReise
-                leggerTilNyttVilkår={redigererVilkårId === 'nytt'}
-                startRedigering={() => startRedigering('nytt')}
-                avsluttRedigering={avsluttRedigering}
-            />
-        </VilkårPanel>
-    );
-};
 
-const PiggdekkPanelForPrivatBil = () => {
-    const { vilkårsett } = useVilkårDagligReise();
-    const skalVisePiggdekkpanel = vilkårsett.some(
-        (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
+                            {perioderMedForMangeReisedager.map((periode) => (
+                                <BodyShort size="small" key={`${periode.fom}-${periode.tom}`}>
+                                    {formaterIsoPeriode(periode.fom, periode.tom)}:{' '}
+                                    {periode.antallReisedager} reisedager.{' '}
+                                    {`${AktivitetTypeTilTekst[periode.relevantAktivitet.type]} med periode ${formaterIsoPeriode(periode.relevantAktivitet.fom, periode.relevantAktivitet.tom)} har kun ${periode.relevantAktivitet.faktaOgVurderinger.aktivitetsdager ?? 0} aktivitetsdager`}
+                                </BodyShort>
+                            ))}
+                        </VStack>
+                    </Alert>
+                )}
+                <NyttVilkårDagligReise
+                    leggerTilNyttVilkår={redigererVilkårId === 'nytt'}
+                    startRedigering={() => startRedigering('nytt')}
+                    avsluttRedigering={avsluttRedigering}
+                />
+            </VilkårPanel>
+            {skalVisePiggdekkpanel && <PiggdekkPanel />}
+        </>
     );
-
-    return skalVisePiggdekkpanel ? <PiggdekkPanel /> : null;
 };

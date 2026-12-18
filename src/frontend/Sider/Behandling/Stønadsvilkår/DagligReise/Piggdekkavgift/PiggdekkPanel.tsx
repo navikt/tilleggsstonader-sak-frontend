@@ -59,9 +59,6 @@ const PiggdekkPanelInnhold: FC = () => {
 
     const startRedigering = (vilkårId: string | 'nytt') => {
         if (redigererVilkårId !== undefined) {
-            settFeilmeldingRedigering(
-                'Ferdigstill redigering av annet vilkår før du starter ny redigering'
-            );
             return false;
         }
 
@@ -100,7 +97,11 @@ const PiggdekkPanelInnhold: FC = () => {
                     <SmallButton
                         variant="secondary"
                         onClick={() => {
-                            startRedigering('nytt');
+                            if (!startRedigering('nytt')) {
+                                settFeilmeldingRedigering(
+                                    'Ferdigstill redigering av annet vilkår før du starter ny redigering'
+                                );
+                            }
                         }}
                         icon={<PlusCircleIcon />}
                     >
