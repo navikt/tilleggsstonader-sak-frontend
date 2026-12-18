@@ -6,7 +6,7 @@ import {
 } from '../typer/faktaDagligReise';
 import {
     RegelIdDagligReise,
-    Regelstruktur,
+    RegelstrukturDagligReise,
     SvarAlternativ,
     TypeVilkårFakta,
 } from '../typer/regelstrukturDagligReise';
@@ -37,7 +37,7 @@ export const initierSvar = (
  */
 export const initierAktiveDelvilkår = (
     svar: SvarVilkårDagligReise,
-    regelstruktur: Regelstruktur
+    regelstruktur: RegelstrukturDagligReise
 ): Map<RegelIdDagligReise, boolean> => {
     const harEksisterendeSvar = Object.values(svar).find((svar) => svar !== undefined);
 

@@ -5,6 +5,7 @@ import { VStack } from '@navikt/ds-react';
 
 import { KopierVilkårReiseTilSamling } from './EndreVilkår/KopierVilkårReiseTilSamling';
 import { NyttVilkårReiseTilSamling } from './EndreVilkår/NyttVilkårReiseTilSamling';
+import { RegelstrukturReiseTilSamling } from './typer/regelstrukturReiseTilSamling';
 import { VilkårReiseTilSamling } from './typer/vilkårReiseTilSamling';
 import { VisEllerEndreVilkårReiseTilSamling } from './VisEllerEndreVilkårReiseTilSamling';
 import { useApp } from '../../../../context/AppContext';
@@ -14,7 +15,7 @@ import {
     VilkårReiseTilSamlingProvider,
 } from '../../../../context/VilkårReiseTilSamlingContext/VilkårReiseTilSamlingContext';
 import { useHentVilkårReiseTilSamling } from '../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturReiseTilSamling } from '../../../../hooks/useRegler';
+import { useRegelstruktur } from '../../../../hooks/useRegler';
 import { useVilkårperioder } from '../../../../hooks/useVilkårperioder';
 import DataViewer from '../../../../komponenter/DataViewer';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
@@ -23,7 +24,7 @@ import { Steg } from '../../../../typer/behandling/steg';
 
 export const StønadsvilkårReiseTilSamling: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstrukturReiseTilSamling();
+    const { regelStruktur } = useRegelstruktur<RegelstrukturReiseTilSamling>('REISE_TIL_SAMLING');
     const { eksisterendeVilkår } = useHentVilkårReiseTilSamling();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
