@@ -3178,10 +3178,10 @@ graceful-fs@^4.1.2, graceful-fs@^4.1.6, graceful-fs@^4.2.0, graceful-fs@^4.2.11,
   resolved "https://registry.yarnpkg.com/graceful-fs/-/graceful-fs-4.2.11.tgz#4183e4e8bf08bb6e05bbb2f7d2e0c8f712ca40e3"
   integrity sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==
 
-groq@^6.27.0:
-  version "6.27.0"
-  resolved "https://registry.yarnpkg.com/groq/-/groq-6.27.0.tgz#478ca7c9b22bde5f4e10abccf6b1ec793ab55fe5"
-  integrity sha512-RVXNmIBeFBAaMS3/NVs1hbS40kvIMqrWeUUXpxtY/FFC53raKQ/R9Inirb1ySgeWSDbmIg0M8dg2rHRcadnFmg==
+groq@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/groq/-/groq-7.0.0.tgz#8d80a0fba245073f719d4db05420333c362e70d6"
+  integrity sha512-xqYVaQTR9CpJUyI6Pt+cXC8D7Rck8Prxhm31bw74xreYtH0qV+FUKQuoJU6cRJ9anZ8qM807xk/kkNorCLf8ig==
 
 hard-rejection@^2.1.0:
   version "2.1.0"
