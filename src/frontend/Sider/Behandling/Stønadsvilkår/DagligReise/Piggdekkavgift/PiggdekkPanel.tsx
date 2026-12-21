@@ -3,22 +3,27 @@ import React, { FC, useEffect, useId, useState } from 'react';
 import { PlusCircleIcon, SnowIcon } from '@navikt/aksel-icons';
 import { BodyShort, VStack } from '@navikt/ds-react';
 
+import { RegelstrukturDagligReisePiggdekk } from './typer';
 import { VisEllerEndrePiggdekkavgift } from './VisEllerEndrePiggdekkavgift';
 import { useApp } from '../../../../../context/AppContext';
+import { useBehandling } from '../../../../../context/BehandlingContext';
 import { useSteg } from '../../../../../context/StegContext';
 import {
     useVilkårDagligReisePiggdekk,
     VilkårDagligReisePiggdekkProvider,
 } from '../../../../../context/VilkårDagligReisePiggdekkContext/VilkårDagligReisePiggdekkContext';
 import { useHentVilkårDagligReisePiggdekk } from '../../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturDagligReisePiggdekk } from '../../../../../hooks/useRegler';
+import { useRegelstruktur } from '../../../../../hooks/useRegler';
 import DataViewer from '../../../../../komponenter/DataViewer';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { VilkårPanel } from '../../../../../komponenter/VilkårPanel/VilkårPanel';
 
 export const PiggdekkPanel: FC = () => {
     const { eksisterendeVilkår } = useHentVilkårDagligReisePiggdekk();
-    const { regelStruktur } = useRegelstrukturDagligReisePiggdekk();
+    const { behandling } = useBehandling();
+    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReisePiggdekk>(
+        behandling.stønadstype
+    );
 
     return (
         <DataViewer type="vilkår" response={{ eksisterendeVilkår, regelStruktur }}>
