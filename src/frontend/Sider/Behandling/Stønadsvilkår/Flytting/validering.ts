@@ -15,7 +15,6 @@ export interface FeilmeldingerFlytting {
     tilbud?: Array<{ navn?: string; pris?: string } | undefined>;
     nødvendigUtgift?: string;
     begrunnelseNødvendigUtgift?: string;
-    beløpSomKanDekkes?: string;
     erUtgifterDokumentert?: string;
     begrunnelseDokumenterteUtgifter?: string;
     ekstrakostnader?: Partial<Record<Ekstrakostnad, string>>;
@@ -25,7 +24,6 @@ interface FaktaFlyttingSkjema {
     type: TypeVilkårFaktaFlytting;
     tilbud?: { navn: string; pris: string }[];
     nødvendigUtgift?: NødvendigUtgift;
-    beløpSomKanDekkes?: string;
     erUtgifterDokumentert?: string;
     begrunnelseDokumenterteUtgifter?: string;
     avstandEnVei?: string;
@@ -124,23 +122,14 @@ export function validerFlytting(
                     feil.navn = 'Du må fylle ut navnet på flyttebyrået';
                 }
                 if (!tilbud.pris.trim()) {
-                    feil.pris = 'Du må fylle ut prisen på tilbudet';
+                    feil.pris = 'Du må fylle ut godkjent beløp fra tilbudet';
                 } else if (!Number.isFinite(Number(tilbud.pris)) || Number(tilbud.pris) <= 0) {
-                    feil.pris = 'Prisen på tilbudet må være større enn 0';
+                    feil.pris = 'Godkjent beløp fra tilbudet må være større enn 0';
                 }
                 return Object.keys(feil).length > 0 ? feil : undefined;
             });
             if (tilbudFeil.some(Boolean)) {
                 feilmeldinger.tilbud = tilbudFeil;
-            }
-
-            if (nødvendigUtgift?.erUtgiftenNødvendig === 'NEI') {
-                const beløp = fakta.beløpSomKanDekkes?.trim() ?? '';
-                if (!beløp) {
-                    feilmeldinger.beløpSomKanDekkes = 'Du må fylle ut beløpet som kan dekkes';
-                } else if (!Number.isFinite(Number(beløp)) || Number(beløp) <= 0) {
-                    feilmeldinger.beløpSomKanDekkes = 'Beløpet som kan dekkes må være større enn 0';
-                }
             }
         }
     }
