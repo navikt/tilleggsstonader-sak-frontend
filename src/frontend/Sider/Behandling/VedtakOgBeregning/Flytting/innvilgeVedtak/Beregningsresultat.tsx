@@ -27,10 +27,6 @@ const BeregningsResultatFlyttebyrå: React.FC<{
         return null;
     }
 
-    const visBeløpSomKanDekkes = flyttebyråResultater.some(
-        (resultat) => !(resultat.grunnlag as BeregningsgrunnlagFlyttebyrå).erUtgiftNødvendig
-    );
-
     return (
         <div>
             <Heading spacing size="xsmall" level="4">
@@ -45,9 +41,6 @@ const BeregningsResultatFlyttebyrå: React.FC<{
                             <TableHeaderCellSmall>Tilbud</TableHeaderCellSmall>
                             <TableHeaderCellSmall>Valgt flyttebyrå</TableHeaderCellSmall>
                             <TableHeaderCellSmall>Hele utgiften nødvendig?</TableHeaderCellSmall>
-                            {visBeløpSomKanDekkes && (
-                                <TableHeaderCellSmall>Beløp som kan dekkes</TableHeaderCellSmall>
-                            )}
                             <TableHeaderCellSmall>Dokumentert og utbetales?</TableHeaderCellSmall>
                             <TableHeaderCellSmall align="right">Stønadsbeløp</TableHeaderCellSmall>
                         </Table.Row>
@@ -73,15 +66,6 @@ const BeregningsResultatFlyttebyrå: React.FC<{
                                     <TableDataCellSmall>
                                         {formatBoolean(grunnlag.erUtgiftNødvendig)}
                                     </TableDataCellSmall>
-                                    {visBeløpSomKanDekkes && (
-                                        <TableDataCellSmall>
-                                            {grunnlag.erUtgiftNødvendig
-                                                ? '-'
-                                                : kronerMedTusenSkilleEllerStrek(
-                                                      grunnlag.beløpSomKanDekkes ?? undefined
-                                                  )}
-                                        </TableDataCellSmall>
-                                    )}
                                     <TableDataCellSmall>
                                         {formatBoolean(grunnlag.erUtgifterDokumentert)}
                                     </TableDataCellSmall>
