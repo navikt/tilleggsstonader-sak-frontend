@@ -1,9 +1,8 @@
 import React, { FC } from 'react';
 
-import { BodyShort, HStack, VStack } from '@navikt/ds-react';
+import { VStack } from '@navikt/ds-react';
 
-import begrunnelseStyles from '../../../../../../komponenter/Begrunnelse.module.css';
-import { formaterTallMedTusenSkilleEllerStrek } from '../../../../../../utils/fomatering';
+import { Faktaliste, Faktarad, Fritekstfelt } from '../../../Felles/Lesevisning/Fakta';
 import { LesevisningNødvendigUtgift } from '../../../Felles/Lesevisning/LesevisningNødvendigUtgift';
 import { FaktaPrivatBil } from '../../typer/faktaROAH';
 
@@ -12,70 +11,15 @@ export const LesevisningFaktaPrivatBil: FC<{
 }> = ({ fakta }) => {
     return (
         <VStack gap="space-16" paddingBlock="space-16 space-0">
-            <LesevisningNødvendigUtgift
-                nødvendigUtgift={fakta.nødvendigUtgift}
-                medToppPadding={false}
-            />
-            <VStack gap="space-8">
-                <HStack justify={'space-between'}>
-                    <BodyShort size="small" weight="semibold">
-                        {'Reiseavstand i km'}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta.reiseavstand
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta.reiseavstand)} km`
-                            : '-'}
-                    </BodyShort>
-                </HStack>
-                <HStack justify={'space-between'}>
-                    <BodyShort size="small" weight="semibold">
-                        {'Bompenger'}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta.bompenger
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta.bompenger)} kr`
-                            : '-'}
-                    </BodyShort>
-                </HStack>
-                <HStack justify={'space-between'}>
-                    <BodyShort size="small" weight="semibold">
-                        {'Fergekostnad'}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta.fergekostnad
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta.fergekostnad)} kr`
-                            : '-'}
-                    </BodyShort>
-                </HStack>
-                <HStack justify={'space-between'}>
-                    <BodyShort size="small" weight="semibold">
-                        {'Parkering'}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta.parkering
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta.parkering)} kr`
-                            : '-'}
-                    </BodyShort>
-                </HStack>
-                <HStack justify={'space-between'}>
-                    <BodyShort size="small" weight="semibold">
-                        {'Piggdekkavgift'}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta.piggdekkavgift
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta.piggdekkavgift)} kr`
-                            : '-'}
-                    </BodyShort>
-                </HStack>
-            </VStack>
-            <VStack gap="space-2" paddingBlock="space-8 space-0">
-                <BodyShort size="small" weight="semibold">
-                    {'Spesifikasjon av utgift'}
-                </BodyShort>
-                <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
-                    {fakta.begrunnelse || '-'}
-                </BodyShort>
-            </VStack>
+            <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
+            <Faktaliste>
+                <Faktarad label="Reiseavstand i km" type="kilometer" verdi={fakta.reiseavstand} />
+                <Faktarad label="Bompenger" type="kroner" verdi={fakta.bompenger} />
+                <Faktarad label="Fergekostnad" type="kroner" verdi={fakta.fergekostnad} />
+                <Faktarad label="Parkering" type="kroner" verdi={fakta.parkering} />
+                <Faktarad label="Piggdekkavgift" type="kroner" verdi={fakta.piggdekkavgift} />
+            </Faktaliste>
+            <Fritekstfelt label="Spesifikasjon av utgift" tekst={fakta.begrunnelse} />
         </VStack>
     );
 };
