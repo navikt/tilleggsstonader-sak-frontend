@@ -6,6 +6,7 @@ import { Alert, BodyShort, VStack } from '@navikt/ds-react';
 import { KopierVilkårDagligReise } from './EndreVilkår/KopierVilkårDagligReise';
 import { NyttVilkårDagligReise } from './EndreVilkår/NyttVilkårDagligReise';
 import { erFaktaPrivatBil } from './typer/faktaDagligReise';
+import { RegelstrukturDagligReise } from './typer/regelstrukturDagligReise';
 import { VilkårDagligReise } from './typer/vilkårDagligReise';
 import { VisEllerEndreVilkårDagligReise } from './VisEllerEndreVilkårDagligReise';
 import { useApp } from '../../../../context/AppContext';
@@ -110,7 +111,7 @@ function finnPerioderMedForMangeReisedager(
 
 export const StønadsvilkårDagligReise = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur();
+    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReise>(behandling.stønadstype);
     const { eksisterendeVilkår } = useHentVilkårDagligReise();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
