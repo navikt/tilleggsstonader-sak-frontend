@@ -25,6 +25,8 @@ export const useRegler = (): Response => {
 
 const regelstrukturUrl = (stønadstype: Stønadstype): string => {
     switch (stønadstype) {
+        case Stønadstype.REISE_ARBEID:
+            return '/api/sak/vilkar/reise-arbeid/regler';
         case Stønadstype.DAGLIG_REISE_TSO:
         case Stønadstype.DAGLIG_REISE_TSR:
             return '/api/sak/vilkar/daglig-reise/regler';
