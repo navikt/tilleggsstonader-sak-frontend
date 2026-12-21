@@ -6,6 +6,7 @@ import { formaterIsoPeriode, perioderOverlapper } from '../../../../utils/dato';
 import { Periode, validerPeriode } from '../../../../utils/periode';
 import { harIkkeVerdi } from '../../../../utils/utils';
 import { Målgruppe, MålgruppeType } from '../typer/vilkårperiode/målgruppe';
+import { YtelseGrunnlagPeriode } from '../typer/vilkårperiode/vilkårperiode';
 
 export interface MålgruppeValidering extends Periode {
     type: MålgruppeType | '';
@@ -17,7 +18,8 @@ export const validerMålgruppe = (
     endretMålgruppe: EndreMålgruppeForm,
     lagretMålgruppe: Målgruppe | undefined,
     lagredeMålgrupper: Målgruppe[],
-    stønadstype: Stønadstype
+    stønadstype: Stønadstype,
+    registerYtelsePeriode?: YtelseGrunnlagPeriode
 ): FormErrors<MålgruppeValidering> => {
     const feil: FormErrors<MålgruppeValidering> = {
         fom: undefined,
@@ -61,7 +63,8 @@ export const validerMålgruppe = (
 
     const obligatoriskeBegrunnelser = finnBegrunnelseGrunnerMålgruppe(
         endretMålgruppe.type,
-        endretMålgruppe.vurderinger
+        endretMålgruppe.vurderinger,
+        registerYtelsePeriode
     );
 
     if (obligatoriskeBegrunnelser.length > 0 && harIkkeVerdi(endretMålgruppe.begrunnelse))

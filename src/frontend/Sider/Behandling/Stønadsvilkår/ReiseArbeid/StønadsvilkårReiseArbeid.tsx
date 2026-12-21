@@ -5,6 +5,7 @@ import { VStack } from '@navikt/ds-react';
 
 import { ReiseArbeidLesevisning } from './LesevisningReiseArbeid';
 import { ReiseArbeidSkjema } from './ReiseArbeidSkjema';
+import { Regler } from './typer/regelstrukturReiseArbeid';
 import { useApp } from '../../../../context/AppContext';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import {
@@ -12,7 +13,7 @@ import {
     VilkårReiseArbeidProvider,
 } from '../../../../context/VilkårReiseArbeidContext';
 import { useHentVilkårReiseArbeid } from '../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturReiseArbeid } from '../../../../hooks/useRegler';
+import { useRegelstruktur } from '../../../../hooks/useRegler';
 import DataViewer from '../../../../komponenter/DataViewer';
 import SmallButton from '../../../../komponenter/Knapper/SmallButton';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
@@ -21,9 +22,9 @@ import { Steg } from '../../../../typer/behandling/steg';
 import { Vilkårsresultat } from '../../vilkår';
 
 export const StønadsvilkårReiseArbeid: React.FC = () => {
-    const { toggleKanSaksbehandle } = useBehandling();
+    const { behandling, toggleKanSaksbehandle } = useBehandling();
     const { eksisterendeVilkår } = useHentVilkårReiseArbeid();
-    const { regelStruktur } = useRegelstrukturReiseArbeid();
+    const { regelStruktur } = useRegelstruktur<Regler>(behandling.stønadstype);
 
     return (
         <DataViewer type="reisevilkår" response={{ eksisterendeVilkår, regelStruktur }}>

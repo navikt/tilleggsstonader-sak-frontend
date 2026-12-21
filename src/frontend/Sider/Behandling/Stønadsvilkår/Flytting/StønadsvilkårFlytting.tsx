@@ -5,6 +5,7 @@ import { LocalAlert, VStack } from '@navikt/ds-react';
 
 import { FlyttingSkjema } from './FlyttingSkjema';
 import { FlyttingLesevisning } from './LesevisningFlytting';
+import { RegelstrukturFlytting } from './typer/regelstrukturFlytting';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import { useSteg } from '../../../../context/StegContext';
 import {
@@ -12,7 +13,7 @@ import {
     VilkårFlyttingProvider,
 } from '../../../../context/VilkårFlyttingContext';
 import { useHentVilkårFlytting } from '../../../../hooks/useHentVilkårsvurdering';
-import { useRegelstrukturFlytting } from '../../../../hooks/useRegler';
+import { useRegelstruktur } from '../../../../hooks/useRegler';
 import { useVilkårperioder } from '../../../../hooks/useVilkårperioder';
 import DataViewer from '../../../../komponenter/DataViewer';
 import SmallButton from '../../../../komponenter/Knapper/SmallButton';
@@ -25,7 +26,7 @@ import { Målgruppe } from '../../Inngangsvilkår/typer/vilkårperiode/målgrupp
 export const StønadsvilkårFlytting: React.FC = () => {
     const { behandling } = useBehandling();
     const { eksisterendeVilkår } = useHentVilkårFlytting();
-    const { regelStruktur } = useRegelstrukturFlytting(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(behandling.stønadstype);
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
     return (

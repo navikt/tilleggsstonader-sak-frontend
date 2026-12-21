@@ -6,6 +6,7 @@ import {
 } from '../../../../typer/registerytelser';
 import { dagensDato, førsteDagIMånederForut, leggTilMåneder } from '../../../../utils/dato';
 import { Periode } from '../../../../utils/periode';
+import { harIkkeVerdi } from '../../../../utils/utils';
 import { FaktiskMålgruppe } from '../../Felles/faktiskMålgruppe';
 import { maksMånederTilbakeFraSøknadsdato } from '../../Felles/grunnlagAntallMndBakITiden';
 import { Aktivitet } from '../typer/vilkårperiode/aktivitet';
@@ -231,7 +232,7 @@ export const finnBegrunnelseGrunnerMålgruppe = (
         begrunnelseGrunner.push(BegrunnelseGrunner.DEKKET_AV_ANNET_REGELVERK);
     }
 
-    if (registerYtelse && registerYtelse.tom === null) {
+    if (type !== MålgruppeType.ARBEIDSSØKER && registerYtelse && harIkkeVerdi(registerYtelse.tom)) {
         begrunnelseGrunner.push(BegrunnelseGrunner.UKJENT_TOM_FRA_REGISTER);
     }
 
