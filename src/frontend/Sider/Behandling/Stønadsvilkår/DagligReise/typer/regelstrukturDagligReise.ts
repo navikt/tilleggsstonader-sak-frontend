@@ -1,6 +1,6 @@
 import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
 
-export type Regelstruktur = Record<RegelIdDagligReise, RegelInfo>;
+export type RegelstrukturDagligReise = Record<RegelIdDagligReise, RegelInfo>;
 
 export enum RegelIdDagligReise {
     AVSTAND_OVER_SEKS_KM = 'AVSTAND_OVER_SEKS_KM',

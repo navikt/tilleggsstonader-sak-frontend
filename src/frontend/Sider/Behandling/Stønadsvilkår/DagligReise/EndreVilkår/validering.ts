@@ -7,7 +7,7 @@ import {
     FaktaOffentligTransport,
     FaktaPrivatBil,
 } from '../typer/faktaDagligReise';
-import { RegelIdDagligReise, Regelstruktur } from '../typer/regelstrukturDagligReise';
+import { RegelIdDagligReise, RegelstrukturDagligReise } from '../typer/regelstrukturDagligReise';
 import { SvarOgBegrunnelse, SvarVilkårDagligReise } from '../typer/vilkårDagligReise';
 
 export interface FeilmeldingerFaktaDagligReise {
@@ -59,7 +59,7 @@ export const validerVilkår = (
     adresse: string | undefined,
     svar: SvarVilkårDagligReise,
     fakta: FaktaDagligReise | undefined,
-    regelstruktur: Regelstruktur,
+    regelstruktur: RegelstrukturDagligReise,
     gjelderTsr: boolean
 ): FeilmeldingerDagligReise => {
     const periodeValidering = validerPeriode(periode);
@@ -84,7 +84,7 @@ const validerAdresse = (adresse: string | undefined): Partial<FeilmeldingerDagli
 
 const validerSvar = (
     svarMap: SvarVilkårDagligReise | undefined,
-    regelstruktur: Regelstruktur
+    regelstruktur: RegelstrukturDagligReise
 ): Partial<FeilmeldingerDagligReise> | undefined => {
     if (!svarMap) {
         return;
@@ -212,7 +212,7 @@ const validerFakta = (
 function validerBegrunnelseForRegel(
     regelId: RegelIdDagligReise,
     svar: SvarOgBegrunnelse | undefined,
-    regelstruktur: Regelstruktur
+    regelstruktur: RegelstrukturDagligReise
 ): boolean {
     const svaralternativerForRegel = regelstruktur[regelId].svaralternativer;
     const begrunnelsesType = finnBegrunnelsestypeForSvar(svaralternativerForRegel, svar?.svar);
