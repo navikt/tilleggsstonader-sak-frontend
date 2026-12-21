@@ -192,7 +192,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                         <Textarea
                             autoComplete="off"
                             label="Begrunnelse (obligatorisk)"
-                            description="Behov må være dokumentert. Aktivitet må føre til kjøring i områder som krever piggdekkavgift."
+                            description="Det må foreligge dokumentasjon på at bruker har kjøretøy med piggdekk. Saksbehandler må i tillegg vurdere om reisen går inn i eller gjennom en gebyrsone. Begge vilkårene må være oppfylt for at bruker skal anses å ha utgifter til piggdekkavgift."
                             value={skjemaVilkår.begrunnelseNødvendigeUtgifter}
                             onChange={(event) =>
                                 oppdaterVilkår('begrunnelseNødvendigeUtgifter', event.target.value)
@@ -212,7 +212,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                     <Textarea
                                         autoComplete="off"
                                         label="Vurder det billigste oblatalternativet som dekker brukerens behov"
-                                        description="Beskriv hvordan du kom frem til summen som dekkes. Begrunn også hvorfor bruker eventuelt ikke får dekt det hen har lagt ut for."
+                                        description="Vurder hvilket betalingsalternativ (dagsoblat, månedsoblat eller sesongoblat) som gir lavest samlet kostnad og dekker brukerens godkjente reisebehov i aktivitetsperioden. Vurderingen avgjør hvilket beløp som skal dekkes."
                                         value={skjemaVilkår.vurderingBilligsteOblat}
                                         onChange={(event) =>
                                             oppdaterVilkår(

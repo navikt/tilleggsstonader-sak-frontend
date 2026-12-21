@@ -98,11 +98,12 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
 
                 <div className={styles.lesevisningNodvendige}>
                     <div>
-                        <BodyShort size="small">Nødvendige utgifter?</BodyShort>
-                        <Label size="small">{vilkår.resultat === 'OPPFYLT' ? 'Ja' : 'Nei'}</Label>
+                        <Label size="small">Nødvendige utgifter?</Label>
+                        <BodyShort size="small">
+                            {vilkår.resultat === 'OPPFYLT' ? 'Ja' : 'Nei'}
+                        </BodyShort>
                     </div>
                     <div>
-                        <BodyShort size="small">Begrunnelse</BodyShort>
                         <BodyShort size="small" className={styles.bevarLinjeskift}>
                             {finnBegrunnelseNødvendigeUtgifter(vilkår) || '-'}
                         </BodyShort>
