@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
+import { StønadsvilkårType } from '../Sider/Behandling/vilkår';
 import { Stønadstype } from '../typer/behandling/behandlingTema';
 import { ReglerResponse } from '../typer/regel';
 import { Ressurs, byggTomRessurs } from '../typer/ressurs';
@@ -23,30 +24,32 @@ export const useRegler = (): Response => {
     };
 };
 
-const regelstrukturUrl = (stønadstype: Stønadstype): string => {
-    switch (stønadstype) {
-        case Stønadstype.DAGLIG_REISE_TSO:
-        case Stønadstype.DAGLIG_REISE_TSR:
+const regelstrukturUrl = (vilkårType: StønadsvilkårType): string => {
+    switch (vilkårType) {
+        case StønadsvilkårType.DAGLIG_REISE:
             return '/api/sak/vilkar/daglig-reise/regler';
-        case Stønadstype.REISE_TIL_SAMLING_TSO:
-        case Stønadstype.REISE_TIL_SAMLING_TSR:
+        case StønadsvilkårType.DAGLIG_REISE_PIGGDEKK:
+            return '/api/sak/vilkar/daglig-reise/piggdekk/regler';
+        case StønadsvilkårType.REISE_TIL_SAMLING:
             return '/api/sak/vilkar/reise-til-samling/regler';
-        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
-        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
+        case StønadsvilkårType.REISE_OPPSTART_AVSLUTNING_HJEMREISE:
             return '/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/regler';
-        case Stønadstype.FLYTTING_TSO:
-        case Stønadstype.FLYTTING_TSR:
-            return `/api/sak/vilkar/flytting/regler?stonadstype=${stønadstype}`;
+        case StønadsvilkårType.FLYTTING_TSO:
+            return `/api/sak/vilkar/flytting/regler?stonadstype=${Stønadstype.FLYTTING_TSO}`;
+        case StønadsvilkårType.FLYTTING_TSR:
+            return `/api/sak/vilkar/flytting/regler?stonadstype=${Stønadstype.FLYTTING_TSR}`;
         default:
-            throw new Error(`Har ikke regelstruktur for stønadstype=${stønadstype}`);
+            throw new Error(`Har ikke regelstruktur for vilkårType=${vilkårType}`);
     }
 };
 
-export const useRegelstruktur = <T>(stønadstype: Stønadstype): { regelStruktur: Ressurs<T> } => {
+export const useRegelstruktur = <T>(
+    vilkårType: StønadsvilkårType
+): { regelStruktur: Ressurs<T> } => {
     const { request } = useApp();
     const [regelStruktur, settRegelstruktur] = useState<Ressurs<T>>(byggTomRessurs());
 
-    const url = regelstrukturUrl(stønadstype);
+    const url = regelstrukturUrl(vilkårType);
 
     useEffect(() => {
         request<T, null>(url, 'GET').then(settRegelstruktur);

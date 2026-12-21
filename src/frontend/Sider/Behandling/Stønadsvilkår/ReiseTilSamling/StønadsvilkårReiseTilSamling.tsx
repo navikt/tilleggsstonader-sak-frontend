@@ -21,11 +21,12 @@ import DataViewer from '../../../../komponenter/DataViewer';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
 import { VilkårPanel } from '../../../../komponenter/VilkårPanel/VilkårPanel';
 import { Steg } from '../../../../typer/behandling/steg';
+import { StønadsvilkårType } from '../../vilkår';
 
 export const StønadsvilkårReiseTilSamling: React.FC = () => {
     const { behandling } = useBehandling();
     const { regelStruktur } = useRegelstruktur<RegelstrukturReiseTilSamling>(
-        behandling.stønadstype
+        StønadsvilkårType.REISE_TIL_SAMLING
     );
     const { eksisterendeVilkår } = useHentVilkårReiseTilSamling();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);

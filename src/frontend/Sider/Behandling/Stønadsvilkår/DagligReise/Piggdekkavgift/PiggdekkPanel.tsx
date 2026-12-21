@@ -6,7 +6,6 @@ import { BodyShort, VStack } from '@navikt/ds-react';
 import { RegelstrukturDagligReisePiggdekk } from './typer';
 import { VisEllerEndrePiggdekkavgift } from './VisEllerEndrePiggdekkavgift';
 import { useApp } from '../../../../../context/AppContext';
-import { useBehandling } from '../../../../../context/BehandlingContext';
 import { useSteg } from '../../../../../context/StegContext';
 import {
     useVilkårDagligReisePiggdekk,
@@ -17,12 +16,12 @@ import { useRegelstruktur } from '../../../../../hooks/useRegler';
 import DataViewer from '../../../../../komponenter/DataViewer';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { VilkårPanel } from '../../../../../komponenter/VilkårPanel/VilkårPanel';
+import { StønadsvilkårType } from '../../../vilkår';
 
 export const PiggdekkPanel: FC = () => {
     const { eksisterendeVilkår } = useHentVilkårDagligReisePiggdekk();
-    const { behandling } = useBehandling();
     const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReisePiggdekk>(
-        behandling.stønadstype
+        StønadsvilkårType.DAGLIG_REISE_PIGGDEKK
     );
 
     return (

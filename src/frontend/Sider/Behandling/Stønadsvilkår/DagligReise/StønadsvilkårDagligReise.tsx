@@ -37,6 +37,7 @@ import {
     erAktivitetDagligReiseTsr,
 } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitetDagligReiseTsr';
 import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
+import { StønadsvilkårType } from '../../vilkår';
 
 type AktivitetDagligReise = AktivitetDagligReiseTso | AktivitetDagligReiseTsr;
 
@@ -113,7 +114,9 @@ function finnPerioderMedForMangeReisedager(
 
 export const StønadsvilkårDagligReise = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReise>(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReise>(
+        StønadsvilkårType.DAGLIG_REISE
+    );
     const { eksisterendeVilkår } = useHentVilkårDagligReise();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 

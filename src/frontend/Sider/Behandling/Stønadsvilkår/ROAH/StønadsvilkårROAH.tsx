@@ -25,10 +25,13 @@ import {
     AktivitetTypeTilTekst,
 } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { VilkårPeriodeResultat } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
+import { StønadsvilkårType } from '../../vilkår';
 
 export const StønadsvilkårROAH: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturROAH>(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturROAH>(
+        StønadsvilkårType.REISE_OPPSTART_AVSLUTNING_HJEMREISE
+    );
     const { eksisterendeVilkår } = useHentVilkårROAH();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 

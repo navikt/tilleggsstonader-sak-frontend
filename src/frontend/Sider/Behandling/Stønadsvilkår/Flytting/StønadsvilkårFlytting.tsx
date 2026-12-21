@@ -19,14 +19,20 @@ import DataViewer from '../../../../komponenter/DataViewer';
 import SmallButton from '../../../../komponenter/Knapper/SmallButton';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
 import { VilkårPanel } from '../../../../komponenter/VilkårPanel/VilkårPanel';
+import { Stønadstype } from '../../../../typer/behandling/behandlingTema';
 import { Steg } from '../../../../typer/behandling/steg';
 import { formaterDato } from '../../../../utils/dato';
 import { Målgruppe } from '../../Inngangsvilkår/typer/vilkårperiode/målgruppe';
+import { StønadsvilkårType } from '../../vilkår';
 
 export const StønadsvilkårFlytting: React.FC = () => {
     const { behandling } = useBehandling();
     const { eksisterendeVilkår } = useHentVilkårFlytting();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(
+        behandling.stønadstype === Stønadstype.FLYTTING_TSR
+            ? StønadsvilkårType.FLYTTING_TSR
+            : StønadsvilkårType.FLYTTING_TSO
+    );
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
     return (
