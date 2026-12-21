@@ -8,7 +8,7 @@ import { svarIdTilTekst } from '../../Vilkårvurdering/tekster';
 export const beløpsfelt = {
     utgifterOffentligTransport: 'Utgift til offentlig transport (kr)',
     utgifterTaxi: 'Utgift til taxi (kr)',
-    reiseavstand: 'Reiseavstand (km)',
+    totalReiseavstand: 'Samlet kjøreavstand tur/retur i km',
     bompenger: 'Bompenger (kr)',
     fergekostnad: 'Ferge (kr)',
     parkering: 'Parkering (kr)',
@@ -68,14 +68,10 @@ export function aktivGren(regler: Regler, svar: Record<string, Svar>) {
     return gren;
 }
 
-export function tilTall(verdi?: string) {
-    return Number(verdi?.trim().replace(',', '.'));
-}
-
 interface ReisefaktaFraSkjema {
     faktatype?: ReiseArbeidFaktatype;
     adresse: string;
-    tallfelter: Partial<Record<Tallfelt, string>>;
+    tallverdier: Partial<Record<Tallfelt, number>>;
     nødvendigUtgift?: NødvendigUtgift;
     spesifikasjon: string;
 }
@@ -83,7 +79,7 @@ interface ReisefaktaFraSkjema {
 export function byggReisefakta({
     faktatype,
     adresse,
-    tallfelter,
+    tallverdier,
     nødvendigUtgift,
     spesifikasjon,
 }: ReisefaktaFraSkjema): ReiseArbeidFakta | undefined {
@@ -91,32 +87,36 @@ export function byggReisefakta({
     if (!faktatype) return { type: 'REISE_ARBEID_UBESTEMT', adresse: trimmetAdresse };
     if (!nødvendigUtgift) return undefined;
 
+    const { utgifterOffentligTransport, totalReiseavstand, utgifterTaxi } = tallverdier;
     switch (faktatype) {
         case 'REISE_ARBEID_OFFENTLIG_TRANSPORT':
+            if (utgifterOffentligTransport === undefined) return undefined;
             return {
                 type: faktatype,
                 adresse: trimmetAdresse,
                 nødvendigUtgift,
-                utgifterOffentligTransport: tilTall(tallfelter.utgifterOffentligTransport),
+                utgifterOffentligTransport,
             };
         case 'REISE_ARBEID_PRIVAT_BIL':
+            if (totalReiseavstand === undefined) return undefined;
             return {
                 type: faktatype,
                 adresse: trimmetAdresse,
                 nødvendigUtgift,
-                reiseavstand: tilTall(tallfelter.reiseavstand),
+                totalReiseavstand,
                 ...Object.fromEntries(
                     bilutgifter
-                        .filter((felt) => tallfelter[felt]?.trim())
-                        .map((felt) => [felt, tilTall(tallfelter[felt])])
+                        .filter((felt) => tallverdier[felt] !== undefined)
+                        .map((felt) => [felt, tallverdier[felt]])
                 ),
             };
         case 'REISE_ARBEID_TAXI':
+            if (utgifterTaxi === undefined) return undefined;
             return {
                 type: faktatype,
                 adresse: trimmetAdresse,
                 nødvendigUtgift,
-                utgifterTaxi: tilTall(tallfelter.utgifterTaxi),
+                utgifterTaxi,
                 begrunnelse: spesifikasjon,
             };
     }

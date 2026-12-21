@@ -277,7 +277,7 @@ const stønadsvilkårFane = (behandling: Behandling): FanerMedRouter[] => {
                 {
                     navn: faneNavnStønadsvilkår[behandling.stønadstype],
                     path: FanePath.STØNADSVILKÅR,
-                    komponent: () => <StønadsvilkårReiseArbeid />,
+                    komponent: (behandlingId) => <StønadsvilkårReiseArbeid key={behandlingId} />,
                     ikon: <BriefcaseIcon />,
                 },
             ];

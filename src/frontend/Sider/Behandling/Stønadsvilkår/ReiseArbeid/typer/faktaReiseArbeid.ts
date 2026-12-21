@@ -15,7 +15,7 @@ export interface FaktaReiseArbeidOffentligTransport {
 export interface FaktaReiseArbeidPrivatBil {
     type: 'REISE_ARBEID_PRIVAT_BIL';
     adresse: string;
-    reiseavstand: number;
+    totalReiseavstand: number;
     bompenger?: number;
     fergekostnad?: number;
     parkering?: number;

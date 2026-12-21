@@ -86,7 +86,7 @@ export const ReiseArbeidSkjema: React.FC<Props> = ({ behandlingId, reise, avbryt
         const fakta = byggReisefakta({
             faktatype: faktatype ?? undefined,
             adresse,
-            tallfelter,
+            tallverdier: validering.tallverdier,
             nødvendigUtgift,
             spesifikasjon,
         });
