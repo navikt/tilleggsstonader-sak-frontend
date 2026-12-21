@@ -24,7 +24,9 @@ import { Steg } from '../../../../typer/behandling/steg';
 
 export const StønadsvilkårReiseTilSamling: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturReiseTilSamling>('REISE_TIL_SAMLING');
+    const { regelStruktur } = useRegelstruktur<RegelstrukturReiseTilSamling>(
+        behandling.stønadstype
+    );
     const { eksisterendeVilkår } = useHentVilkårReiseTilSamling();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 

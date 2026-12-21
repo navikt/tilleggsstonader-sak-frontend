@@ -28,7 +28,7 @@ import { VilkårPeriodeResultat } from '../../Inngangsvilkår/typer/vilkårperio
 
 export const StønadsvilkårROAH: React.FC = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturROAH>('ROAH');
+    const { regelStruktur } = useRegelstruktur<RegelstrukturROAH>(behandling.stønadstype);
     const { eksisterendeVilkår } = useHentVilkårROAH();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 

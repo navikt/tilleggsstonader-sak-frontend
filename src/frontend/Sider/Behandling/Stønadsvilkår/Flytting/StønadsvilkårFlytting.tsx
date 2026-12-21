@@ -26,10 +26,7 @@ import { Målgruppe } from '../../Inngangsvilkår/typer/vilkårperiode/målgrupp
 export const StønadsvilkårFlytting: React.FC = () => {
     const { behandling } = useBehandling();
     const { eksisterendeVilkår } = useHentVilkårFlytting();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(
-        'FLYTTING',
-        behandling.stønadstype
-    );
+    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(behandling.stønadstype);
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
     return (

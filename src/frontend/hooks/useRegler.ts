@@ -23,28 +23,30 @@ export const useRegler = (): Response => {
     };
 };
 
-type VilkårMedRegelstruktur = 'DAGLIG_REISE' | 'REISE_TIL_SAMLING' | 'ROAH' | 'FLYTTING';
-
-const regelstrukturUrl: Record<VilkårMedRegelstruktur, (stønadstype?: Stønadstype) => string> = {
-    DAGLIG_REISE: () => '/api/sak/vilkar/daglig-reise/regler',
-    REISE_TIL_SAMLING: () => '/api/sak/vilkar/reise-til-samling/regler',
-    ROAH: () => '/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/regler',
-    FLYTTING: (stønadstype) => {
-        if (!stønadstype) {
-            throw new Error('Stønadstype må være satt for å hente regelstruktur for flytting');
-        }
-        return `/api/sak/vilkar/flytting/regler?stonadstype=${stønadstype}`;
-    },
+const regelstrukturUrl = (stønadstype: Stønadstype): string => {
+    switch (stønadstype) {
+        case Stønadstype.DAGLIG_REISE_TSO:
+        case Stønadstype.DAGLIG_REISE_TSR:
+            return '/api/sak/vilkar/daglig-reise/regler';
+        case Stønadstype.REISE_TIL_SAMLING_TSO:
+        case Stønadstype.REISE_TIL_SAMLING_TSR:
+            return '/api/sak/vilkar/reise-til-samling/regler';
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO:
+        case Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR:
+            return '/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/regler';
+        case Stønadstype.FLYTTING_TSO:
+        case Stønadstype.FLYTTING_TSR:
+            return `/api/sak/vilkar/flytting/regler?stonadstype=${stønadstype}`;
+        default:
+            throw new Error(`Har ikke regelstruktur for stønadstype=${stønadstype}`);
+    }
 };
 
-export const useRegelstruktur = <T>(
-    vilkår: VilkårMedRegelstruktur,
-    stønadstype?: Stønadstype
-): { regelStruktur: Ressurs<T> } => {
+export const useRegelstruktur = <T>(stønadstype: Stønadstype): { regelStruktur: Ressurs<T> } => {
     const { request } = useApp();
     const [regelStruktur, settRegelstruktur] = useState<Ressurs<T>>(byggTomRessurs());
 
-    const url = regelstrukturUrl[vilkår](stønadstype);
+    const url = regelstrukturUrl(stønadstype);
 
     useEffect(() => {
         request<T, null>(url, 'GET').then(settRegelstruktur);
