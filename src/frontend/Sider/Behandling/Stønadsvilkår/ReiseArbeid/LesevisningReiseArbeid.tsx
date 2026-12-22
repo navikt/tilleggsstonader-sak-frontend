@@ -12,7 +12,7 @@ import { ResultatOgStatusKort } from '../../../../komponenter/ResultatOgStatusKo
 import { Skillelinje } from '../../../../komponenter/Skillelinje';
 import { VertikalSkillelinje } from '../../../../komponenter/VertikalSkillelinje';
 import { formaterDato } from '../../../../utils/dato';
-import { formaterTallMedTusenSkilleEllerStrek } from '../../../../utils/fomatering';
+import { Faktarad } from '../Felles/Lesevisning/Fakta';
 import { LesevisningDelvilkår } from '../Felles/Lesevisning/LesevisningDelvilkår';
 import { LesevisningNødvendigUtgift } from '../Felles/Lesevisning/LesevisningNødvendigUtgift';
 
@@ -102,14 +102,7 @@ const LesevisningReisefakta: React.FC<{ fakta: ReiseArbeidTransportfakta }> = ({
         {Object.entries(beløpsfelt).map(([felt, tekst]) => {
             const verdi = tallverdi(fakta, felt as Tallfelt);
             return verdi === undefined ? null : (
-                <HStack key={felt} justify="space-between" gap="space-8">
-                    <BodyShort size="small" weight="semibold">
-                        {tekst}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {formaterTallMedTusenSkilleEllerStrek(verdi)}
-                    </BodyShort>
-                </HStack>
+                <Faktarad key={felt} label={tekst} type="tall" verdi={verdi} />
             );
         })}
         {fakta.type === 'REISE_ARBEID_TAXI' && (
@@ -118,9 +111,6 @@ const LesevisningReisefakta: React.FC<{ fakta: ReiseArbeidTransportfakta }> = ({
             </BodyShort>
         )}
         <Skillelinje utenMargin />
-        <LesevisningNødvendigUtgift
-            nødvendigUtgift={fakta.nødvendigUtgift}
-            medToppPadding={false}
-        />
+        <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
     </VStack>
 );
