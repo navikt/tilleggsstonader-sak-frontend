@@ -1,8 +1,8 @@
-import { finnBegrunnelsestypeForSvar, initierAktiveDelvilkår } from './utils';
 import { erSvarJaNei } from '../../../../../typer/nødvendigUtgift';
 import { BegrunnelseRegel } from '../../../../../typer/regel';
 import { Periode, validerPeriode } from '../../../../../utils/periode';
 import { harIkkeVerdi, harVerdi } from '../../../../../utils/utils';
+import { finnBegrunnelsestypeForSvar, initierAktiveDelvilkår } from '../../regelstrukturUtils';
 import { erHovedspørsmålBesvartJa } from '../Paraplyvilkår/typer';
 import { FaktaOffentligTransport, FaktaPrivatBil, FaktaReiseROAH } from '../typer/faktaROAH';
 import { RegelIdROAH, Regelstruktur } from '../typer/regelstrukturROAH';

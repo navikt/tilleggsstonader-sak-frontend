@@ -1,5 +1,5 @@
-import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
 import { Periode } from '../../../../../utils/periode';
+import { initierSvarFraDelvilkår } from '../../regelstrukturUtils';
 import {
     FaktaReiseTilSamling,
     FaktaOffentligTransport,
@@ -7,12 +7,7 @@ import {
     FaktaDrosje,
     typeReiseTilSamlingTilTypeVilkårFakta,
 } from '../typer/faktaReiseTilSamling';
-import {
-    RegelIdReiseTilSamling,
-    RegelstrukturReiseTilSamling,
-    SvarAlternativ,
-    TypeVilkårFakta,
-} from '../typer/regelstrukturReiseTilSamling';
+import { TypeVilkårFakta } from '../typer/regelstrukturReiseTilSamling';
 import { SvarVilkårReiseTilSamling, VilkårReiseTilSamling } from '../typer/vilkårReiseTilSamling';
 
 export function vilkårTilPeriode(vilkår: VilkårReiseTilSamling): Periode {
@@ -44,70 +39,8 @@ export function initierAdresse(
 
 export const initierSvar = (
     eksisterendeVilkår: VilkårReiseTilSamling | undefined
-): SvarVilkårReiseTilSamling => {
-    if (!eksisterendeVilkår) {
-        return tomtSvar;
-    }
-
-    const delvilkår = eksisterendeVilkår.delvilkårsett[0]; // Daglige reiser har kun ett delvilkårsett
-
-    return delvilkår.vurderinger.reduce((acc, vurdering) => {
-        acc[vurdering.regelId as RegelIdReiseTilSamling] = vurdering.svar
-            ? { svar: vurdering.svar, begrunnelse: vurdering.begrunnelse || '' }
-            : undefined;
-        return acc;
-    }, {} as SvarVilkårReiseTilSamling);
-};
-
-/**
- * Setter hvilke delvilkår som skal være aktive basert på eksisterende svar.
- *
- * Regler med svar aktiveres, og eventuelle nesteRegelId fra valgte svar aktiveres også.
- * Allerede aktiverte regler overskrives ikke.
- */
-export const initierAktiveDelvilkår = (
-    svar: SvarVilkårReiseTilSamling,
-    regelstruktur: RegelstrukturReiseTilSamling
-): Map<RegelIdReiseTilSamling, boolean> => {
-    const harEksisterendeSvar = Object.values(svar).find((svar) => svar !== undefined);
-
-    if (harEksisterendeSvar) {
-        const aktiveRegler = new Map<RegelIdReiseTilSamling, boolean>();
-
-        Object.entries(regelstruktur).forEach(([regelId, regelInfo]) => {
-            const regelIdReiseTilSamling = regelId as RegelIdReiseTilSamling;
-            const eksisterendeSvar = svar[regelIdReiseTilSamling]?.svar;
-
-            const gjeldendeRegelErBesvart = eksisterendeSvar !== undefined;
-            const harHåndtertRegelTidligere = aktiveRegler.has(regelIdReiseTilSamling);
-
-            if (!harHåndtertRegelTidligere) {
-                aktiveRegler.set(regelIdReiseTilSamling, gjeldendeRegelErBesvart);
-            }
-
-            // Sett etterfølgelde regelId-er til aktive dersom regel er besvart
-            if (gjeldendeRegelErBesvart) {
-                const valgtAlternativ = regelInfo.svaralternativer.find(
-                    (svaralternativ) => svaralternativ.svarId === eksisterendeSvar
-                );
-
-                if (valgtAlternativ?.nesteRegelId) {
-                    aktiveRegler.set(valgtAlternativ.nesteRegelId, true);
-                }
-            }
-        });
-
-        return aktiveRegler;
-    }
-
-    // Hvis ingen eksisterende svar, sett kun hovedregeler som aktive
-    return new Map(
-        Object.entries(regelstruktur).map(([regelId, regelInfo]) => [
-            regelId as RegelIdReiseTilSamling,
-            regelInfo.erHovedregel,
-        ])
-    );
-};
+): SvarVilkårReiseTilSamling =>
+    initierSvarFraDelvilkår(eksisterendeVilkår?.delvilkårsett, tomtSvar);
 
 export const initierGjeldendeFaktaType = (
     vilkår: VilkårReiseTilSamling | undefined
@@ -130,19 +63,6 @@ export const tomFaktaForType = (type: TypeVilkårFakta): FaktaReiseTilSamling =>
     }
     return { type: 'UBESTEMT' as const };
 };
-export const finnBegrunnelsestypeForSvar = (
-    svaralternativer: SvarAlternativ[],
-    valgtSvar?: SvarId
-): BegrunnelseRegel => {
-    if (!valgtSvar) return BegrunnelseRegel.UTEN;
-
-    const valgtAlternativ = svaralternativer.find(
-        (svaralternativ) => svaralternativ.svarId === valgtSvar
-    );
-
-    return valgtAlternativ ? valgtAlternativ.begrunnelseType : BegrunnelseRegel.UTEN;
-};
-
 export const tomtSvar: SvarVilkårReiseTilSamling = {
     HAR_UTGIFTER_TIL_REISEN: undefined,
     AVSTAND_OVER_TRETTI_KM: undefined,

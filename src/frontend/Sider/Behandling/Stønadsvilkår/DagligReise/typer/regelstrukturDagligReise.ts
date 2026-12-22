@@ -1,6 +1,6 @@
-import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
+import { Regelstruktur, Svaralternativ } from '../../../../../typer/regelstruktur';
 
-export type RegelstrukturDagligReise = Record<RegelIdDagligReise, RegelInfo>;
+export type RegelstrukturDagligReise = Regelstruktur<RegelIdDagligReise, TypeVilkårFakta>;
 
 export enum RegelIdDagligReise {
     AVSTAND_OVER_SEKS_KM = 'AVSTAND_OVER_SEKS_KM',
@@ -10,18 +10,7 @@ export enum RegelIdDagligReise {
     KAN_REISE_MED_TAXI = 'KAN_REISE_MED_TAXI',
 }
 
-interface RegelInfo {
-    erHovedregel: boolean;
-    reglerSomMåNullstilles: RegelIdDagligReise[];
-    svaralternativer: SvarAlternativ[];
-}
-
-export interface SvarAlternativ {
-    svarId: SvarId;
-    nesteRegelId: RegelIdDagligReise | undefined;
-    begrunnelseType: BegrunnelseRegel;
-    tilhørendeFaktaType: TypeVilkårFakta;
-}
+export type SvarAlternativ = Svaralternativ<RegelIdDagligReise, TypeVilkårFakta>;
 
 export type TypeVilkårFakta =
     | 'DAGLIG_REISE_OFFENTLIG_TRANSPORT'

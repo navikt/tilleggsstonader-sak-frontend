@@ -7,7 +7,7 @@ import styles from './EndreDelvilkår.module.css';
 import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
 import { svarIdTilTekst } from '../../../Vilkårvurdering/tekster';
 import { lagBegrunnelsestekst } from '../../../Vilkårvurdering/utils';
-import { finnBegrunnelsestypeForSvar } from '../EndreVilkår/utils';
+import { finnBegrunnelsestypeForSvar } from '../../regelstrukturUtils';
 import { FeilmeldingerReisevilkårROAH } from '../EndreVilkår/validering';
 import { RegelIdROAH, SvarAlternativ } from '../typer/regelstrukturROAH';
 import { SvarOgBegrunnelse } from '../typer/vilkårROAH';
