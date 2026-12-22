@@ -1,5 +1,5 @@
 ---
-applyTo: "**/Stønadsvilkår/ReiseOppstartAvslutningHjemreise/**,**/context/VilkårReiseOppstartAvslutningHjemreiseContext/**"
+applyTo: "**/Stønadsvilkår/ROAH/**,**/context/VilkårROAHContext/**"
 ---
 
 # ROAH-vilkår (reise ved oppstart, avslutning og hjemreise)
