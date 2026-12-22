@@ -18,6 +18,8 @@ import {
     AktivitetType,
     AktivitetTypeTilTekst,
 } from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
+import { Fritekstfelt } from '../../Felles/Lesevisning/Fakta';
+import { VurderingRad, Vurderingsgrid } from '../../Felles/Lesevisning/Vurderingsgrid';
 
 interface Props {
     vilkår: VilkårDagligReisePiggdekk;
@@ -96,28 +98,19 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
 
                 <Skillelinje utenMargin />
 
-                <div className={styles.lesevisningNodvendige}>
-                    <div>
-                        <Label size="small">Nødvendige utgifter?</Label>
-                        <BodyShort size="small">
-                            {vilkår.resultat === 'OPPFYLT' ? 'Ja' : 'Nei'}
-                        </BodyShort>
-                    </div>
-                    <div>
-                        <BodyShort size="small" className={styles.bevarLinjeskift}>
-                            {finnBegrunnelseNødvendigeUtgifter(vilkår) || '-'}
-                        </BodyShort>
-                    </div>
-                </div>
-
-                <div className={styles.lesevisningInnhold}>
-                    <Label size="small" className={styles.feltTittel}>
-                        Vurdering av oblatalternativer
-                    </Label>
-                    <BodyShort size="small" className={styles.bevarLinjeskift}>
-                        {fakta?.vurderingBilligsteOblat || '-'}
-                    </BodyShort>
-                </div>
+                <VStack gap="space-16" paddingBlock="space-16 space-0">
+                    <Vurderingsgrid>
+                        <VurderingRad
+                            spørsmål="Nødvendige utgifter?"
+                            svar={vilkår.resultat === 'OPPFYLT' ? 'Ja' : 'Nei'}
+                            begrunnelse={finnBegrunnelseNødvendigeUtgifter(vilkår) || '-'}
+                        />
+                    </Vurderingsgrid>
+                    <Fritekstfelt
+                        label="Vurdering av oblatalternativer"
+                        tekst={fakta?.vurderingBilligsteOblat}
+                    />
+                </VStack>
             </VStack>
             {feilmeldingRedigering && (
                 <BodyShort size="small" className={styles.feilmelding}>
