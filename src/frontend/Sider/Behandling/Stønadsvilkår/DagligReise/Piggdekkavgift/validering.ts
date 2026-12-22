@@ -4,7 +4,7 @@ import { validerPeriode } from '../../../../../utils/periode';
 export interface FeilmeldingerPiggdekkavgift {
     fom?: string;
     tom?: string;
-    aktivitet?: string;
+    reise?: string;
     harNødvendigeUtgifter?: string;
     begrunnelseNødvendigeUtgifter?: string;
     vurderingBilligsteOblat?: string;
@@ -14,7 +14,7 @@ export interface FeilmeldingerPiggdekkavgift {
 
 export function validerPiggdekkavgift(
     vilkår: PiggdekkavgiftVilkårSkjema,
-    harGyldigAktivitet: boolean
+    harGyldigReise: boolean
 ): FeilmeldingerPiggdekkavgift {
     const feil: FeilmeldingerPiggdekkavgift = {};
     const periodefeil = validerPeriode(vilkår.periode);
@@ -27,6 +27,10 @@ export function validerPiggdekkavgift(
         feil.tom = periodefeil.tom;
     }
 
+    if (!harGyldigReise) {
+        feil.reise = 'Du må velge en reise med privat bil';
+    }
+
     if (!vilkår.harNødvendigeUtgifter) {
         feil.harNødvendigeUtgifter = 'Du må velge om bruker har nødvendige utgifter';
     }
@@ -37,10 +41,6 @@ export function validerPiggdekkavgift(
 
     if (vilkår.harNødvendigeUtgifter !== 'JA') {
         return feil;
-    }
-
-    if (!harGyldigAktivitet) {
-        feil.aktivitet = 'Du må velge en aktivitet';
     }
 
     if (!vilkår.vurderingBilligsteOblat.trim()) {

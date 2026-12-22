@@ -1,5 +1,7 @@
 import React, { useEffect, useId } from 'react';
 
+import { useFlag } from '@unleash/proxy-client-react';
+
 import { BriefcaseIcon } from '@navikt/aksel-icons';
 import { Alert, BodyShort, VStack } from '@navikt/ds-react';
 
@@ -24,6 +26,7 @@ import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
 import { VilkårPanel } from '../../../../komponenter/VilkårPanel/VilkårPanel';
 import { Steg } from '../../../../typer/behandling/steg';
 import { formaterIsoPeriode, leggTilDager } from '../../../../utils/dato';
+import { Toggle } from '../../../../utils/toggles';
 import {
     Aktivitet,
     AktivitetTypeTilTekst,
@@ -143,6 +146,7 @@ export const StønadsvilkårDagligReise = () => {
 
 const StønadsvilkårInnhold = () => {
     const { vilkårsett, aktiviteter } = useVilkårDagligReise();
+    const kanBehandlePiggdekk = useFlag(Toggle.KAN_BEHANDLE_PIGGDEKK);
     const { settUlagretKomponent, nullstillUlagretKomponent } = useApp();
 
     const [vilkårSomKopieres, settVilkårSomKopieres] = React.useState<
@@ -195,9 +199,11 @@ const StønadsvilkårInnhold = () => {
         avsluttRedigering();
     };
 
-    const skalVisePiggdekkpanel = vilkårsett.some(
-        (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
-    );
+    const skalVisePiggdekkpanel =
+        kanBehandlePiggdekk &&
+        vilkårsett.some(
+            (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
+        );
 
     const perioderMedForMangeReisedager = finnPerioderMedForMangeReisedager(
         vilkårsett,

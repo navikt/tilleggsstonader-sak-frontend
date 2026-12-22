@@ -4,20 +4,18 @@ import { PencilIcon } from '@navikt/aksel-icons';
 import { BodyShort, HStack, Label, Tag, VStack } from '@navikt/ds-react';
 
 import styles from './Piggdekkavgift.module.css';
+import { beskrivReise } from './PrivatBilReisevalg';
 import {
     finnBegrunnelseNødvendigeUtgifter,
     oblatTypeTilTekst,
     VilkårDagligReisePiggdekk,
 } from './typer';
+import { useVilkårDagligReise } from '../../../../../context/VilkårDagligReiseContext/VilkårDagligReiseContext';
 import SmallButton from '../../../../../komponenter/Knapper/SmallButton';
 import { ResultatOgStatusKort } from '../../../../../komponenter/ResultatOgStatusKort/ResultatOgStatusKort';
 import { Skillelinje } from '../../../../../komponenter/Skillelinje';
 import { formaterIsoPeriode } from '../../../../../utils/dato';
 import { formaterTallMedTusenSkilleEllerStrek } from '../../../../../utils/fomatering';
-import {
-    AktivitetType,
-    AktivitetTypeTilTekst,
-} from '../../../Inngangsvilkår/typer/vilkårperiode/aktivitet';
 import { Fritekstfelt } from '../../Felles/Lesevisning/Fakta';
 import { VurderingRad, Vurderingsgrid } from '../../Felles/Lesevisning/Vurderingsgrid';
 
@@ -37,7 +35,8 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
     nullstillFeilmeldingRedigering,
 }) => {
     const { fakta } = vilkår;
-    const aktivitetType = fakta?.aktivitetType;
+    const { vilkårsett: dagligeReiser } = useVilkårDagligReise();
+    const reise = dagligeReiser.find((r) => r.globalId === vilkår.privatBilVilkårGlobalId);
     return (
         <ResultatOgStatusKort
             periode={vilkår}
@@ -70,14 +69,9 @@ export const LesevisningPiggdekkavgift: FC<Props> = ({
                         <Label size="small">{formaterIsoPeriode(vilkår.fom, vilkår.tom)}</Label>
                     </VStack>
                     <VStack gap="space-2">
-                        <BodyShort size="small">Aktivitet</BodyShort>
+                        <BodyShort size="small">Reise</BodyShort>
                         <Label size="small">
-                            {!fakta
-                                ? '-'
-                                : aktivitetType
-                                  ? (AktivitetTypeTilTekst[aktivitetType as AktivitetType] ??
-                                    aktivitetType)
-                                  : 'Aktiviteten er ikke tilgjengelig'}
+                            {reise ? beskrivReise(reise) : 'Reisen er ikke tilgjengelig'}
                         </Label>
                     </VStack>
                     <VStack gap="space-2">

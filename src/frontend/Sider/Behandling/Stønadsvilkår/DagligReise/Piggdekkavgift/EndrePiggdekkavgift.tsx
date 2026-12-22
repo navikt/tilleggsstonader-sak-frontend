@@ -12,6 +12,7 @@ import {
 } from '@navikt/ds-react';
 
 import styles from './Piggdekkavgift.module.css';
+import { finnPrivatBilReiser, PrivatBilReisevalg } from './PrivatBilReisevalg';
 import {
     mapTilSkjemaVilkår,
     oblatTypeTilTekst,
@@ -37,7 +38,6 @@ import { harTallverdi, tilHeltall } from '../../../../../utils/tall';
 import { fjernSpaces } from '../../../../../utils/utils';
 import SlettVilkårModal from '../../../Vilkårvurdering/EndreVilkår/SlettVilkårModal';
 import { ingenFeil } from '../../../Vilkårvurdering/validering';
-import { Aktivitetsvalg, finnOppfylteAktiviteter } from '../Aktivitetsvalg';
 
 interface Props {
     vilkår?: VilkårDagligReisePiggdekk;
@@ -56,7 +56,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
     avsluttRedigering,
     slettVilkår,
 }) => {
-    const { aktiviteter } = useVilkårDagligReise();
+    const { vilkårsett: dagligeReiser } = useVilkårDagligReise();
     const [skjemaVilkår, settSkjemaVilkår] = useState<PiggdekkavgiftVilkårSkjema>(() =>
         mapTilSkjemaVilkår(vilkår)
     );
@@ -66,9 +66,9 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         undefined
     );
     const skalViseVidereFelter = skjemaVilkår.harNødvendigeUtgifter === 'JA';
-    const oppfylteAktiviteter = finnOppfylteAktiviteter(aktiviteter, skjemaVilkår.periode);
-    const valgtAktivitet = oppfylteAktiviteter.find(
-        (aktivitet) => aktivitet.globalId === skjemaVilkår.aktivitetId
+    const privatBilReiser = finnPrivatBilReiser(dagligeReiser);
+    const valgtReise = privatBilReiser.find(
+        (reise) => reise.globalId === skjemaVilkår.privatBilVilkårGlobalId
     );
 
     const nullstillFeilmeldingerFor = (feltListe: Array<keyof FeilmeldingerPiggdekkavgift>) => {
@@ -84,22 +84,31 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         verdi: PiggdekkavgiftVilkårSkjema[Felt]
     ) => {
         settSkjemaVilkår((forrige) => ({ ...forrige, [felt]: verdi }));
-        nullstillFeilmeldingerFor([
-            felt === 'aktivitetId' ? 'aktivitet' : (felt as keyof FeilmeldingerPiggdekkavgift),
-        ]);
+        nullstillFeilmeldingerFor([felt as keyof FeilmeldingerPiggdekkavgift]);
+    };
+
+    const velgReise = (globalId: string | undefined) => {
+        const reise = privatBilReiser.find((r) => r.globalId === globalId);
+        settSkjemaVilkår((forrige) => {
+            const periodeErTom = !forrige.periode.fom && !forrige.periode.tom;
+            return {
+                ...forrige,
+                privatBilVilkårGlobalId: globalId,
+                periode:
+                    periodeErTom && reise?.fom && reise?.tom
+                        ? { fom: reise.fom, tom: reise.tom }
+                        : forrige.periode,
+            };
+        });
+        nullstillFeilmeldingerFor(['reise', 'fom', 'tom']);
     };
 
     const oppdaterPeriode = (felt: keyof Periode, dato: string | undefined) => {
-        const periode = { ...skjemaVilkår.periode, [felt]: dato || '' };
-        const aktiviteterForPerioden = finnOppfylteAktiviteter(aktiviteter, periode);
         settSkjemaVilkår((forrige) => ({
             ...forrige,
-            periode,
-            aktivitetId: aktiviteterForPerioden.some((a) => a.globalId === forrige.aktivitetId)
-                ? forrige.aktivitetId
-                : undefined,
+            periode: { ...forrige.periode, [felt]: dato || '' },
         }));
-        nullstillFeilmeldingerFor(['fom', 'tom', 'aktivitet']);
+        nullstillFeilmeldingerFor(['fom', 'tom']);
     };
 
     const oppdaterNødvendigeUtgifter = (svar: 'JA' | 'NEI') => {
@@ -108,7 +117,6 @@ export const EndrePiggdekkavgift: FC<Props> = ({
             harNødvendigeUtgifter: svar,
             ...(svar === 'NEI'
                 ? {
-                      aktivitetId: undefined,
                       vurderingBilligsteOblat: '',
                       typeOblat: undefined,
                       beløp: undefined,
@@ -119,7 +127,6 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         nullstillFeilmeldingerFor([
             'harNødvendigeUtgifter',
             'begrunnelseNødvendigeUtgifter',
-            'aktivitet',
             'vurderingBilligsteOblat',
             'typeOblat',
             'beløp',
@@ -132,7 +139,7 @@ export const EndrePiggdekkavgift: FC<Props> = ({
             return;
         }
 
-        const valideringsfeil = validerPiggdekkavgift(skjemaVilkår, valgtAktivitet !== undefined);
+        const valideringsfeil = validerPiggdekkavgift(skjemaVilkår, valgtReise !== undefined);
         settFeilmeldinger(valideringsfeil);
 
         if (harFeil(valideringsfeil)) {
@@ -154,6 +161,12 @@ export const EndrePiggdekkavgift: FC<Props> = ({
         <form autoComplete="off" onSubmit={onSubmit}>
             <ResultatOgStatusKort periode={vilkår} redigeres>
                 <VStack gap="space-8">
+                    <PrivatBilReisevalg
+                        reiser={privatBilReiser}
+                        valgtReise={valgtReise?.globalId}
+                        velgReise={velgReise}
+                        feil={feilmeldinger.reise}
+                    />
                     <HStack gap="space-16" align="start">
                         <FeilmeldingMaksBredde $maxWidth={152}>
                             <DateInputMedLeservisning
@@ -272,14 +285,6 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                             }
                                         />
                                     </Box>
-                                    <Aktivitetsvalg
-                                        aktiviteter={oppfylteAktiviteter}
-                                        aktivitetId={valgtAktivitet?.globalId}
-                                        velgAktivitet={(id) =>
-                                            oppdaterVilkår('aktivitetId', id || undefined)
-                                        }
-                                        feil={feilmeldinger.aktivitet}
-                                    />
                                 </HStack>
                             </VStack>
                         </>

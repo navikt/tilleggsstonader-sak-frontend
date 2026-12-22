@@ -7,7 +7,6 @@ export type JaNeiSvar = 'JA' | 'NEI';
 export type OblatType = 'SESONGOBLAT' | 'MÅNEDSOBLAT' | 'DAGSOBLAT';
 
 export interface PiggdekkavgiftFakta {
-    aktivitetId: string;
     vurderingBilligsteOblat: string;
     typeOblat: OblatType;
     beløp: number;
@@ -30,7 +29,9 @@ export type SvarVilkårDagligReisePiggdekk = Record<
 export interface VilkårDagligReisePiggdekk extends VilkårBase {
     fom: string;
     tom: string;
-    fakta: (PiggdekkavgiftFakta & { aktivitetType?: string | null }) | null;
+    fakta: PiggdekkavgiftFakta | null;
+    /** globalId til reisen med privat bil som piggdekkavgiften gjelder */
+    privatBilVilkårGlobalId: string;
 }
 
 export interface LagreNyttVilkårDagligReisePiggdekk {
@@ -38,6 +39,7 @@ export interface LagreNyttVilkårDagligReisePiggdekk {
     tom: string;
     svar: SvarVilkårDagligReisePiggdekk;
     fakta: PiggdekkavgiftFakta | null;
+    privatBilVilkårGlobalId: string;
 }
 
 export interface SlettVilkårDagligReisePiggdekkRequest {
@@ -51,7 +53,7 @@ export interface SlettVilkårDagligReisePiggdekkRespons {
 
 export interface PiggdekkavgiftVilkårSkjema {
     periode: Periode;
-    aktivitetId: string | undefined;
+    privatBilVilkårGlobalId: string | undefined;
     harNødvendigeUtgifter: JaNeiSvar | undefined;
     begrunnelseNødvendigeUtgifter: string;
     vurderingBilligsteOblat: string;
@@ -77,7 +79,7 @@ export type RegelstrukturDagligReisePiggdekk = Record<
 export function tomtPiggdekkavgiftVilkår(): PiggdekkavgiftVilkårSkjema {
     return {
         periode: tomPeriode,
-        aktivitetId: undefined,
+        privatBilVilkårGlobalId: undefined,
         harNødvendigeUtgifter: undefined,
         begrunnelseNødvendigeUtgifter: '',
         vurderingBilligsteOblat: '',
@@ -111,7 +113,7 @@ export function mapTilSkjemaVilkår(
             tom: vilkår.tom,
         },
         harNødvendigeUtgifter: vilkår.resultat === Vilkårsresultat.OPPFYLT ? 'JA' : 'NEI',
-        aktivitetId: vilkår.fakta?.aktivitetId,
+        privatBilVilkårGlobalId: vilkår.privatBilVilkårGlobalId,
         begrunnelseNødvendigeUtgifter: finnBegrunnelseNødvendigeUtgifter(vilkår) || '',
         vurderingBilligsteOblat: vilkår.fakta?.vurderingBilligsteOblat ?? '',
         typeOblat: vilkår.fakta?.typeOblat,
@@ -139,6 +141,9 @@ export function mapSkjemaTilLagrePayload(
     if (!vilkår.harNødvendigeUtgifter) {
         throw new Error('Mangler svar på nødvendige utgifter for piggdekk');
     }
+    if (!vilkår.privatBilVilkårGlobalId) {
+        throw new Error('Mangler reise med privat bil for piggdekk');
+    }
     const svar = vilkår.harNødvendigeUtgifter;
     const begrunnelse = vilkår.begrunnelseNødvendigeUtgifter.trim() || undefined;
 
@@ -152,13 +157,11 @@ export function mapSkjemaTilLagrePayload(
             },
         },
         fakta: svar === 'JA' ? mapFakta(vilkår) : null,
+        privatBilVilkårGlobalId: vilkår.privatBilVilkårGlobalId,
     };
 }
 
 function mapFakta(vilkår: PiggdekkavgiftVilkårSkjema): PiggdekkavgiftFakta {
-    if (!vilkår.aktivitetId) {
-        throw new Error('Mangler aktivitet for piggdekk');
-    }
     if (!vilkår.typeOblat) {
         throw new Error('Mangler type oblat for piggdekk');
     }
@@ -166,7 +169,6 @@ function mapFakta(vilkår: PiggdekkavgiftVilkårSkjema): PiggdekkavgiftFakta {
         throw new Error('Mangler beløp for piggdekk');
     }
     return {
-        aktivitetId: vilkår.aktivitetId,
         vurderingBilligsteOblat: vilkår.vurderingBilligsteOblat,
         typeOblat: vilkår.typeOblat,
         beløp: vilkår.beløp,
