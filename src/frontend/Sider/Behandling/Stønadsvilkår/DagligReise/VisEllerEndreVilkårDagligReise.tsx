@@ -1,10 +1,10 @@
 import React, { FC, useState } from 'react';
 
 import { EndreVilkårDagligReise } from './EndreVilkår/EndreVilkårDagligReise';
-import { initierSvar } from './EndreVilkår/utils';
+import { avgrensFaktaPrivatBil, initierSvar } from './EndreVilkår/utils';
 import { KopierVilkårDagligReiseModal } from './Lesevisning/Felles/KopierVilkårDagligReiseModal';
 import { LesevisningVilkårDagligReise } from './Lesevisning/LesevisningVilkårDagligReise';
-import { FaktaDagligReise } from './typer/faktaDagligReise';
+import { FaktaDagligReise, erFaktaPrivatBil } from './typer/faktaDagligReise';
 import { SvarVilkårDagligReise, VilkårDagligReise } from './typer/vilkårDagligReise';
 import { useSteg } from '../../../../context/StegContext';
 import { useVilkårDagligReise } from '../../../../context/VilkårDagligReiseContext/VilkårDagligReiseContext';
@@ -87,16 +87,18 @@ export const VisEllerEndreVilkårDagligReise: FC<Props> = ({
         settLasterOppdatering(true);
         settKopieringFeil(undefined);
 
-        // Sjekk om kopidato er innenfor eksisterende periode (og ikke lik fom)
-        if (kopidato > vilkår.fom! && kopidato <= vilkår.tom!) {
-            // Oppdater eksisterende vilkår med tom = kopidato - 1 dag
+        const { fakta, fom, tom } = vilkår;
+        if (fom && tom && kopidato > fom && kopidato <= tom) {
             const nyTomDato = dagenFør(kopidato);
+            const faktaForOriginal = erFaktaPrivatBil(fakta)
+                ? avgrensFaktaPrivatBil(fakta, fom, nyTomDato)
+                : fakta;
             const respons = await lagre(
-                { fom: vilkår.fom || '', tom: nyTomDato },
+                { fom, tom: nyTomDato },
                 vilkår.adresse,
                 vilkår.reiseId,
                 initierSvar(vilkår),
-                vilkår.fakta
+                faktaForOriginal
             );
 
             settLasterOppdatering(false);
@@ -104,7 +106,10 @@ export const VisEllerEndreVilkårDagligReise: FC<Props> = ({
             if (respons.status === RessursStatus.SUKSESS) {
                 settVisSplittModal(false);
                 settKopieringFeil(undefined);
-                startKopiering(vilkår, kopidato);
+                const faktaForKopi = erFaktaPrivatBil(fakta)
+                    ? avgrensFaktaPrivatBil(fakta, kopidato, tom)
+                    : fakta;
+                startKopiering({ ...vilkår, fakta: faktaForKopi }, kopidato);
             } else {
                 settKopieringFeil(
                     feiletRessursTilFeilmelding(respons, 'Kunne ikke oppdatere eksisterende vilkår')

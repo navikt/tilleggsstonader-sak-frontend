@@ -54,7 +54,6 @@ interface FaktaSkjema {
     erUtgifterDokumentert: DokumenterteUtgifter['erUtgifterDokumentert'] | undefined;
     begrunnelseDokumenterteUtgifter: string;
     nødvendigUtgift: NødvendigUtgift | undefined;
-    beløpSomKanDekkes: string;
     avstandEnVei: string;
     bompenger: string;
     ferge: string;
@@ -81,7 +80,6 @@ const tommeFakta: FaktaSkjema = {
     erUtgifterDokumentert: undefined,
     begrunnelseDokumenterteUtgifter: '',
     nødvendigUtgift: undefined,
-    beløpSomKanDekkes: '',
     avstandEnVei: '',
     henger: '',
     leiebil: '',
@@ -132,7 +130,6 @@ function tilFaktaSkjema(fakta?: FaktaFlytting): FaktaSkjema {
             erUtgifterDokumentert: fakta.dokumenterteUtgifter.erUtgifterDokumentert,
             begrunnelseDokumenterteUtgifter: fakta.dokumenterteUtgifter.begrunnelse ?? '',
             nødvendigUtgift: fakta.nødvendigUtgift,
-            beløpSomKanDekkes: fakta.beløpSomKanDekkes?.toString() ?? '',
         };
     }
     if (fakta?.type === 'FLYTTING_FLYTTE_SELV') {
@@ -239,14 +236,11 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
         settFakta((forrige) => ({
             ...forrige,
             nødvendigUtgift,
-            beløpSomKanDekkes:
-                nødvendigUtgift.erUtgiftenNødvendig === 'NEI' ? forrige.beløpSomKanDekkes : '',
         }));
         settFeilmeldinger((forrige) => ({
             ...forrige,
             nødvendigUtgift: undefined,
             begrunnelseNødvendigUtgift: undefined,
-            beløpSomKanDekkes: undefined,
         }));
     };
 
@@ -291,10 +285,6 @@ export const FlyttingSkjema: React.FC<Props> = ({ vilkår, målgrupper, avbryt, 
                 })),
                 dokumenterteUtgifter,
                 nødvendigUtgift,
-                beløpSomKanDekkes:
-                    nødvendigUtgift.erUtgiftenNødvendig === 'NEI'
-                        ? tallEllerNull(skjema.beløpSomKanDekkes)
-                        : null,
             };
         }
         return {
@@ -569,7 +559,7 @@ const EndreFaktaFlyttebyrå: React.FC<{
                     feilNødvendigUtgift={feilmeldinger.nødvendigUtgift}
                     feilBegrunnelse={feilmeldinger.begrunnelseNødvendigUtgift}
                     beskrivelse="Vurder om den oppgitte flytteutgiften er på et rimelig nivå."
-                    begrunnelseBeskrivelse="Begrunn hvorfor flytteutgiften ikke vurderes som nødvendig."
+                    begrunnelseBeskrivelse="Begrunn hvorfor flytteutgiften ikke vurderes som nødvendig. Oppgi hvilke flyttebyråer du har endret beløpet for, og hvorfor."
                     oppdaterFakta={oppdaterNødvendigUtgift}
                 />
             </FeilmeldingMaksBredde>
@@ -591,7 +581,7 @@ const EndreFaktaFlyttebyrå: React.FC<{
                         <FeilmeldingMaksBredde $maxWidth={300}>
                             <TextField
                                 autoComplete="off"
-                                label={`Pris på tilbud ${indeks + 1} i kroner`}
+                                label={`Godkjent beløp fra tilbud ${indeks + 1}`}
                                 value={tilbud.pris}
                                 error={feilmeldinger.tilbud?.[indeks]?.pris}
                                 inputMode="numeric"
@@ -604,30 +594,6 @@ const EndreFaktaFlyttebyrå: React.FC<{
                     </HGrid>
                 );
             })}
-            {fakta.nødvendigUtgift?.erUtgiftenNødvendig === 'NEI' && (
-                <FeilmeldingMaksBredde $maxWidth={240}>
-                    <HStack maxWidth={'240px'}>
-                        <TextField
-                            label="Beløp som kan dekkes"
-                            description="Siden hele utgiften ikke anses som nødvendig må du legge inn hvilken sum av tilbudet som kan dekkes"
-                            value={fakta.beløpSomKanDekkes}
-                            error={feilmeldinger.beløpSomKanDekkes}
-                            inputMode="numeric"
-                            onChange={(event) => {
-                                settFakta((forrige) => ({
-                                    ...forrige,
-                                    beløpSomKanDekkes: event.target.value,
-                                }));
-                                settFeilmeldinger((forrige) => ({
-                                    ...forrige,
-                                    beløpSomKanDekkes: undefined,
-                                }));
-                            }}
-                            size="small"
-                        />
-                    </HStack>
-                </FeilmeldingMaksBredde>
-            )}
             <Skillelinje />
             <DokumenterteUtgifterFelt
                 beskrivelse="Det kan bare utbetales stønad for dokumenterte utgifter, for eksempel faktura eller kvittering som viser at utgifter er pådratt eller betalt. Pristilbud, anbud og anslag over framtidige utgifter er ikke tilstrekkelig dokumentasjon."

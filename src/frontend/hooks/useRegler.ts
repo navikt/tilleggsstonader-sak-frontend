@@ -30,6 +30,8 @@ const regelstrukturUrl = (vilkårType: StønadsvilkårType): string => {
             return '/api/sak/vilkar/daglig-reise/regler';
         case StønadsvilkårType.DAGLIG_REISE_PIGGDEKK:
             return '/api/sak/vilkar/daglig-reise/piggdekk/regler';
+        case StønadsvilkårType.REISE_ARBEID:
+            return `/api/sak/vilkar/reise-arbeid/regler`;
         case StønadsvilkårType.REISE_TIL_SAMLING:
             return '/api/sak/vilkar/reise-til-samling/regler';
         case StønadsvilkårType.REISE_OPPSTART_AVSLUTNING_HJEMREISE:

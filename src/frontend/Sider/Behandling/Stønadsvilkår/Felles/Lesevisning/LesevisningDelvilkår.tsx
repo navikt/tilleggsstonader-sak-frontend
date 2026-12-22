@@ -1,9 +1,9 @@
-import React, { FC, Fragment } from 'react';
+import React, { FC } from 'react';
 
-import { BodyShort, HGrid, Label, VStack } from '@navikt/ds-react';
+import { VStack } from '@navikt/ds-react';
 
-import begrunnelseStyles from '../../../../../komponenter/Begrunnelse.module.css';
-import { Skillelinje } from '../../../../../komponenter/Skillelinje';
+import { Fritekstfelt } from './Fakta';
+import { VurderingRad, Vurderingsgrid } from './Vurderingsgrid';
 import { Delvilkår } from '../../../vilkår';
 import {
     regelIdTilSpørsmålKortversjon,
@@ -18,50 +18,21 @@ export const LesevisningDelvilkår: FC<{
     return (
         <VStack gap="space-16" paddingBlock="space-16 space-0">
             {delvilkårsett.map((delvilkår, index) => (
-                <HGrid
-                    key={index}
-                    gap="space-16 space-24"
-                    columns="minmax(100px, max-content) 1fr"
-                    height="fit-content"
-                >
-                    {delvilkår.vurderinger.map((vurdering, i) => {
-                        if (!vurdering.svar) return null;
-
-                        return (
-                            <Fragment key={i}>
-                                <VStack>
-                                    <BodyShort weight="semibold" size="small">
-                                        {regelIdTilSpørsmålKortversjon[vurdering.regelId]}
-                                    </BodyShort>
-                                    {vurdering.svar && (
-                                        <BodyShort size="small">
-                                            {svarIdTilTekstKorversjon[vurdering.svar]}
-                                        </BodyShort>
-                                    )}
-                                </VStack>
-                                <BodyShort
-                                    size="small"
-                                    className={begrunnelseStyles.bevarLinjeskift}
-                                >
-                                    {vurdering.begrunnelse}
-                                </BodyShort>
-                                {skalViseSkillelinje && i < delvilkår.vurderinger.length - 1 && (
-                                    <div style={{ gridColumn: '1 / -1' }}>
-                                        <Skillelinje utenMargin />
-                                    </div>
-                                )}
-                            </Fragment>
-                        );
-                    })}
-                </HGrid>
+                <Vurderingsgrid key={index} skalViseSkillelinje={skalViseSkillelinje}>
+                    {delvilkår.vurderinger.map((vurdering) =>
+                        vurdering.svar ? (
+                            <VurderingRad
+                                key={vurdering.regelId}
+                                spørsmål={regelIdTilSpørsmålKortversjon[vurdering.regelId]}
+                                svar={svarIdTilTekstKorversjon[vurdering.svar]}
+                                begrunnelse={vurdering.begrunnelse}
+                            />
+                        ) : null
+                    )}
+                </Vurderingsgrid>
             ))}
             {slettetKommentar && (
-                <VStack gap="space-4">
-                    <Label size="small">Begrunnelse for sletting:</Label>
-                    <BodyShort size="small" className={begrunnelseStyles.bevarLinjeskift}>
-                        {slettetKommentar}
-                    </BodyShort>
-                </VStack>
+                <Fritekstfelt label="Begrunnelse for sletting" tekst={slettetKommentar} />
             )}
         </VStack>
     );

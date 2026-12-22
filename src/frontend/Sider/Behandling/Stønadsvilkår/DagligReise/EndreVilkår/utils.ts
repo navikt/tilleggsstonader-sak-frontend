@@ -135,3 +135,20 @@ export const tomtPrivatBil: FaktaPrivatBil = {
     aktivitetId: '',
     aktivitetType: undefined,
 };
+
+export function avgrensFaktaPrivatBil(
+    fakta: FaktaPrivatBil,
+    fom: string,
+    tom: string
+): FaktaPrivatBil {
+    return {
+        ...fakta,
+        faktaDelperioder: fakta.faktaDelperioder
+            .filter((periode) => periode.fom <= tom && periode.tom >= fom)
+            .map((periode) => ({
+                ...periode,
+                fom: periode.fom < fom ? fom : periode.fom,
+                tom: periode.tom > tom ? tom : periode.tom,
+            })),
+    };
+}

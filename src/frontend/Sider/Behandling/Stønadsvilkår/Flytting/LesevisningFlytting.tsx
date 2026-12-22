@@ -23,8 +23,8 @@ import { ResultatOgStatusKort } from '../../../../komponenter/ResultatOgStatusKo
 import { Skillelinje } from '../../../../komponenter/Skillelinje';
 import { VertikalSkillelinje } from '../../../../komponenter/VertikalSkillelinje';
 import { formaterDato } from '../../../../utils/dato';
-import { formaterTallMedTusenSkilleEllerStrek } from '../../../../utils/fomatering';
 import { Vilkårsresultat } from '../../vilkår';
+import { Faktaliste, Faktarad } from '../Felles/Lesevisning/Fakta';
 import { LesevisningDelvilkår } from '../Felles/Lesevisning/LesevisningDelvilkår';
 import { LesevisningNødvendigUtgift } from '../Felles/Lesevisning/LesevisningNødvendigUtgift';
 
@@ -190,14 +190,6 @@ const LesevisningFlyttingFlyttebyrå: React.FC<{
                 ))}
             </HStack>
             <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
-            {fakta.beløpSomKanDekkes !== null && (
-                <VStack gap="space-4">
-                    <BodyShort weight="semibold" size="small">
-                        Beløp som kan dekkes
-                    </BodyShort>
-                    <BodyShort size="small">{fakta.beløpSomKanDekkes} kr</BodyShort>
-                </VStack>
-            )}
             <LesevisningDokumenterteUtgifter dokumenterteUtgifter={fakta.dokumenterteUtgifter} />
         </VStack>
     );
@@ -208,29 +200,16 @@ const LesevisningFlyttingPrivatBil: React.FC<{
 }> = ({ fakta }) => {
     return (
         <VStack gap="space-12">
-            <HStack justify={'space-between'}>
-                <BodyShort size="small" weight="semibold">
-                    {'Reiseavstand i km én vei'}
-                </BodyShort>
-                <BodyShort size="small">
-                    {fakta.avstandEnVei
-                        ? `${formaterTallMedTusenSkilleEllerStrek(fakta.avstandEnVei)} km`
-                        : '-'}
-                </BodyShort>
-            </HStack>
-
-            {ekstrakostnaderFlytting.map(({ felt, label }) => (
-                <HStack justify={'space-between'} key={felt}>
-                    <BodyShort size="small" weight="semibold">
-                        {label}
-                    </BodyShort>
-                    <BodyShort size="small">
-                        {fakta[felt] !== null && fakta[felt] !== undefined
-                            ? `${formaterTallMedTusenSkilleEllerStrek(fakta[felt])} kr`
-                            : 'Ingen kostnad'}
-                    </BodyShort>
-                </HStack>
-            ))}
+            <Faktaliste>
+                <Faktarad
+                    label="Reiseavstand i km én vei"
+                    type="kilometer"
+                    verdi={fakta.avstandEnVei}
+                />
+                {ekstrakostnaderFlytting.map(({ felt, label }) => (
+                    <Faktarad key={felt} label={label} type="kroner" verdi={fakta[felt]} />
+                ))}
+            </Faktaliste>
             <LesevisningNødvendigUtgift nødvendigUtgift={fakta.nødvendigUtgift} />
             <LesevisningDokumenterteUtgifter dokumenterteUtgifter={fakta.dokumenterteUtgifter} />
         </VStack>

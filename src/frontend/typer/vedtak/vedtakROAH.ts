@@ -47,7 +47,9 @@ export interface BeregningsgrunnlagPrivatBilROAH extends BeregningsgrunnlagFelle
     transportmiddel: 'PRIVAT_BIL';
     sats: number;
     totalReiseavstand: number;
+    kjøreutgift: number;
     ekstrakostnader: {
+        totalsum: number;
         bompenger?: number | null;
         fergekostnad?: number | null;
         parkering?: number | null;
