@@ -59,7 +59,7 @@ export const EndreFaktaPrivatBil: React.FC<{
             <HStack gap="space-16" align="start">
                 <FeilmeldingMaksBredde $maxWidth={180}>
                     <TextField
-                        label="Samlet kjøreavstand tur/retur i km"
+                        label="Samlet kjøreavstand i km"
                         size="small"
                         error={feilmeldinger?.reiseavstand}
                         value={harTallverdi(fakta.reiseavstand) ? fakta.reiseavstand : ''}
