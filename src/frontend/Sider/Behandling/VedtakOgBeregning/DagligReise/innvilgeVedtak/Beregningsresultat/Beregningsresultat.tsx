@@ -3,6 +3,7 @@ import React, { FC } from 'react';
 import { VStack } from '@navikt/ds-react';
 
 import { BeregningOffentligTransport } from './OffentligTransport';
+import { BeregningPiggdekkavgift } from './Piggdekkavgift';
 import { BeregningsresultatRammevedtakPrivatBil } from './Rammevedtak';
 import {
     BeregningsresultatDagligReise,
@@ -32,6 +33,9 @@ export const Beregningsresultat: FC<Props> = ({ beregningsresultat, rammevedtakP
                 )}
                 {rammevedtakPrivatBil && (
                     <BeregningsresultatRammevedtakPrivatBil rammevedtak={rammevedtakPrivatBil} />
+                )}
+                {beregningsresultat.piggdekk && (
+                    <BeregningPiggdekkavgift beregningsresultat={beregningsresultat.piggdekk} />
                 )}
             </>
             <HvorforVisesIkkeFlereEndringerReadMore
