@@ -268,7 +268,8 @@ export const EndrePiggdekkavgift: FC<Props> = ({
                                     <Box width="240px">
                                         <TextField
                                             autoComplete="off"
-                                            label="Beløp bruker skal få utbetalt per måned"
+                                            label="Beløp til utbetaling"
+                                            description="Hele beløpet utbetales én gang."
                                             size="small"
                                             inputMode="numeric"
                                             error={feilmeldinger.beløp}

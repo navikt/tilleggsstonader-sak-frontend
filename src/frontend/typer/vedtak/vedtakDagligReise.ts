@@ -3,6 +3,7 @@ import { TypeVedtak } from './vedtak';
 import { Vedtaksperiode } from './vedtakperiode';
 import { AvslagRequest } from '../../hooks/useLagreAvslag';
 import { OpphørRequest } from '../../hooks/useLagreOpphør';
+import { OblatType } from '../../Sider/Behandling/Stønadsvilkår/DagligReise/Piggdekkavgift/typer';
 import { VedtaksperiodeUtenAktivitetDto } from '../../Sider/Behandling/VedtakOgBeregning/Felles/vedtaksperioder/vedtaksperiodeUtils';
 import { Periode } from '../../utils/periode';
 import { BillettType } from '../behandling/behandlingFakta/faktaReise';
@@ -46,6 +47,7 @@ export interface BeregningDagligReise {
 export interface BeregningsresultatDagligReise {
     offentligTransport?: BeregningsresultatOffentligTransport;
     privatBil?: BeregningsresultatPrivatBil;
+    piggdekk?: BeregningsresultatPiggdekk;
     tidligsteEndring?: string;
     beregningsplan: Beregningsplan;
 }
@@ -148,4 +150,20 @@ export interface BeregningsresultatPrivatBilDag {
     dato: string;
     parkeringskostnad: number;
     stønadsbeløpForDag: number;
+}
+
+export interface BeregningsresultatPiggdekk {
+    piggdekkavgifter: BeregningsresultatForPiggdekkavgift[];
+}
+
+export interface BeregningsresultatForPiggdekkavgift {
+    reiseId: string;
+    adresse?: string;
+    fom: string;
+    tom: string;
+    typeOblat: OblatType;
+    beløp: number;
+    utbetalingsdato: string;
+    brukersNavKontor?: string;
+    fraTidligereVedtak: boolean;
 }
