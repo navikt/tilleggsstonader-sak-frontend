@@ -2,62 +2,68 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { useApp } from '../context/AppContext';
 import { useBehandling } from '../context/BehandlingContext';
-import { paraplyvilkårFraAktiviteter } from '../context/VilkårROAHContext/utils';
 import { VilkårDagligReisePiggdekk } from '../Sider/Behandling/Stønadsvilkår/DagligReise/Piggdekkavgift/typer';
 import { VilkårDagligReise } from '../Sider/Behandling/Stønadsvilkår/DagligReise/typer/vilkårDagligReise';
 import { VilkårFlytting } from '../Sider/Behandling/Stønadsvilkår/Flytting/typer/vilkårFlytting';
 import { Reise } from '../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/vilkårReiseArbeid';
 import { VilkårReiseTilSamling } from '../Sider/Behandling/Stønadsvilkår/ReiseTilSamling/typer/vilkårReiseTilSamling';
-import {
-    AktivitetMedVilkårMidlertidigBosted,
-    VilkårMidlertidigBosted,
-} from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
-import { Vilkårsvurdering } from '../Sider/Behandling/vilkår';
-import {
-    byggHenterRessurs,
-    byggRessursSuksess,
-    byggTomRessurs,
-    Ressurs,
-    RessursStatus,
-} from '../typer/ressurs';
+import { AktivitetMedVilkårMidlertidigBosted } from '../Sider/Behandling/Stønadsvilkår/ROAH/typer/vilkårROAH';
+import { StønadsvilkårType, Vilkårsvurdering } from '../Sider/Behandling/vilkår';
+import { byggHenterRessurs, byggTomRessurs, Ressurs } from '../typer/ressurs';
 
-export const useHentVilkårFlytting = (): {
-    eksisterendeVilkår: Ressurs<VilkårFlytting[]>;
-} => {
+const pathForVilkårstype: Record<StønadsvilkårType, string | undefined> = {
+    [StønadsvilkårType.UTGIFTER_OVERNATTING]: undefined,
+    [StønadsvilkårType.LØPENDE_UTGIFTER_EN_BOLIG]: undefined,
+    [StønadsvilkårType.LØPENDE_UTGIFTER_TO_BOLIGER]: undefined,
+    [StønadsvilkårType.PASS_BARN]: undefined,
+    [StønadsvilkårType.FLYTTING_TSO]: 'flytting',
+    [StønadsvilkårType.FLYTTING_TSR]: 'flytting',
+    [StønadsvilkårType.REISE_ARBEID]: 'reise-arbeid',
+    [StønadsvilkårType.DAGLIG_REISE]: 'daglig-reise',
+    [StønadsvilkårType.DAGLIG_REISE_PIGGDEKK]: 'daglig-reise/piggdekk',
+    [StønadsvilkårType.REISE_TIL_SAMLING]: 'reise-til-samling',
+    [StønadsvilkårType.REISE_OPPSTART_AVSLUTNING_HJEMREISE]: 'reise-oppstart-avslutning-hjemreise',
+};
+
+const useHentVilkår = <T>(type: StønadsvilkårType): { eksisterendeVilkår: Ressurs<T> } => {
     const { request } = useApp();
     const { behandling } = useBehandling();
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårFlytting[]>>(byggHenterRessurs());
+    const [eksisterendeVilkår, settEksisterendeVilkår] = useState<Ressurs<T>>(byggHenterRessurs());
+
+    const path = pathForVilkårstype[type];
+    if (!path) {
+        throw new Error(`Mangler path for ${type}. Bruk useHentVilkårsvurdering i stedet.`);
+    }
 
     useEffect(() => {
-        request<VilkårFlytting[], null>(`/api/sak/vilkar/flytting/${behandling.id}`, 'GET').then(
+        request<T, null>(`/api/sak/vilkar/${path}/${behandling.id}`, 'GET').then(
             settEksisterendeVilkår
         );
-    }, [request, behandling.id]);
+    }, [request, behandling.id, path]);
 
     return { eksisterendeVilkår };
 };
 
-export function useHentVilkårReiseArbeid(): { eksisterendeVilkår: Ressurs<Reise[]> } {
-    const { request } = useApp();
-    const { behandling } = useBehandling();
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<Reise[]>>(byggHenterRessurs());
+export const useHentVilkårFlytting = (
+    vilkårType: StønadsvilkårType.FLYTTING_TSO | StønadsvilkårType.FLYTTING_TSR
+) => useHentVilkår<VilkårFlytting[]>(vilkårType);
 
-    useEffect(() => {
-        let aktiv = true;
-        request<Reise[], null>(`/api/sak/vilkar/reise-arbeid/${behandling.id}`, 'GET').then(
-            (respons) => {
-                if (aktiv) settEksisterendeVilkår(respons);
-            }
-        );
-        return () => {
-            aktiv = false;
-        };
-    }, [request, behandling.id]);
+export const useHentVilkårReiseArbeid = () =>
+    useHentVilkår<Reise[]>(StønadsvilkårType.REISE_ARBEID);
 
-    return { eksisterendeVilkår };
-}
+export const useHentVilkårDagligReise = () =>
+    useHentVilkår<VilkårDagligReise[]>(StønadsvilkårType.DAGLIG_REISE);
+
+export const useHentVilkårDagligReisePiggdekk = () =>
+    useHentVilkår<VilkårDagligReisePiggdekk[]>(StønadsvilkårType.DAGLIG_REISE_PIGGDEKK);
+
+export const useHentVilkårReiseTilSamling = () =>
+    useHentVilkår<VilkårReiseTilSamling[]>(StønadsvilkårType.REISE_TIL_SAMLING);
+
+export const useHentVilkårROAH = () =>
+    useHentVilkår<AktivitetMedVilkårMidlertidigBosted[]>(
+        StønadsvilkårType.REISE_OPPSTART_AVSLUTNING_HJEMREISE
+    );
 
 export const useHentVilkårsvurdering = (): {
     hentVilkårsvurdering: (behandlingsId: string) => void;
@@ -80,113 +86,5 @@ export const useHentVilkårsvurdering = (): {
     return {
         hentVilkårsvurdering,
         vilkårsvurdering,
-    };
-};
-
-export const useHentVilkårDagligReise = (): {
-    eksisterendeVilkår: Ressurs<VilkårDagligReise[]>;
-} => {
-    const { request } = useApp();
-    const { behandling } = useBehandling();
-
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårDagligReise[]>>(byggTomRessurs());
-
-    const hentEksisterendeVilkår = useCallback(() => {
-        request<VilkårDagligReise[], null>(
-            `/api/sak/vilkar/daglig-reise/${behandling.id}`,
-            'GET'
-        ).then(settEksisterendeVilkår);
-    }, [request, behandling.id]);
-
-    useEffect(() => {
-        hentEksisterendeVilkår();
-    }, [hentEksisterendeVilkår]);
-
-    return {
-        eksisterendeVilkår,
-    };
-};
-
-export const useHentVilkårReiseTilSamling = (): {
-    eksisterendeVilkår: Ressurs<VilkårReiseTilSamling[]>;
-} => {
-    const { request } = useApp();
-    const { behandling } = useBehandling();
-
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårReiseTilSamling[]>>(byggTomRessurs());
-
-    const hentEksisterendeVilkår = useCallback(() => {
-        request<VilkårReiseTilSamling[], null>(
-            `/api/sak/vilkar/reise-til-samling/${behandling.id}`,
-            'GET'
-        ).then(settEksisterendeVilkår);
-    }, [request, behandling.id]);
-
-    useEffect(() => {
-        hentEksisterendeVilkår();
-    }, [hentEksisterendeVilkår]);
-
-    return {
-        eksisterendeVilkår,
-    };
-};
-
-export const useHentVilkårROAH = (): {
-    eksisterendeVilkår: Ressurs<VilkårMidlertidigBosted[]>;
-} => {
-    const { request } = useApp();
-    const { behandling } = useBehandling();
-
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårMidlertidigBosted[]>>(byggTomRessurs());
-
-    const hentEksisterendeVilkår = useCallback(() => {
-        request<AktivitetMedVilkårMidlertidigBosted[], null>(
-            `/api/sak/vilkar/reise-oppstart-avslutning-hjemreise/${behandling.id}`,
-            'GET'
-        ).then((respons) => {
-            if (respons.status === RessursStatus.SUKSESS) {
-                settEksisterendeVilkår(
-                    byggRessursSuksess(paraplyvilkårFraAktiviteter(respons.data))
-                );
-            } else {
-                settEksisterendeVilkår(respons);
-            }
-        });
-    }, [request, behandling.id]);
-
-    useEffect(() => {
-        hentEksisterendeVilkår();
-    }, [hentEksisterendeVilkår]);
-
-    return {
-        eksisterendeVilkår,
-    };
-};
-
-export const useHentVilkårDagligReisePiggdekk = (): {
-    eksisterendeVilkår: Ressurs<VilkårDagligReisePiggdekk[]>;
-} => {
-    const { request } = useApp();
-    const { behandling } = useBehandling();
-
-    const [eksisterendeVilkår, settEksisterendeVilkår] =
-        useState<Ressurs<VilkårDagligReisePiggdekk[]>>(byggTomRessurs());
-
-    const hentEksisterendeVilkår = useCallback(() => {
-        request<VilkårDagligReisePiggdekk[], null>(
-            `/api/sak/vilkar/daglig-reise/piggdekk/${behandling.id}`,
-            'GET'
-        ).then(settEksisterendeVilkår);
-    }, [request, behandling.id]);
-
-    useEffect(() => {
-        hentEksisterendeVilkår();
-    }, [hentEksisterendeVilkår]);
-
-    return {
-        eksisterendeVilkår,
     };
 };
