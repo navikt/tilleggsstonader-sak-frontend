@@ -1,5 +1,6 @@
 import { TypeVilkårFaktaFlytting } from './faktaFlytting';
-import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
+import { SvarId } from '../../../../../typer/regel';
+import { Regelstruktur, Svaralternativ } from '../../../../../typer/regelstruktur';
 
 /**
  * Grunnen til at det her er 3 versjoner av "må flytte for å starte i arbeid" er at TSR har et spørsmål som er duplisert for å slippe å lage en workaround på hvordan oppfylt/ikke oppfylt fungerer.
@@ -54,17 +55,6 @@ export const delvilkårHjelpetekster: Partial<Record<RegelIdFlytting, string>> =
         'Dersom bruker flyttet til aktivitetssted for å gjennomføre, kan de ha rett på å flytte hjem også',
 };
 
-export interface SvaralternativFlytting {
-    svarId: SvarId;
-    nesteRegelId?: RegelIdFlytting | null;
-    begrunnelseType: BegrunnelseRegel;
-    tilhørendeFaktaType?: TypeVilkårFaktaFlytting | null;
-}
+export type SvaralternativFlytting = Svaralternativ<RegelIdFlytting, TypeVilkårFaktaFlytting>;
 
-interface RegelInfo {
-    erHovedregel: boolean;
-    reglerSomMåNullstilles: RegelIdFlytting[];
-    svaralternativer: SvaralternativFlytting[];
-}
-
-export type RegelstrukturFlytting = Record<RegelIdFlytting, RegelInfo>;
+export type RegelstrukturFlytting = Regelstruktur<RegelIdFlytting, TypeVilkårFaktaFlytting>;

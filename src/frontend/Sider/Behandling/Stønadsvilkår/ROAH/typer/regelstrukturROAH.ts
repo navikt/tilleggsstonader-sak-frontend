@@ -1,4 +1,8 @@
-import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
+import {
+    RegelInfo as FellesRegelInfo,
+    Regelstruktur as FellesRegelstruktur,
+    Svaralternativ,
+} from '../../../../../typer/regelstruktur';
 
 export interface RegelstrukturROAH {
     oppstart: Regelstruktur;
@@ -24,20 +28,11 @@ export enum RegelIdROAH {
     ROAH_HAR_DOKUMENTERTE_SÆRSKILTE_BEHOV_FLERE_HJEMREISER = 'ROAH_HAR_DOKUMENTERTE_SÆRSKILTE_BEHOV_FLERE_HJEMREISER',
 }
 
-export interface RegelInfo {
-    erHovedregel: boolean;
-    reglerSomMåNullstilles: RegelIdROAH[];
-    svaralternativer: SvarAlternativ[];
-}
+export type RegelInfo = FellesRegelInfo<RegelIdROAH, TypeVilkårFakta>;
 
-export type Regelstruktur = Partial<Record<RegelIdROAH, RegelInfo>>;
+export type Regelstruktur = Partial<FellesRegelstruktur<RegelIdROAH, TypeVilkårFakta>>;
 
-export interface SvarAlternativ {
-    svarId: SvarId;
-    nesteRegelId: RegelIdROAH | undefined;
-    begrunnelseType: BegrunnelseRegel;
-    tilhørendeFaktaType: TypeVilkårFakta;
-}
+export type SvarAlternativ = Svaralternativ<RegelIdROAH, TypeVilkårFakta>;
 
 export type TypeVilkårFakta =
     | 'REISE_OPPSTART_AVSLUTNING_HJEMREISE_OFFENTLIG_TRANSPORT'

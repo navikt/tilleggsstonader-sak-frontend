@@ -4,7 +4,7 @@ import { VStack } from '@navikt/ds-react';
 
 import { EndreDelvilkår } from './EndreDelvilkår';
 import { SvarId } from '../../../../../typer/regel';
-import { initierAktiveDelvilkår } from '../EndreVilkår/utils';
+import { initierAktiveDelvilkår } from '../../regelstrukturUtils';
 import { FeilmeldingerReisevilkårROAH } from '../EndreVilkår/validering';
 import {
     RegelIdROAH,
