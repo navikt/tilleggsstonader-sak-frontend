@@ -1,0 +1,9 @@
+.feilmelding {
+    color: var(--ax-text-danger);
+}
+
+.sporsmalOgBegrunnelse {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(260px, 480px);
+    gap: 12px;
+}

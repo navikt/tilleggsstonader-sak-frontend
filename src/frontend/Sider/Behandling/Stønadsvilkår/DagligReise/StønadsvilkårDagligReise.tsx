@@ -1,10 +1,13 @@
 import React, { useEffect, useId } from 'react';
 
+import { useFlag } from '@unleash/proxy-client-react';
+
 import { BriefcaseIcon } from '@navikt/aksel-icons';
 import { Alert, BodyShort, VStack } from '@navikt/ds-react';
 
 import { KopierVilkårDagligReise } from './EndreVilkår/KopierVilkårDagligReise';
 import { NyttVilkårDagligReise } from './EndreVilkår/NyttVilkårDagligReise';
+import { PiggdekkPanel } from './Piggdekkavgift/PiggdekkPanel';
 import { erFaktaPrivatBil } from './typer/faktaDagligReise';
 import { RegelstrukturDagligReise } from './typer/regelstrukturDagligReise';
 import { VilkårDagligReise } from './typer/vilkårDagligReise';
@@ -23,6 +26,7 @@ import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
 import { VilkårPanel } from '../../../../komponenter/VilkårPanel/VilkårPanel';
 import { Steg } from '../../../../typer/behandling/steg';
 import { formaterIsoPeriode, leggTilDager } from '../../../../utils/dato';
+import { Toggle } from '../../../../utils/toggles';
 import {
     Aktivitet,
     AktivitetTypeTilTekst,
@@ -35,6 +39,8 @@ import {
     AktivitetDagligReiseTsr,
     erAktivitetDagligReiseTsr,
 } from '../../Inngangsvilkår/typer/vilkårperiode/aktivitetDagligReiseTsr';
+import { PeriodeStatus } from '../../Inngangsvilkår/typer/vilkårperiode/vilkårperiode';
+import { StønadsvilkårType } from '../../vilkår';
 
 type AktivitetDagligReise = AktivitetDagligReiseTso | AktivitetDagligReiseTsr;
 
@@ -111,7 +117,9 @@ function finnPerioderMedForMangeReisedager(
 
 export const StønadsvilkårDagligReise = () => {
     const { behandling } = useBehandling();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReise>(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturDagligReise>(
+        StønadsvilkårType.DAGLIG_REISE
+    );
     const { eksisterendeVilkår } = useHentVilkårDagligReise();
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
@@ -138,6 +146,7 @@ export const StønadsvilkårDagligReise = () => {
 
 const StønadsvilkårInnhold = () => {
     const { vilkårsett, aktiviteter } = useVilkårDagligReise();
+    const kanBehandlePiggdekk = useFlag(Toggle.KAN_BEHANDLE_PIGGDEKK);
     const { settUlagretKomponent, nullstillUlagretKomponent } = useApp();
 
     const [vilkårSomKopieres, settVilkårSomKopieres] = React.useState<
@@ -190,58 +199,67 @@ const StønadsvilkårInnhold = () => {
         avsluttRedigering();
     };
 
+    const skalVisePiggdekkpanel =
+        kanBehandlePiggdekk &&
+        vilkårsett.some(
+            (vilkår) => vilkår.status !== PeriodeStatus.SLETTET && erFaktaPrivatBil(vilkår.fakta)
+        );
+
     const perioderMedForMangeReisedager = finnPerioderMedForMangeReisedager(
         vilkårsett,
         aktiviteter
     );
 
     return (
-        <VilkårPanel tittel={'Daglige reiser'} ikon={<BriefcaseIcon />}>
-            {vilkårsett.map((vilkår) => (
-                <React.Fragment key={vilkår.id}>
-                    <VisEllerEndreVilkårDagligReise
-                        vilkår={vilkår}
-                        redigerer={redigererVilkårId === vilkår.id}
-                        redigererAnnetVilkår={
-                            redigererVilkårId !== undefined && redigererVilkårId !== vilkår.id
-                        }
-                        startRedigering={() => startRedigering(vilkår.id)}
-                        avsluttRedigering={avsluttRedigering}
-                        startKopiering={startKopiering}
-                    />
-                    {vilkårSomKopieres && vilkårSomKopieres.id === vilkår.id && (
-                        <KopierVilkårDagligReise
-                            kopierFra={vilkårSomKopieres}
-                            avsluttKopiering={avsluttKopiering}
-                            tomFraVilkårSomKopieres={originalTomForKopiering}
+        <>
+            <VilkårPanel tittel={'Daglige reiser'} ikon={<BriefcaseIcon />}>
+                {vilkårsett.map((vilkår) => (
+                    <React.Fragment key={vilkår.id}>
+                        <VisEllerEndreVilkårDagligReise
+                            vilkår={vilkår}
+                            redigerer={redigererVilkårId === vilkår.id}
+                            redigererAnnetVilkår={
+                                redigererVilkårId !== undefined && redigererVilkårId !== vilkår.id
+                            }
+                            startRedigering={() => startRedigering(vilkår.id)}
+                            avsluttRedigering={avsluttRedigering}
+                            startKopiering={startKopiering}
                         />
-                    )}
-                </React.Fragment>
-            ))}
+                        {vilkårSomKopieres && vilkårSomKopieres.id === vilkår.id && (
+                            <KopierVilkårDagligReise
+                                kopierFra={vilkårSomKopieres}
+                                avsluttKopiering={avsluttKopiering}
+                                tomFraVilkårSomKopieres={originalTomForKopiering}
+                            />
+                        )}
+                    </React.Fragment>
+                ))}
 
-            {perioderMedForMangeReisedager.length > 0 && (
-                <Alert variant="warning" size="small">
-                    <VStack gap="space-4">
-                        <BodyShort size="small">
-                            Antall reisedager er høyere enn antall aktivitetsdager i følgende
-                            periode(r):
-                        </BodyShort>
-
-                        {perioderMedForMangeReisedager.map((periode) => (
-                            <BodyShort size="small" key={`${periode.fom}-${periode.tom}`}>
-                                {formaterIsoPeriode(periode.fom, periode.tom)}:{' '}
-                                {periode.antallReisedager} reisedager.{' '}
-                                {`${AktivitetTypeTilTekst[periode.relevantAktivitet.type]} med periode ${formaterIsoPeriode(periode.relevantAktivitet.fom, periode.relevantAktivitet.tom)} har kun ${periode.relevantAktivitet.faktaOgVurderinger.aktivitetsdager ?? 0} aktivitetsdager`}
+                {perioderMedForMangeReisedager.length > 0 && (
+                    <Alert variant="warning" size="small">
+                        <VStack gap="space-4">
+                            <BodyShort size="small">
+                                Antall reisedager er høyere enn antall aktivitetsdager i følgende
+                                periode(r):
                             </BodyShort>
-                        ))}
-                    </VStack>
-                </Alert>
-            )}
-            <NyttVilkårDagligReise
-                leggerTilNyttVilkår={redigererVilkårId === 'nytt'}
-                startRedigering={() => startRedigering('nytt')}
-                avsluttRedigering={avsluttRedigering}
-            />
-        </VilkårPanel>
+
+                            {perioderMedForMangeReisedager.map((periode) => (
+                                <BodyShort size="small" key={`${periode.fom}-${periode.tom}`}>
+                                    {formaterIsoPeriode(periode.fom, periode.tom)}:{' '}
+                                    {periode.antallReisedager} reisedager.{' '}
+                                    {`${AktivitetTypeTilTekst[periode.relevantAktivitet.type]} med periode ${formaterIsoPeriode(periode.relevantAktivitet.fom, periode.relevantAktivitet.tom)} har kun ${periode.relevantAktivitet.faktaOgVurderinger.aktivitetsdager ?? 0} aktivitetsdager`}
+                                </BodyShort>
+                            ))}
+                        </VStack>
+                    </Alert>
+                )}
+                <NyttVilkårDagligReise
+                    leggerTilNyttVilkår={redigererVilkårId === 'nytt'}
+                    startRedigering={() => startRedigering('nytt')}
+                    avsluttRedigering={avsluttRedigering}
+                />
+            </VilkårPanel>
+            {skalVisePiggdekkpanel && <PiggdekkPanel />}
+        </>
     );
 };

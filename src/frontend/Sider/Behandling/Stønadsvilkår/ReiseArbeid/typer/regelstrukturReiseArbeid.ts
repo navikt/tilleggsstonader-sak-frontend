@@ -10,4 +10,4 @@ export type Regel = RegelInfo<string, ReiseArbeidFaktatype>;
 
 export type Svaralternativ = FellesSvaralternativ<string, ReiseArbeidFaktatype>;
 
-export type Regler = Regelstruktur<string, ReiseArbeidFaktatype>;
+export type RegelstrukturReiseArbeid = Regelstruktur<string, ReiseArbeidFaktatype>;

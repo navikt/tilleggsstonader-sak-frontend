@@ -1,5 +1,5 @@
 import { ReiseArbeidFakta, ReiseArbeidFaktatype } from './typer/faktaReiseArbeid';
-import { Regler, Regel, Svaralternativ } from './typer/regelstrukturReiseArbeid';
+import { RegelstrukturReiseArbeid, Regel, Svaralternativ } from './typer/regelstrukturReiseArbeid';
 import { Reise, Svar } from './typer/vilkårReiseArbeid';
 import { NødvendigUtgift } from '../../../../typer/nødvendigUtgift';
 import { StønadsvilkårType, VilkårBase } from '../../vilkår';
@@ -54,7 +54,7 @@ export function tilVilkårBase(reise: Reise, behandlingId: string): VilkårBase 
     };
 }
 
-export function aktivGren(regler: Regler, svar: Record<string, Svar>) {
+export function aktivGren(regler: RegelstrukturReiseArbeid, svar: Record<string, Svar>) {
     const gren: { regelId: string; regel: Regel; valgt: Svaralternativ | undefined }[] = [];
     let regelId = Object.keys(regler).find((id) => regler[id].erHovedregel);
     while (regelId && regler[regelId]) {

@@ -4,6 +4,7 @@ import { SvarId } from '../../../../../typer/regel';
 import { VilkårBase } from '../../../vilkår';
 
 export interface VilkårDagligReise extends VilkårBase {
+    globalId?: string;
     adresse?: string;
     reiseId: string;
     fakta: FaktaDagligReise;

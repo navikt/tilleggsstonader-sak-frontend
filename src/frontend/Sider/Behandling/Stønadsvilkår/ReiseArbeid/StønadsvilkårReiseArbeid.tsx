@@ -5,7 +5,7 @@ import { VStack } from '@navikt/ds-react';
 
 import { ReiseArbeidLesevisning } from './LesevisningReiseArbeid';
 import { ReiseArbeidSkjema } from './ReiseArbeidSkjema';
-import { Regler } from './typer/regelstrukturReiseArbeid';
+import { RegelstrukturReiseArbeid } from './typer/regelstrukturReiseArbeid';
 import { useApp } from '../../../../context/AppContext';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import {
@@ -19,12 +19,14 @@ import SmallButton from '../../../../komponenter/Knapper/SmallButton';
 import { StegKnapp } from '../../../../komponenter/Stegflyt/StegKnapp';
 import { VilkårPanel } from '../../../../komponenter/VilkårPanel/VilkårPanel';
 import { Steg } from '../../../../typer/behandling/steg';
-import { Vilkårsresultat } from '../../vilkår';
+import { StønadsvilkårType, Vilkårsresultat } from '../../vilkår';
 
 export const StønadsvilkårReiseArbeid: React.FC = () => {
-    const { behandling, toggleKanSaksbehandle } = useBehandling();
+    const { toggleKanSaksbehandle } = useBehandling();
     const { eksisterendeVilkår } = useHentVilkårReiseArbeid();
-    const { regelStruktur } = useRegelstruktur<Regler>(behandling.stønadstype);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturReiseArbeid>(
+        StønadsvilkårType.REISE_ARBEID
+    );
 
     return (
         <DataViewer type="reisevilkår" response={{ eksisterendeVilkår, regelStruktur }}>

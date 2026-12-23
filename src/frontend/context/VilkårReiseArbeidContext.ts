@@ -6,7 +6,7 @@ import { useApp } from './AppContext';
 import { useBehandling } from './BehandlingContext';
 import { useSteg } from './StegContext';
 import { Feil, feiletRessursTilFeilmelding } from '../komponenter/Feil/feilmeldingUtils';
-import { Regler } from '../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/regelstrukturReiseArbeid';
+import { RegelstrukturReiseArbeid } from '../Sider/Behandling/Stønadsvilkår/ReiseArbeid/typer/regelstrukturReiseArbeid';
 import {
     LagreReise,
     Reise,
@@ -15,7 +15,7 @@ import { byggRessursFeilet, RessursStatus } from '../typer/ressurs';
 
 interface Props {
     eksisterendeVilkår: Reise[];
-    regelstruktur: Regler;
+    regelstruktur: RegelstrukturReiseArbeid;
 }
 
 type Sletteresultat = { slettetPermanent: boolean; vilkår: Reise };

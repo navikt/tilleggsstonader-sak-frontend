@@ -1,0 +1,73 @@
+import { PiggdekkavgiftVilkårSkjema } from './typer';
+import { validerPeriode } from '../../../../../utils/periode';
+
+export interface FeilmeldingerPiggdekkavgift {
+    fom?: string;
+    tom?: string;
+    reise?: string;
+    harNødvendigeUtgifter?: string;
+    begrunnelseNødvendigeUtgifter?: string;
+    vurderingBilligsteOblat?: string;
+    typeOblat?: string;
+    beløp?: string;
+}
+
+export function validerPiggdekkavgift(
+    vilkår: PiggdekkavgiftVilkårSkjema,
+    harGyldigReise: boolean
+): FeilmeldingerPiggdekkavgift {
+    const feil: FeilmeldingerPiggdekkavgift = {};
+    const periodefeil = validerPeriode(vilkår.periode);
+
+    if (periodefeil?.fom) {
+        feil.fom = periodefeil.fom;
+    }
+
+    if (periodefeil?.tom) {
+        feil.tom = periodefeil.tom;
+    }
+
+    if (!harGyldigReise) {
+        feil.reise = 'Du må velge en reise med privat bil';
+    }
+
+    if (!vilkår.harNødvendigeUtgifter) {
+        feil.harNødvendigeUtgifter = 'Du må velge om bruker har nødvendige utgifter';
+    }
+
+    if (!vilkår.begrunnelseNødvendigeUtgifter.trim()) {
+        feil.begrunnelseNødvendigeUtgifter = 'Du må skrive en begrunnelse';
+    }
+
+    if (vilkår.harNødvendigeUtgifter !== 'JA') {
+        return feil;
+    }
+
+    if (!vilkår.vurderingBilligsteOblat.trim()) {
+        feil.vurderingBilligsteOblat = 'Du må beskrive vurderingen';
+    }
+
+    if (!vilkår.typeOblat) {
+        feil.typeOblat = 'Du må velge type oblat';
+    }
+
+    if (vilkår.beløp === undefined) {
+        feil.beløp = 'Du må fylle ut beløp';
+        return feil;
+    }
+
+    if (!Number.isInteger(vilkår.beløp)) {
+        feil.beløp = 'Beløpet må være et heltall';
+        return feil;
+    }
+
+    if (vilkår.beløp <= 0) {
+        feil.beløp = 'Beløpet må være større enn 0';
+    }
+
+    return feil;
+}
+
+export function harFeil(feilmeldinger: FeilmeldingerPiggdekkavgift): boolean {
+    return Object.keys(feilmeldinger).length > 0;
+}

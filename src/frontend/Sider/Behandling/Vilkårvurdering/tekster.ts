@@ -239,6 +239,7 @@ export const vilkårTypeTilUtgiftTekst: Record<StønadsvilkårType, string> = {
     LØPENDE_UTGIFTER_EN_BOLIG: 'Merutgifter per måned',
     LØPENDE_UTGIFTER_TO_BOLIGER: 'Merutgifter per måned',
     DAGLIG_REISE: '',
+    DAGLIG_REISE_PIGGDEKK: 'Beløp per måned',
     REISE_TIL_SAMLING: '',
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: '',
     FLYTTING_TSO: '',
@@ -254,6 +255,7 @@ export const vilkårTypeTilUtgiftHjelpeTekst: Record<StønadsvilkårType, string
     LØPENDE_UTGIFTER_TO_BOLIGER:
         'Merutgiften tilsvarer utgiften til boligen på aktivitetsstedet, som kommer i tillegg til utgifter til bolig på hjemstedet. Eventuelle inntekter for utleie av bolig skal ikke være med i beregningen.',
     DAGLIG_REISE: undefined,
+    DAGLIG_REISE_PIGGDEKK: undefined,
     REISE_TIL_SAMLING: undefined,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: undefined,
     FLYTTING_TSO: undefined,
@@ -267,6 +269,7 @@ export const vilkårTypeTilTekst: Record<StønadsvilkårType, string> = {
     LØPENDE_UTGIFTER_EN_BOLIG: 'Løpende utgifter til en bolig',
     LØPENDE_UTGIFTER_TO_BOLIGER: 'Løpende utgifter til to boliger',
     DAGLIG_REISE: 'Daglige reiser',
+    DAGLIG_REISE_PIGGDEKK: 'Piggdekkavgift',
     REISE_TIL_SAMLING: 'Samlinger',
     REISE_OPPSTART_AVSLUTNING_HJEMREISE: 'Oppstart, avslutning og hjemreiser',
     FLYTTING_TSO: 'Flytting',
