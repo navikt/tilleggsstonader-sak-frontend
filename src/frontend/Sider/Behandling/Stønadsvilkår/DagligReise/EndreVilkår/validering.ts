@@ -1,7 +1,7 @@
-import { finnBegrunnelsestypeForSvar } from './utils';
 import { BegrunnelseRegel } from '../../../../../typer/regel';
 import { Periode, validerPeriode } from '../../../../../utils/periode';
 import { harVerdi } from '../../../../../utils/utils';
+import { finnBegrunnelsestypeForSvar } from '../../regelstrukturUtils';
 import {
     FaktaDagligReise,
     FaktaOffentligTransport,

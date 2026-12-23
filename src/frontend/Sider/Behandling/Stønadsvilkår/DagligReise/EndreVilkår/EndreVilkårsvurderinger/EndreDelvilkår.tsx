@@ -7,9 +7,9 @@ import styles from './EndreDelvilkår.module.css';
 import { BegrunnelseRegel, SvarId } from '../../../../../../typer/regel';
 import { svarIdTilTekst } from '../../../../Vilkårvurdering/tekster';
 import { lagBegrunnelsestekst } from '../../../../Vilkårvurdering/utils';
+import { finnBegrunnelsestypeForSvar } from '../../../regelstrukturUtils';
 import { RegelIdDagligReise, SvarAlternativ } from '../../typer/regelstrukturDagligReise';
 import { SvarOgBegrunnelse } from '../../typer/vilkårDagligReise';
-import { finnBegrunnelsestypeForSvar } from '../utils';
 import { FeilmeldingerDagligReise } from '../validering';
 
 interface Props {

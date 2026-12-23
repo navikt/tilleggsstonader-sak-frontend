@@ -1,17 +1,13 @@
 import { ReiseArbeidFaktatype } from './faktaReiseArbeid';
-import { BegrunnelseRegel } from '../../../../../typer/regel';
+import {
+    RegelInfo,
+    Regelstruktur,
+    Svaralternativ as FellesSvaralternativ,
+} from '../../../../../typer/regelstruktur';
 
-export interface Regel {
-    erHovedregel: boolean;
-    reglerSomMåNullstilles: string[];
-    svaralternativer: Svaralternativ[];
-}
+// ReiseArbeid har ennå ikke egne regel-ID-er, så regel-ID er string.
+export type Regel = RegelInfo<string, ReiseArbeidFaktatype>;
 
-export interface Svaralternativ {
-    svarId: string;
-    nesteRegelId: string | null;
-    begrunnelseType: BegrunnelseRegel;
-    tilhørendeFaktaType: ReiseArbeidFaktatype | null;
-}
+export type Svaralternativ = FellesSvaralternativ<string, ReiseArbeidFaktatype>;
 
-export type Regler = Record<string, Regel>;
+export type Regler = Regelstruktur<string, ReiseArbeidFaktatype>;

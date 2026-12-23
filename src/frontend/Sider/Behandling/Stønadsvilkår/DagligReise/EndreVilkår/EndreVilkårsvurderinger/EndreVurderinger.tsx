@@ -5,13 +5,13 @@ import { BodyShort, VStack } from '@navikt/ds-react';
 import { EndreDelvilkår } from './EndreDelvilkår';
 import { useVilkårDagligReise } from '../../../../../../context/VilkårDagligReiseContext/VilkårDagligReiseContext';
 import { SvarId } from '../../../../../../typer/regel';
+import { initierAktiveDelvilkår } from '../../../regelstrukturUtils';
 import {
     RegelIdDagligReise,
     SvarAlternativ,
     TypeVilkårFakta,
 } from '../../typer/regelstrukturDagligReise';
 import { SvarOgBegrunnelse, SvarVilkårDagligReise } from '../../typer/vilkårDagligReise';
-import { initierAktiveDelvilkår } from '../utils';
 import { FeilmeldingerDagligReise } from '../validering';
 
 interface Props {

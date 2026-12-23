@@ -5,7 +5,7 @@ import { VStack } from '@navikt/ds-react';
 import { EndreDelvilkår } from './EndreDelvilkår';
 import { useVilkårReiseTilSamling } from '../../../../../context/VilkårReiseTilSamlingContext/VilkårReiseTilSamlingContext';
 import { SvarId } from '../../../../../typer/regel';
-import { initierAktiveDelvilkår } from '../EndreVilkår/utils';
+import { initierAktiveDelvilkår } from '../../regelstrukturUtils';
 import { FeilmeldingerReiseTilSamling } from '../EndreVilkår/validering';
 import {
     RegelIdReiseTilSamling,

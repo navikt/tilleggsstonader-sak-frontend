@@ -1,6 +1,6 @@
-import { BegrunnelseRegel, SvarId } from '../../../../../typer/regel';
+import { Regelstruktur, Svaralternativ } from '../../../../../typer/regelstruktur';
 
-export type RegelstrukturReiseTilSamling = Record<RegelIdReiseTilSamling, RegelInfo>;
+export type RegelstrukturReiseTilSamling = Regelstruktur<RegelIdReiseTilSamling, TypeVilkårFakta>;
 
 export enum RegelIdReiseTilSamling {
     HAR_UTGIFTER_TIL_REISEN = 'HAR_UTGIFTER_TIL_REISEN',
@@ -13,18 +13,7 @@ export enum RegelIdReiseTilSamling {
     HAR_DOKUMENTERTE_UTGIFTER_TIL_DROSJE = 'HAR_DOKUMENTERTE_UTGIFTER_TIL_DROSJE',
 }
 
-interface RegelInfo {
-    erHovedregel: boolean;
-    reglerSomMåNullstilles: RegelIdReiseTilSamling[];
-    svaralternativer: SvarAlternativ[];
-}
-
-export interface SvarAlternativ {
-    svarId: SvarId;
-    nesteRegelId: RegelIdReiseTilSamling | undefined;
-    begrunnelseType: BegrunnelseRegel;
-    tilhørendeFaktaType: TypeVilkårFakta;
-}
+export type SvarAlternativ = Svaralternativ<RegelIdReiseTilSamling, TypeVilkårFakta>;
 
 export type TypeVilkårFakta =
     | 'REISE_TIL_SAMLING_OFFENTLIG_TRANSPORT'
