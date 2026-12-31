@@ -19,6 +19,7 @@ import { lagVerdier } from './stønadsverdier/lagVerdier';
 import { Fritekst, FritekstAvsnitt, MalStruktur, Tekst, Valg, Valgfelt } from './typer';
 import { lagVedtakstabell } from './vedtakstabell/lagVedtakstabell';
 import { lagVedtakstabellPrivatBil } from './vedtakstabell/lagVedtakstabellDagligReisePrivatBil';
+import { lagVedtakstabellPiggdekk } from './vedtakstabell/piggdekk/lagVedtakstabellPiggdekk';
 import { lagRammevedtakstabell } from './vedtakstabell/rammevedtak/lagRammevedtakstabell';
 import { useApp } from '../../context/AppContext';
 import { usePersonopplysninger } from '../../context/PersonopplysningerContext';
@@ -144,7 +145,10 @@ export const Brevmeny: React.FC<Props> = ({
     };
 
     function genererHtmlVariabler() {
-        const rammevedtakstabellPrivatBil = lagRammevedtakstabell(behandling, vedtak);
+        // Piggdekkavgift innvilges sammen med rammevedtaket for reisen med privat bil
+        const rammevedtakstabellPrivatBil =
+            lagRammevedtakstabell(behandling, vedtak) +
+            lagVedtakstabellPiggdekk(behandling, vedtak);
         const beregningstabellPrivatBil = lagVedtakstabellPrivatBil(
             behandling,
             vedtak,
