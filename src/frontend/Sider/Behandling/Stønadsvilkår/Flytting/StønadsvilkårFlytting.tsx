@@ -27,12 +27,13 @@ import { StønadsvilkårType } from '../../vilkår';
 
 export const StønadsvilkårFlytting: React.FC = () => {
     const { behandling } = useBehandling();
-    const { eksisterendeVilkår } = useHentVilkårFlytting();
-    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(
+    const vilkårType =
         behandling.stønadstype === Stønadstype.FLYTTING_TSR
             ? StønadsvilkårType.FLYTTING_TSR
-            : StønadsvilkårType.FLYTTING_TSO
-    );
+            : StønadsvilkårType.FLYTTING_TSO;
+
+    const { eksisterendeVilkår } = useHentVilkårFlytting(vilkårType);
+    const { regelStruktur } = useRegelstruktur<RegelstrukturFlytting>(vilkårType);
     const { vilkårperioderResponse } = useVilkårperioder(behandling.id);
 
     return (

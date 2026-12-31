@@ -8,6 +8,7 @@ import { RegelstrukturROAH } from './typer/regelstrukturROAH';
 import { useApp } from '../../../../context/AppContext';
 import { useBehandling } from '../../../../context/BehandlingContext';
 import { useSteg } from '../../../../context/StegContext';
+import { paraplyvilkårFraAktiviteter } from '../../../../context/VilkårROAHContext/utils';
 import {
     useVilkårROAH,
     VilkårROAHProvider,
@@ -43,7 +44,7 @@ export const StønadsvilkårROAH: React.FC = () => {
             >
                 {({ eksisterendeVilkår, regelStruktur, vilkårperioderResponse }) => (
                     <VilkårROAHProvider
-                        eksisterendeVilkår={eksisterendeVilkår}
+                        eksisterendeVilkår={paraplyvilkårFraAktiviteter(eksisterendeVilkår)}
                         regelstruktur={regelStruktur}
                         aktiviteter={vilkårperioderResponse.vilkårperioder.aktiviteter}
                     >
